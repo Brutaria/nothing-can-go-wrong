@@ -1,0 +1,37 @@
+CE E IN PARANTEZE NU VA FI SCRIS PE RAVAS(e doar ca sa se stie de ce sunt rele)
+
+Attack type:
+Shoot out 2 projectiles instead of one (The direction of them is random)
+You can deal more damage per shot(damage random pe fiecare projectile)
+Your shots expode on hit(self damage daca e aproape)
+Your shots give random effects(heal, speed, dot, freeze, immunity for 3 seconds)
+Have a ring around you that protects you (pe ring e doar un proiectil, care dupa ce loveste un inamic dispare si are respawn de 5 sec)
+Have a zone around you that deals damage (zona e cat de mic posibila)
+More projectile speed (mult prea rapid)
+Projectiles can penetrate enemies (projectile ul isi schimba traiectoria dupa ce loveste un mob)
+Shoot out a shutgun type attack (5 proiectile care dau 1/6 damage fiecare, si au range mic)
+
+
+Movement type:
+You can move faster(trb sa accelerezi ca sa te misti mai repede + greu de controlat)
+You can move faster(movement speed random CAN move faster)
+
+
+Class type:
+Glass-cannon ( -50% viata, -5% damage)
+Tank (+10% viata, -30% damage)
+Healer (Atacurile tale dau heal)
+Speedy (-50% viata, -10% damage, +500% speed)
+All-rounded (-10% viata, -10% damage, -30% speed)
+
+Dumb type:
+You can see the contents of the next upgrades (oricum le vezi si trb sa iei unu)
+You can see further (dar vezi doar in fata)
+You are lucky (nu se intampla nimic)
+Your projectiles travel further (oricum calatoresc mult(nu chiar infinit ca trb sa isi dea despawn), la shutgun calatoresc cu +10% mai mult)
+Press H to damage yourself, then after 5 seconds get healed (-10 damage, +5 heal)
+Press spacebar to freeze the board for 5 seconds (si tu iti iei freeze)
+Press K to kill everything on the board (si tu mori)
+Kills the last boss instantly (nu exista last boss pt ca jocul poate merge la infinit)
+
+
