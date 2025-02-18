@@ -11,12 +11,12 @@ GameObject:
   - component: {fileID: 2621114894175546705}
   - component: {fileID: 6374398019416071287}
   - component: {fileID: 6983884698447199304}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Bush
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &2621114894175546705
 Transform:

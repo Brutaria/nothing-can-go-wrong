@@ -11,12 +11,12 @@ GameObject:
   - component: {fileID: 1753776829270852591}
   - component: {fileID: 5393743524188514017}
   - component: {fileID: 6773300807318959641}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Gard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1753776829270852591
 Transform:

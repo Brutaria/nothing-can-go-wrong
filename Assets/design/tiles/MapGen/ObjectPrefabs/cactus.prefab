@@ -11,12 +11,12 @@ GameObject:
   - component: {fileID: 7901565453544807426}
   - component: {fileID: 2130264166108202095}
   - component: {fileID: 2347903149456153637}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: cactus
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &7901565453544807426
 Transform:
