@@ -17,18 +17,18 @@ public class PerlinNoise : MonoBehaviour
     void Start()
     {
         _renderer = GetComponent<Renderer>();
+        _renderer.material.mainTexture = GenerateTexture();
     }
 
     void Update()
     {
-        _renderer.material.mainTexture = GenerateTexture();
+        
     }
 
     Texture2D GenerateTexture()
     {
         Texture2D texture = new Texture2D(width,height);
 
-        /// Generate Perlin Noise map for the texture
 
         for(int x=0;x<256;x++){
             for(int y=0;y<256;y++){

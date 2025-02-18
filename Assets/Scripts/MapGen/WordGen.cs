@@ -3,6 +3,31 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
+[System.Serializable]
+public class BiomeSettings
+{
+    public string biomeName;
+    [Tooltip("Noise value minimum for a tree to spawn in this biome")]
+    public float minTreeHeight;
+    [Tooltip("Noise value maximum for a tree to spawn in this biome")]
+    public float maxTreeHeight;
+    [Tooltip("Poisson radius for tree spacing in this biome")]
+    public float poissonRadius;
+    [Tooltip("Array of possible tree prefabs to choose from")]
+    public GameObject[] treePrefabs;
+}
+
+public class TreeSpawnData
+{
+    public Vector2 position;
+    public BiomeSettings biome;
+    public TreeSpawnData(Vector2 pos, BiomeSettings biome)
+    {
+        this.position = pos;
+        this.biome = biome;
+    }
+}
+
 public class WordGen : MonoBehaviour
 {
     public int width = 256;
@@ -19,13 +44,12 @@ public class WordGen : MonoBehaviour
     public Tile[] _tiles;
     public Transform _playerpos;
 
-    public GameObject treePrefab;
-    public float minTreeHeight = 0.5f;
-    public float maxTreeHeight = 0.675f;
-    public float poissonRadius = 3f;
+
+    public BiomeSettings[] biomes;
 
     public int chunkSize = 16;
-    private Dictionary<Vector2Int, List<Vector2>> chunkTreePositions = new Dictionary<Vector2Int, List<Vector2>>();
+
+    private Dictionary<Vector2Int, List<TreeSpawnData>> chunkTreePositions = new Dictionary<Vector2Int, List<TreeSpawnData>>();
     private Dictionary<Vector2Int, List<GameObject>> activeChunkTrees = new Dictionary<Vector2Int, List<GameObject>>();
 
     void Start()
@@ -65,27 +89,23 @@ public class WordGen : MonoBehaviour
                 {
                     float xCoord = (float)x / width * frequency + seed;
                     float yCoord = (float)y / height * frequency + seed;
-                    float PerlinSample = Mathf.PerlinNoise(xCoord, yCoord) * 2 - 1;
+                    float perlinSample = Mathf.PerlinNoise(xCoord, yCoord) * 2 - 1;
 
-                    noiseHeight += PerlinSample * amplitude;
-
+                    noiseHeight += perlinSample * amplitude;
                     amplitude *= persistance;
                     frequency *= lacunarity;
                 }
 
-                noiseMap[x + addx, y + addy] = noiseHeight;
+                noiseMap[x + addx, y + addy] = Mathf.InverseLerp(-1, 1, noiseHeight);
 
-                Vector3Int _tilePosition = new Vector3Int(x, y, 0);
-                noiseMap[x + addx, y + addy] = Mathf.InverseLerp(-1, 1, noiseMap[x + addx, y + addy]);
-
-                Tile _selectedTile;
-                _selectedTile = SampleToTile(noiseMap[x + addx, y + addy]);
+                Vector3Int tilePosition = new Vector3Int(x, y, 0);
+                Tile selectedTile = SampleToTile(noiseMap[x + addx, y + addy]);
 
                 int dist = Mathf.Abs(x - posX) + Mathf.Abs(y - posY);
                 if (dist <= renderdist)
-                    _tilemap.SetTile(_tilePosition, _selectedTile);
+                    _tilemap.SetTile(tilePosition, selectedTile);
                 else
-                    _tilemap.SetTile(_tilePosition, null);
+                    _tilemap.SetTile(tilePosition, null);
             }
         }
     }
@@ -111,17 +131,13 @@ public class WordGen : MonoBehaviour
         foreach (var chunk in activeChunkTrees.Keys)
         {
             if (!chunksToLoad.Contains(chunk))
-            {
                 chunksToUnload.Add(chunk);
-            }
         }
 
         foreach (var chunk in chunksToUnload)
         {
             foreach (GameObject tree in activeChunkTrees[chunk])
-            {
                 Destroy(tree);
-            }
             activeChunkTrees.Remove(chunk);
         }
 
@@ -130,15 +146,19 @@ public class WordGen : MonoBehaviour
             if (!activeChunkTrees.ContainsKey(chunkCoord))
             {
                 if (!chunkTreePositions.ContainsKey(chunkCoord))
-                {
                     GenerateChunkTrees(chunkCoord.x, chunkCoord.y);
-                }
 
                 List<GameObject> trees = new List<GameObject>();
-                foreach (Vector2 pos in chunkTreePositions[chunkCoord])
+                foreach (TreeSpawnData spawnData in chunkTreePositions[chunkCoord])
                 {
-                    GameObject tree = Instantiate(treePrefab, new Vector3(pos.x, pos.y, 0), Quaternion.identity);
-                    trees.Add(tree);
+
+                    GameObject[] possiblePrefabs = spawnData.biome.treePrefabs;
+                    if (possiblePrefabs != null && possiblePrefabs.Length > 0)
+                    {
+                        int randomIndex = Random.Range(0, possiblePrefabs.Length);
+                        GameObject tree = Instantiate(possiblePrefabs[randomIndex], new Vector3(spawnData.position.x, spawnData.position.y, 0), Quaternion.identity);
+                        trees.Add(tree);
+                    }
                 }
                 activeChunkTrees[chunkCoord] = trees;
             }
@@ -152,42 +172,45 @@ public class WordGen : MonoBehaviour
 
         int startX = chunkX * chunkSize;
         int startY = chunkY * chunkSize;
-
         float[,] noiseMap = GenerateNoiseMap(startX, startY, chunkSize, chunkSize);
 
+        List<TreeSpawnData> spawnDataList = new List<TreeSpawnData>();
         int chunkSeed = seed + chunkX * 1000 + chunkY;
-        List<Vector2> spawnPoints = GeneratePoissonSamples(
-            new Vector2(chunkSize, chunkSize),
-            new Vector2(startX, startY),
-            poissonRadius,
-            chunkSeed
-        );
 
-        List<Vector2> treePositions = new List<Vector2>();
-        foreach (Vector2 point in spawnPoints)
+        foreach (BiomeSettings biome in biomes)
         {
-            int x = Mathf.FloorToInt(point.x);
-            int y = Mathf.FloorToInt(point.y);
-            int localX = x - startX;
-            int localY = y - startY;
+            int biomeSeed = chunkSeed + biome.biomeName.GetHashCode();
+            List<Vector2> spawnPoints = GeneratePoissonSamples(
+                new Vector2(chunkSize, chunkSize),
+                new Vector2(startX, startY),
+                biome.poissonRadius,
+                biomeSeed
+            );
 
-            if (localX < 0 || localX >= chunkSize || localY < 0 || localY >= chunkSize)
-                continue;
-
-            float height = noiseMap[localX, localY];
-            if (height >= minTreeHeight && height < maxTreeHeight)
+            foreach (Vector2 point in spawnPoints)
             {
-                treePositions.Add(new Vector2(x, y));
+                int x = Mathf.FloorToInt(point.x);
+                int y = Mathf.FloorToInt(point.y);
+                int localX = x - startX;
+                int localY = y - startY;
+
+                if (localX < 0 || localX >= chunkSize || localY < 0 || localY >= chunkSize)
+                    continue;
+
+                float height = noiseMap[localX, localY];
+                if (height >= biome.minTreeHeight && height < biome.maxTreeHeight)
+                {
+                    spawnDataList.Add(new TreeSpawnData(new Vector2(x, y), biome));
+                }
             }
         }
 
-        chunkTreePositions[chunkCoord] = treePositions;
+        chunkTreePositions[chunkCoord] = spawnDataList;
     }
 
     float[,] GenerateNoiseMap(int startX, int startY, int width, int height)
     {
         float[,] noiseMap = new float[width, height];
-
         for (int x = 0; x < width; x++)
         {
             for (int y = 0; y < height; y++)
@@ -195,23 +218,19 @@ public class WordGen : MonoBehaviour
                 float amplitude = 1;
                 float frequency = 1;
                 float noiseHeight = 0;
-
                 for (int i = 0; i < octaves; i++)
                 {
                     float xCoord = (float)(startX + x) / this.width * frequency + seed;
                     float yCoord = (float)(startY + y) / this.height * frequency + seed;
-                    float PerlinSample = Mathf.PerlinNoise(xCoord, yCoord) * 2 - 1;
+                    float perlinSample = Mathf.PerlinNoise(xCoord, yCoord) * 2 - 1;
 
-                    noiseHeight += PerlinSample * amplitude;
-
+                    noiseHeight += perlinSample * amplitude;
                     amplitude *= persistance;
                     frequency *= lacunarity;
                 }
-
                 noiseMap[x, y] = Mathf.InverseLerp(-1, 1, noiseHeight);
             }
         }
-
         return noiseMap;
     }
 
@@ -222,7 +241,6 @@ public class WordGen : MonoBehaviour
 
         List<Vector2> points = new List<Vector2>();
         List<Vector2> spawnPoints = new List<Vector2>();
-
         spawnPoints.Add(regionSize / 2);
 
         while (spawnPoints.Count > 0)
@@ -245,11 +263,9 @@ public class WordGen : MonoBehaviour
                     break;
                 }
             }
-
             if (!validCandidate)
                 spawnPoints.RemoveAt(index);
         }
-
         Random.state = originalState;
         return points;
     }
@@ -271,19 +287,19 @@ public class WordGen : MonoBehaviour
     Tile SampleToTile(float sample)
     {
         if (sample < 0.125f)
-            return _tiles[5];
-        if (sample > 0.125f && sample < 0.25f)
-            return _tiles[4];
-        if (sample > 0.25f && sample < 0.5f)
-            return _tiles[3];
-        if (sample > 0.5f && sample < 0.675f)
-            return _tiles[1];
-        if (sample > 0.675f && sample < 0.75f)
             return _tiles[0];
+        if (sample > 0.125f && sample < 0.25f)
+            return _tiles[1];
+        if (sample > 0.25f && sample < 0.4f)
+            return _tiles[2];
+        if (sample > 0.4f && sample < 0.675f)
+            return _tiles[3];
+        if (sample > 0.675f && sample < 0.75f)
+            return _tiles[4];
         if (sample > 0.75f && sample < 0.875f)
+            return _tiles[5];
+        if (sample > 0.875f)
             return _tiles[6];
-        if (sample > 0.875)
-            return _tiles[7];
         return _tiles[0];
     }
 }
