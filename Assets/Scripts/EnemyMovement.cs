@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using JetBrains.Annotations;
 using Unity.VisualScripting;
@@ -50,7 +51,7 @@ public class Position
 }
 public class Edge
 {
-    public Vector2 end;
+    public Position start;
     public float cost;
 }
 
@@ -64,10 +65,13 @@ public class EnemyMovement : MonoBehaviour
     
     public float range;
     public float distance=1;
-    
-    
+    public float refreshRate;
+    private List<Position> path=new List<Position>();
+    private Vector2 pathOrigin;
+    private float lastRefresh;
     void Start()
     {
+        lastRefresh = Time.time;
         player_controller = GameObject.FindGameObjectWithTag("Player").GetComponent<CharacterController>();
         controller = GetComponent<CharacterController>();
     }
@@ -75,14 +79,37 @@ public class EnemyMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        distance = Mathf.Max(0.1f, distance);// Stop crashing
-        var grid = InitGrid(transform.position, player_controller.transform.position);
-        var playerPos = CheckForPlayer(grid, transform.position, player_controller.transform.position);
-        
-        Vector2 nextPosition=PathFinder(grid, playerPos).ToVector2(transform.position, distance);
-        controller.Move(new Vector2(nextPosition.x-transform.position.x, nextPosition.y-transform.position.y).normalized * speed * Time.deltaTime);
-        
-        
+        distance = Mathf.Max(0.1f, distance); // Stop crashing
+        if (Time.time - lastRefresh > refreshRate || path.Count == 0)
+        {
+            lastRefresh = Time.time;
+            pathOrigin = new Vector2(transform.position.x, transform.position.y);
+            
+            var grid = InitGrid(pathOrigin, player_controller.transform.position);
+            var playerPos = CheckForPlayer(grid, pathOrigin, player_controller.transform.position);
+            
+            path = PathFinder(grid, playerPos);
+            while (path.Count > 1 && !Physics.Linecast(path[0].ToVector2(pathOrigin, distance),
+                       path[1].ToVector2(pathOrigin, distance), obstacleLayer))
+            {
+                path.RemoveAt(0);
+            }
+        }
+        else
+        {
+            var currentPosition = new Vector2(transform.position.x, transform.position.y);
+            var next = path.First();
+            var nextPos = next.ToVector2(pathOrigin,distance);
+            if ((nextPos-currentPosition).magnitude <= distance)
+            {
+                path.Remove(next);
+            }
+
+            //Debug.DrawLine(currentPosition,nextPos,Color.red);
+            controller.Move((nextPos-currentPosition).normalized * speed * Time.deltaTime);
+        }
+
+
     }
     
     private Dictionary<Position,List<Position>> InitGrid(Vector2 start_point, Vector2 end_point)
@@ -120,14 +147,6 @@ public class EnemyMovement : MonoBehaviour
             }
         }
         
-        foreach (var edge in edges)
-        {
-            foreach (var end in edge.Value)
-            {
-               //Debug.DrawLine(edge.Key.ToVector2(start_point,distance),end.ToVector2(start_point,distance),Color.red);
-            }
-        }
-        
         return edges;
     }
     
@@ -150,7 +169,7 @@ public class EnemyMovement : MonoBehaviour
         return closest;
     }
 
-    private Position PathFinder(Dictionary<Position, List<Position>> grid, Position player_point)
+    private List<Position> PathFinder(Dictionary<Position, List<Position>> grid, Position player_point)
     {
         Position origin = new Position(0, 0);
         var distanceComparer=Comparer<Position>.Create(((p1, p2) =>
@@ -169,9 +188,9 @@ public class EnemyMovement : MonoBehaviour
         }));
         
         SortedSet<Position> open = new SortedSet<Position>(distanceComparer);
-        Dictionary<Position,int> closed = new Dictionary<Position,int>();
+        Dictionary<Position,Edge> closed = new Dictionary<Position,Edge>();
         open.Add(player_point);
-        closed.Add(player_point, 0);
+        closed.Add(player_point, new Edge{cost = 0});
         
         while (open.Count > 0)
         {
@@ -181,20 +200,26 @@ public class EnemyMovement : MonoBehaviour
             {
                 if (neigh.Equals(origin))
                 {
-                    return node;
+                    List<Position> path = new List<Position>();
+                    path.Add(node);
+                    while (!closed[path.Last()].start.Equals(player_point))
+                    {
+                        path.Add(closed[path.Last()].start);
+                    }
+                    return path;
                 }
 
-                if (!closed.ContainsKey(neigh) || closed[neigh] > closed[node] + 1)
+                if (!closed.ContainsKey(neigh) || closed[neigh].cost > closed[node].cost + 1)
                 {
-                    if(closed.ContainsKey(neigh))closed[neigh]=closed[node] + 1;
-                    else closed.Add(neigh,closed[node]+1);
+                    if(closed.ContainsKey(neigh))closed[neigh]=new Edge{cost=closed[node].cost+1,start = node};
+                    else closed.Add(neigh,new Edge{cost=closed[node].cost+1,start = node});
                     open.Add(neigh);
                 }
                 
             }
         }
 
-        return player_point;
+        return new List<Position>();
     }
 }
 
