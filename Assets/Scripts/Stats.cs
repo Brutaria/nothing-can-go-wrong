@@ -5,7 +5,7 @@ public class Stats : MonoBehaviour
 {
     public float health;
     public float maxHealth;
-    public float xp;
+    public float xp=0;
     public bool immune = false;
     void Start()
     {

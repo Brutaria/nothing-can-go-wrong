@@ -11,12 +11,12 @@ GameObject:
   - component: {fileID: 4125497846740784836}
   - component: {fileID: 10382356904886854}
   - component: {fileID: 7741798812735895324}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: plant1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &4125497846740784836
 Transform:

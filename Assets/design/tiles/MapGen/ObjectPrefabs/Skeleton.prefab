@@ -12,12 +12,12 @@ GameObject:
   - component: {fileID: 3728967439141825092}
   - component: {fileID: 6500907140761927671}
   - component: {fileID: 2790191590729795374}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Skeleton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &3102590542866087229
 Transform:
@@ -103,7 +103,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 1
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 0.68433285, y: 0.5784743, z: 0.2}
   m_Center: {x: -0.5368526, y: 0.27220702, z: 0}
@@ -124,7 +124,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 1
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 0.5331068, y: 0.6389648, z: 0.2}
   m_Center: {x: 0.24196172, y: -0.3100136, z: 0}
