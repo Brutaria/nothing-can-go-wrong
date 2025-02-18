@@ -11,21 +11,22 @@ public class Stats : MonoBehaviour
     {
         health = maxHealth;
     }
-
-    void Update()
+    public void Damage(float damage)
     {
+        if (immune)
+        {
+            return;
+        }
+        health -= damage;
         if (health <= 0)
         {
             Destroy(gameObject);
         }
     }
-    public void Damage(float damage)
-    {
-        health -= damage;
-    }
 
     public void Heal(float heal)
     {
-        health += heal;
+        if(health + heal <= maxHealth)
+            health += heal;
     }
 }

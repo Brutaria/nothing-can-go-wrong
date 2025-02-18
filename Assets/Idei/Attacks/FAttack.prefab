@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5481108076377403032}
   - component: {fileID: 3457524395608254160}
   - component: {fileID: -5038882646275816104}
+  - component: {fileID: 4928589397120515020}
   m_Layer: 0
   m_Name: FAttack
   m_TagString: Untagged
@@ -174,3 +175,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!135 &4928589397120515020
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743125118165745930}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.17328
+  m_Center: {x: 0.0047869156, y: 0, z: 0}

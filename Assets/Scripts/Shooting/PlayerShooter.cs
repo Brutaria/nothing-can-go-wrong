@@ -10,18 +10,16 @@ using Random = UnityEngine.Random;
 public class PlayerShooter : MonoBehaviour
 {
     private CharacterController controller;
-    public float Range;
     public Upgrades Upgrade;
     public float Cooldown;
-    public float Damage;
     public EffectBullet[] EffectsBullets;
     public EffectDetails EffectDetails;
     private Camera cam;
-    
+    public GameObject explosion;
     private float lastShotTime;
     private float lastRingTime;
 
-    public  bool hasRing = false;
+    [HideInInspector]public  bool hasRing = false;
     // Start is called before the first frame update
     void Start()
     {
@@ -38,8 +36,10 @@ public class PlayerShooter : MonoBehaviour
         {
             lastRingTime = Time.time;
             hasRing = true;
-            var randomEffect= Random.Range(0, EffectsBullets.Length);
-            ShootProjectile(transform.position, Vector2.zero,EffectsBullets[randomEffect].Type,true);
+            var effect = 0;
+            if(Upgrade.RandomEffects.Enable)
+                effect= Random.Range(0, EffectsBullets.Length);
+            ShootProjectile(Vector2.zero, Vector2.zero,EffectsBullets[effect].Type,true);
         }
         if (Input.GetButtonDown("Fire1") && Time.time - lastShotTime > Cooldown)
         {
@@ -47,19 +47,25 @@ public class PlayerShooter : MonoBehaviour
             if (!Upgrade.Two.Enable){
                 var target = cam.ScreenToWorldPoint(Input.mousePosition);
                 Vector2 direction = (target - transform.position).normalized;
-                var randomEffect = Random.Range(0, EffectsBullets.Length);
-                ShootProjectile(transform.position, direction,EffectsBullets[randomEffect].Type);
+                var effect = 0;
+                if (Upgrade.RandomEffects.Enable)
+                    effect = Random.Range(0, EffectsBullets.Length);
+                ShootProjectile(transform.position, direction,EffectsBullets[effect].Type);
             }
             else
             {
                 var randomAngle=Random.Range(0,Mathf.PI*2);
                 var target=new Vector2(Mathf.Sin(randomAngle),Mathf.Cos(randomAngle));
-                var randomEffect = Random.Range(0, EffectsBullets.Length);
-                ShootProjectile(transform.position,target,EffectsBullets[randomEffect].Type);
+                var effect = 0;
+                if (Upgrade.RandomEffects.Enable)
+                    effect = Random.Range(0, EffectsBullets.Length);
+                ShootProjectile(transform.position,target,EffectsBullets[effect].Type);
                 randomAngle=Random.Range(0,Mathf.PI*2);
                 target = new Vector2(Mathf.Sin(randomAngle),Mathf.Cos(randomAngle));
-                randomEffect = Random.Range(0, EffectsBullets.Length);
-                ShootProjectile(transform.position,target,EffectsBullets[randomEffect].Type);
+                effect = 0;
+                if (Upgrade.RandomEffects.Enable)
+                    effect = Random.Range(0, EffectsBullets.Length);
+                ShootProjectile(transform.position,target,EffectsBullets[effect].Type);
             }
         }
     }
@@ -90,9 +96,9 @@ public class PlayerShooter : MonoBehaviour
 
             if (currentBullet !=null)
             {
-                var gameBullet=Instantiate(currentBullet, position+direction.normalized*2, Quaternion.identity);
+                var gameBullet=Instantiate(currentBullet, position+direction.normalized, Quaternion.identity);
                 var bulletScript = gameBullet.GetComponent<Bullet>();
-                bulletScript.SetupBullet(GetComponent<CharacterController>(),direction,effect,Upgrade,EffectDetails,isRing);
+                bulletScript.SetupBullet(GetComponent<CharacterController>(),direction,effect,Upgrade,EffectDetails, explosion, isRing);
             }
             else
             {

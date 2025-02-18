@@ -2609,17 +2609,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ada723a2920e41da890df5bbe87a29e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Range: 0
   Upgrade:
     Two:
-      Enable: 0
+      Enable: 1
     RandomDamage:
       Enable: 0
       MinDamage: 0
       MaxDamage: 0
     Explosion:
-      Enable: 0
-      Radius: 0
+      Enable: 1
+      Radius: 1
     RandomEffects:
       Enable: 0
     DamageArea:
@@ -2632,9 +2631,8 @@ MonoBehaviour:
       Speed: 10
       TimeOut: 10
     Penetration:
-      Enable: 0
-  Cooldown: 0
-  Damage: 0
+      Enable: 1
+  Cooldown: 2
   EffectsBullets:
   - Type: 0
     Bullet: {fileID: 3145801133738592764, guid: 6c5aa777bf3c6fe45ba8bef892f55c73, type: 3}
@@ -2661,27 +2659,33 @@ MonoBehaviour:
     ExplosionBullet: {fileID: 2809807910107300802, guid: a82611dcdb3d1a048bbb3b3d4251fc75, type: 3}
     ShotgunBullet: {fileID: 0}
     ExplosionShotgunBullet: {fileID: 0}
+  - Type: 3
+    Bullet: {fileID: 743125118165745930, guid: 19af302c649c8a04e87d9671afb0307a, type: 3}
+    ExplosionBullet: {fileID: 8190729885337702753, guid: 3baaa6704cb84f948a681476ee4941af, type: 3}
+    ShotgunBullet: {fileID: 0}
+    ExplosionShotgunBullet: {fileID: 0}
   EffectDetails:
     None:
       Damage: 10
-      Speed: 10
+      Speed: 5
       Range: 100
     Heal:
-      EffectDuration: 0
-      HealPerTick: 0
-      nrTicks: 0
+      EffectDuration: 3
+      HealPerTick: 1
+      nrTicks: 10
     Speed:
-      EffectDuration: 0
-      multiplier: 0
+      EffectDuration: 3
+      multiplier: 5
     Poison:
-      EffectDuration: 0
-      DamagePerTick: 0
-      nrTicks: 0
+      EffectDuration: 3
+      DamagePerTick: 1
+      nrTicks: 5
     Freeze:
-      EffectDuration: 0
-      multiplier: 0
+      EffectDuration: 3
+      multiplier: 5
     Immunity:
-      EffectDuration: 0
+      EffectDuration: 3
+  explosion: {fileID: 1355589269588516107, guid: 339ff9de6eae0384fa442bdd9872b22f, type: 3}
   hasRing: 0
 --- !u!114 &889823014
 MonoBehaviour:
@@ -2711,6 +2715,33 @@ MonoBehaviour:
   maxHealth: 100
   xp: 0
   immune: 0
+--- !u!54 &889823018
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 521765968}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 1
 --- !u!1001 &1079088116
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2788,6 +2819,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
       insertIndex: -1
       addedObject: {fileID: 889823014}
+    - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 889823018}
   m_SourcePrefab: {fileID: 100100000, guid: 5649d83db5479374591b139e9478c395, type: 3}
 --- !u!1 &1140232562
 GameObject:
@@ -3125,7 +3159,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerController: {fileID: 889823007}
   radius: 5
-  spawnTime: 3
+  spawnTime: 5
   enemies:
   - prefab: {fileID: 4243280258113275127, guid: bfd6491781a443c468b351b712f1d120, type: 3}
     spawnRate: 1
