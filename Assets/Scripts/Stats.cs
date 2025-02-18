@@ -9,8 +9,8 @@ public class Stats : MonoBehaviour
     public float xp=0;
     public bool immune = false;
     public float level=1;
-    public float minutes=0;
-    public float seconds=0;
+    private int _minutes=0;
+    private int _seconds=0;
     public float kills=0;
     public float coins=0;
 
@@ -31,10 +31,14 @@ public class Stats : MonoBehaviour
         health = maxHealth;
     }
 
-    void FixedUpdate()
+    void Update()
     {
         CaculateTime();
         UpdateTimer();
+    }
+
+    void FixedUpdate()
+    {
         /// THIS IS INNEFICIENT, CALL UPDATE ONLY WHEN DATA CHANGES
         //UpdateCoins();
         //UpdateKills();
@@ -63,11 +67,8 @@ public class Stats : MonoBehaviour
     }
 
     public void CaculateTime(){
-        seconds += Time.deltaTime;
-        if(seconds>60){
-            seconds=0;
-            minutes++;
-        }
+        _minutes = Mathf.FloorToInt(Time.time/60);
+        _seconds = Mathf.FloorToInt(Time.time%60);
     }
 
     /// UI UPDATE FUNCIONS
@@ -84,7 +85,7 @@ public class Stats : MonoBehaviour
 
     public void UpdateTimer()
     {
-        timerUI.text = minutes + ":" + (int)seconds;
+        timerUI.text = $"{_minutes:D2}:{_seconds:D2}";
     }
 
     public void UpdateCoins()
