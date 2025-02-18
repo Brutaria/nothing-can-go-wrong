@@ -57,7 +57,7 @@ public class Edge
 public class EnemyMovement : MonoBehaviour
 {
     // Start is called before the first frame update
-    public CharacterController player_controller;
+    private CharacterController player_controller;
     private CharacterController controller;
     public float speed;
     public LayerMask obstacleLayer;
@@ -68,7 +68,7 @@ public class EnemyMovement : MonoBehaviour
     
     void Start()
     {
-        
+        player_controller = GameObject.FindGameObjectWithTag("Player").GetComponent<CharacterController>();
         controller = GetComponent<CharacterController>();
     }
 

@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7460936462283350171}
   - component: {fileID: 5481108076377403032}
+  - component: {fileID: 3457524395608254160}
+  - component: {fileID: -5038882646275816104}
   m_Layer: 0
   m_Name: FAttack
   m_TagString: Untagged
@@ -84,3 +86,91 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &3457524395608254160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743125118165745930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b1ae6baa0d5140638e0491fd83b6e22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effect: 0
+  upgrade:
+    Two:
+      Enable: 0
+    RandomDamage:
+      Enable: 0
+      MinDamage: 0
+      MaxDamage: 0
+    Explosion:
+      Enable: 0
+      Radius: 0
+    RandomEffects:
+      Enable: 0
+    DamageArea:
+      Enable: 0
+      Radius: 0
+      DamageTick: 0
+    Ring:
+      Enable: 0
+      Radius: 0
+      Speed: 0
+      TimeOut: 0
+    Penetration:
+      Enable: 0
+  effectDetails:
+    None:
+      Damage: 0
+      Speed: 0
+      Range: 0
+    Heal:
+      EffectDuration: 0
+      HealPerTick: 0
+      nrTicks: 0
+    Speed:
+      EffectDuration: 0
+      multiplier: 0
+    Poison:
+      EffectDuration: 0
+      DamagePerTick: 0
+      nrTicks: 0
+    Freeze:
+      EffectDuration: 0
+      multiplier: 0
+    Immunity:
+      EffectDuration: 0
+  movement: {x: 0, y: 0}
+  player: {fileID: 0}
+  isRing: 0
+  angle: 0
+--- !u!54 &-5038882646275816104
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743125118165745930}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0

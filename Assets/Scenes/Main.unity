@@ -2510,6 +2510,11 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &521765968 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
+  m_PrefabInstance: {fileID: 1079088116}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &554564771
 GameObject:
   m_ObjectHideFlags: 0
@@ -2592,6 +2597,120 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3961657199747502322, guid: 5649d83db5479374591b139e9478c395, type: 3}
   m_PrefabInstance: {fileID: 1079088116}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &889823011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 521765968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ada723a2920e41da890df5bbe87a29e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Range: 0
+  Upgrade:
+    Two:
+      Enable: 0
+    RandomDamage:
+      Enable: 0
+      MinDamage: 0
+      MaxDamage: 0
+    Explosion:
+      Enable: 0
+      Radius: 0
+    RandomEffects:
+      Enable: 0
+    DamageArea:
+      Enable: 0
+      Radius: 0
+      DamageTick: 0
+    Ring:
+      Enable: 1
+      Radius: 5
+      Speed: 10
+      TimeOut: 10
+    Penetration:
+      Enable: 0
+  Cooldown: 0
+  Damage: 0
+  EffectsBullets:
+  - Type: 0
+    Bullet: {fileID: 3145801133738592764, guid: 6c5aa777bf3c6fe45ba8bef892f55c73, type: 3}
+    ExplosionBullet: {fileID: 7054609786392309230, guid: a2940f245f3b55344ad8533134b824a2, type: 3}
+    ShotgunBullet: {fileID: 0}
+    ExplosionShotgunBullet: {fileID: 0}
+  - Type: 1
+    Bullet: {fileID: 2437846778309728566, guid: 1de9b1a19fb7d1d4eadfcba00579d69f, type: 3}
+    ExplosionBullet: {fileID: 6446158415739588372, guid: d50f1c46396ce2542b06f311739b5de9, type: 3}
+    ShotgunBullet: {fileID: 0}
+    ExplosionShotgunBullet: {fileID: 0}
+  - Type: 5
+    Bullet: {fileID: 162497330283953396, guid: 5d944e40f6196b5458af22e9d4e7c137, type: 3}
+    ExplosionBullet: {fileID: 8655246140167364675, guid: 5a1f3ef4064705048be24c3022a06934, type: 3}
+    ShotgunBullet: {fileID: 0}
+    ExplosionShotgunBullet: {fileID: 0}
+  - Type: 2
+    Bullet: {fileID: 6184084903835577591, guid: fb57c39a2cdb5e242b89e8697962269b, type: 3}
+    ExplosionBullet: {fileID: 5250398277306676482, guid: 23fb2e5ca7b8e7b44be266edac4aec4e, type: 3}
+    ShotgunBullet: {fileID: 0}
+    ExplosionShotgunBullet: {fileID: 0}
+  - Type: 4
+    Bullet: {fileID: 3010621367457181104, guid: b6b16829a1da40b41b641697e5a4e7f7, type: 3}
+    ExplosionBullet: {fileID: 2809807910107300802, guid: a82611dcdb3d1a048bbb3b3d4251fc75, type: 3}
+    ShotgunBullet: {fileID: 0}
+    ExplosionShotgunBullet: {fileID: 0}
+  EffectDetails:
+    None:
+      Damage: 10
+      Speed: 10
+      Range: 100
+    Heal:
+      EffectDuration: 0
+      HealPerTick: 0
+      nrTicks: 0
+    Speed:
+      EffectDuration: 0
+      multiplier: 0
+    Poison:
+      EffectDuration: 0
+      DamagePerTick: 0
+      nrTicks: 0
+    Freeze:
+      EffectDuration: 0
+      multiplier: 0
+    Immunity:
+      EffectDuration: 0
+  hasRing: 0
+--- !u!114 &889823014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 521765968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d82fc9895d26c4f2586002e7bbfa87e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &889823015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 521765968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74c54749fd624608b23592720f194517, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 0
+  maxHealth: 100
+  xp: 0
+  immune: 0
 --- !u!1001 &1079088116
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2603,6 +2722,10 @@ PrefabInstance:
     - target: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
       propertyPath: m_Name
       value: player
+      objectReference: {fileID: 0}
+    - target: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      propertyPath: m_TagString
+      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 3329632082115357227, guid: 5649d83db5479374591b139e9478c395, type: 3}
       propertyPath: maxSpeed
@@ -2655,7 +2778,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 889823011}
+    - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 889823015}
+    - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 889823014}
   m_SourcePrefab: {fileID: 100100000, guid: 5649d83db5479374591b139e9478c395, type: 3}
 --- !u!1 &1140232562
 GameObject:
@@ -2994,7 +3126,9 @@ MonoBehaviour:
   playerController: {fileID: 889823007}
   radius: 5
   spawnTime: 3
-  enemies: []
+  enemies:
+  - prefab: {fileID: 4243280258113275127, guid: bfd6491781a443c468b351b712f1d120, type: 3}
+    spawnRate: 1
 --- !u!4 &1908007179
 Transform:
   m_ObjectHideFlags: 0
