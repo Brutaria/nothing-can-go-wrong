@@ -172,6 +172,9 @@ MonoBehaviour:
   renderdist: 32
   scale: 2
   seed: 123
+  octaves: 6
+  persistance: 0.5
+  lacunarity: 2
   _tilemap: {fileID: 1562358221}
   _tiles:
   - {fileID: 11400000, guid: 49d7a700102740a4b97ae7548875783a, type: 2}
@@ -183,6 +186,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f33ea7422f76fca49a10b66715dd9641, type: 2}
   - {fileID: 11400000, guid: 269182b306c9f0645b070069e87988a7, type: 2}
   _playerpos: {fileID: 1179620527}
+  maxNoiseHeight: -3.4028235e+38
+  minNoiseHeight: 3.4028235e+38
 --- !u!1001 &1179620525
 PrefabInstance:
   m_ObjectHideFlags: 0
