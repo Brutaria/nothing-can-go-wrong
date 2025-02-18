@@ -36,6 +36,7 @@ public class PlayerMovement : MonoBehaviour
         float vertical = Input.GetAxis("Vertical");
         float horizontal = Input.GetAxis("Horizontal");
         Vector3 movement = new Vector3(horizontal, vertical, 0);
+        if(movement.magnitude>1)movement=movement.normalized;
         
         //Flip player 
         if (horizontal > 0)
@@ -58,7 +59,6 @@ public class PlayerMovement : MonoBehaviour
         
         if (accelerationBased)
         {
-            movement=movement.normalized;
             if (movement.magnitude > 0)
             {
                 // Accelerate towards max speed
@@ -72,7 +72,7 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            _velocity = new Vector3(horizontal, vertical, 0) * _speed;
+            _velocity = movement * _speed;
         }
         
         controller.Move(_velocity*Time.deltaTime);
