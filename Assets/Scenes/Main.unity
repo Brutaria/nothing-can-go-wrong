@@ -2627,9 +2627,9 @@ MonoBehaviour:
       DamageTick: 0
     Ring:
       Enable: 1
-      Radius: 5
+      Radius: 2
       Speed: 10
-      TimeOut: 10
+      TimeOut: 5
     Penetration:
       Enable: 0
   Cooldown: 1
@@ -2710,6 +2710,11 @@ MonoBehaviour:
   maxHealth: 100
   xp: 0
   immune: 0
+  level: 1
+  minutes: 0
+  seconds: 0
+  kills: 0
+  coins: 0
 --- !u!1 &974832888
 GameObject:
   m_ObjectHideFlags: 0

@@ -202,7 +202,7 @@ public class EnemyMovement : MonoBehaviour
                 {
                     List<Position> path = new List<Position>();
                     path.Add(node);
-                    while (!closed[path.Last()].start.Equals(player_point))
+                    while (!path.Last().Equals(player_point) && !closed[path.Last()].start.Equals(player_point))
                     {
                         path.Add(closed[path.Last()].start);
                     }
