@@ -229,7 +229,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8147362560484e5b8380fe10baa61f28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 0
+  speed: 5
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 8

@@ -41,6 +41,7 @@ public class WordGen : MonoBehaviour
     public float lacunarity = 2f;
 
     public Tilemap _tilemap;
+    public Tilemap _watertilemap;
     public Tile[] _tiles;
     public Transform _playerpos;
 
@@ -102,10 +103,17 @@ public class WordGen : MonoBehaviour
                 Tile selectedTile = SampleToTile(noiseMap[x + addx, y + addy]);
 
                 int dist = Mathf.Abs(x - posX) + Mathf.Abs(y - posY);
-                if (dist <= renderdist)
-                    _tilemap.SetTile(tilePosition, selectedTile);
-                else
+                if (dist <= renderdist){
+                    ///PLACE WATER IN HITBOX TILEMAPS
+                    if(selectedTile == _tiles[0])
+                        _watertilemap.SetTile(tilePosition, selectedTile);
+                    else
+                        _tilemap.SetTile(tilePosition, selectedTile);
+                }
+                else{
                     _tilemap.SetTile(tilePosition, null);
+                    _watertilemap.SetTile(tilePosition, null);
+                }
             }
         }
     }
@@ -288,17 +296,17 @@ public class WordGen : MonoBehaviour
     {
         if (sample < 0.125f)
             return _tiles[0];
-        if (sample > 0.125f && sample < 0.25f)
+        if (sample >= 0.125f && sample < 0.25f)
             return _tiles[1];
-        if (sample > 0.25f && sample < 0.4f)
+        if (sample >= 0.25f && sample < 0.4f)
             return _tiles[2];
-        if (sample > 0.4f && sample < 0.6f)
+        if (sample >= 0.4f && sample < 0.6f)
             return _tiles[3];
-        if (sample > 0.6f && sample < 0.75f)
+        if (sample >= 0.6f && sample < 0.75f)
             return _tiles[4];
-        if (sample > 0.75f && sample < 0.875f)
+        if (sample >= 0.75f && sample < 0.875f)
             return _tiles[5];
-        if (sample > 0.875f)
+        if (sample >= 0.875f)
             return _tiles[6];
         return _tiles[0];
     }
