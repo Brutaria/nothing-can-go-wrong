@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using NothingCanGoWrong.Extensions;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -80,5 +81,6 @@ public class PlayerMovement : MonoBehaviour
         }
         
         _controller.Move(_velocity*Time.deltaTime);
+        transform.position = transform.position.ToVector2();
     }
 }

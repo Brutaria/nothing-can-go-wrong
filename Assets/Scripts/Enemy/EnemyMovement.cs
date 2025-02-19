@@ -107,6 +107,7 @@ public class EnemyMovement : MonoBehaviour
             motion.Normalize();
             motion *= speed;
             controller.Move( motion * Time.deltaTime);
+            transform.position= transform.position.ToVector2();
         }
 
 

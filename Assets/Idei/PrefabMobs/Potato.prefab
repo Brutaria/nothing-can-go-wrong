@@ -229,7 +229,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8147362560484e5b8380fe10baa61f28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 3
+  speed: 0
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -269,10 +269,10 @@ CharacterController:
   serializedVersion: 3
   m_Height: 0.93
   m_Radius: 0.4
-  m_SlopeLimit: 45
+  m_SlopeLimit: 0
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
+  m_MinMoveDistance: 0.01
   m_Center: {x: 0.06, y: 0.08, z: 0}
 --- !u!114 &-7097072867520016616
 MonoBehaviour:
