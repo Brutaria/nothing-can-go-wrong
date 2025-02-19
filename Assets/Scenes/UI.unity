@@ -455,6 +455,26 @@ PrefabInstance:
       propertyPath: controller
       value: 
       objectReference: {fileID: 729390220}
+    - target: {fileID: 3329632082115357227, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      propertyPath: randomSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3329632082115357227, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      propertyPath: acceleration
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3329632082115357227, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      propertyPath: deceleration
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3329632082115357227, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      propertyPath: minRandSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3329632082115357227, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      propertyPath: accelerationBased
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3961657199747502322, guid: 5649d83db5479374591b139e9478c395, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -565,8 +585,6 @@ MonoBehaviour:
   xp: 0
   immune: 0
   level: 1
-  minutes: 0
-  seconds: 0
   kills: 0
   coins: 0
 --- !u!114 &729390224
@@ -583,16 +601,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Upgrade:
     Two:
-      Enable: 0
+      Enable: 1
     RandomDamage:
-      Enable: 0
-      MinDamage: 0
-      MaxDamage: 0
+      Enable: 1
+      MinDamage: 1
+      MaxDamage: 10
     Explosion:
-      Enable: 0
-      Radius: 0
+      Enable: 1
+      Radius: 1
     RandomEffects:
-      Enable: 0
+      Enable: 1
     DamageArea:
       Enable: 0
       Radius: 0
@@ -603,34 +621,45 @@ MonoBehaviour:
       Speed: 10
       TimeOut: 10
     Penetration:
-      Enable: 0
+      Enable: 1
+    ShotGun:
+      Enable: 1
+      Range: 5
+      Multiplier: 6
+      NrProjectiles: 5
+      Angle: 0.3
   Cooldown: 0
   EffectsBullets:
   - Type: 0
     Bullet: {fileID: 3145801133738592764, guid: 6c5aa777bf3c6fe45ba8bef892f55c73, type: 3}
     ExplosionBullet: {fileID: 7054609786392309230, guid: a2940f245f3b55344ad8533134b824a2, type: 3}
-    ShotgunBullet: {fileID: 0}
-    ExplosionShotgunBullet: {fileID: 0}
+    ShotgunBullet: {fileID: 5294191214763683407, guid: 769755bb8c4e56949b434fbbefce16f6, type: 3}
+    ExplosionShotgunBullet: {fileID: 3483067624985865836, guid: 19c0e3ecb39d4a549b19b4f3ba4b3c2f, type: 3}
   - Type: 1
     Bullet: {fileID: 2437846778309728566, guid: 1de9b1a19fb7d1d4eadfcba00579d69f, type: 3}
     ExplosionBullet: {fileID: 6446158415739588372, guid: d50f1c46396ce2542b06f311739b5de9, type: 3}
-    ShotgunBullet: {fileID: 0}
-    ExplosionShotgunBullet: {fileID: 0}
+    ShotgunBullet: {fileID: 5294191214763683407, guid: 769755bb8c4e56949b434fbbefce16f6, type: 3}
+    ExplosionShotgunBullet: {fileID: 3483067624985865836, guid: 19c0e3ecb39d4a549b19b4f3ba4b3c2f, type: 3}
   - Type: 5
     Bullet: {fileID: 162497330283953396, guid: 5d944e40f6196b5458af22e9d4e7c137, type: 3}
     ExplosionBullet: {fileID: 8655246140167364675, guid: 5a1f3ef4064705048be24c3022a06934, type: 3}
-    ShotgunBullet: {fileID: 0}
-    ExplosionShotgunBullet: {fileID: 0}
+    ShotgunBullet: {fileID: 4964335605701078469, guid: 19dae2f84daf81d4496caf748b109e48, type: 3}
+    ExplosionShotgunBullet: {fileID: 197405729795243376, guid: b53ce2c5ecb89544caef2323c5e2145e, type: 3}
   - Type: 2
     Bullet: {fileID: 6184084903835577591, guid: fb57c39a2cdb5e242b89e8697962269b, type: 3}
     ExplosionBullet: {fileID: 5250398277306676482, guid: 23fb2e5ca7b8e7b44be266edac4aec4e, type: 3}
-    ShotgunBullet: {fileID: 0}
-    ExplosionShotgunBullet: {fileID: 0}
+    ShotgunBullet: {fileID: 7601577097978397653, guid: f2304cca9ff4f5e4eae7292451e153ba, type: 3}
+    ExplosionShotgunBullet: {fileID: 8641028074289687314, guid: 8e22df1b0e90e5b4bba9ea7fbb0770bb, type: 3}
   - Type: 4
     Bullet: {fileID: 3010621367457181104, guid: b6b16829a1da40b41b641697e5a4e7f7, type: 3}
     ExplosionBullet: {fileID: 2809807910107300802, guid: a82611dcdb3d1a048bbb3b3d4251fc75, type: 3}
-    ShotgunBullet: {fileID: 0}
-    ExplosionShotgunBullet: {fileID: 0}
+    ShotgunBullet: {fileID: 6224892206612252062, guid: 92f4bdc088aef454cbf02ee85e075809, type: 3}
+    ExplosionShotgunBullet: {fileID: 4588254004089677215, guid: d676739bd599eb64dabc646de3900ea5, type: 3}
+  - Type: 3
+    Bullet: {fileID: 743125118165745930, guid: 19af302c649c8a04e87d9671afb0307a, type: 3}
+    ExplosionBullet: {fileID: 8190729885337702753, guid: 3baaa6704cb84f948a681476ee4941af, type: 3}
+    ShotgunBullet: {fileID: 4926204626160597707, guid: b20868faaa1d41e45a7358938c161469, type: 3}
+    ExplosionShotgunBullet: {fileID: 360708333295598988, guid: e3524105cdb9807428f8182eb8be3d92, type: 3}
   EffectDetails:
     None:
       Damage: 10
@@ -652,7 +681,8 @@ MonoBehaviour:
       multiplier: 0
     Immunity:
       EffectDuration: 0
-  explosion: {fileID: 0}
+  explosion: {fileID: 1355589269588516107, guid: 339ff9de6eae0384fa442bdd9872b22f, type: 3}
+  distanceFromPlayer: 2
   hasRing: 0
 --- !u!1 &827954738
 GameObject:

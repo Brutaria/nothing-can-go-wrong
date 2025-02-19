@@ -18,6 +18,7 @@ public class PlayerShooter : MonoBehaviour
     public GameObject explosion;
     private float lastShotTime;
     private float lastRingTime;
+    public float distanceFromPlayer;
 
     [HideInInspector]public  bool hasRing = false;
     // Start is called before the first frame update
@@ -96,9 +97,28 @@ public class PlayerShooter : MonoBehaviour
 
             if (currentBullet !=null)
             {
-                var gameBullet=Instantiate(currentBullet, position+direction.normalized, Quaternion.identity);
-                var bulletScript = gameBullet.GetComponent<Bullet>();
-                bulletScript.SetupBullet(GetComponent<CharacterController>(),direction,effect,Upgrade,EffectDetails, explosion, isRing);
+                if (!Upgrade.ShotGun.Enable)
+                {
+                    var gameBullet = Instantiate(currentBullet, position + direction.normalized*distanceFromPlayer, Quaternion.identity);
+                    var bulletScript = gameBullet.GetComponent<Bullet>();
+                    bulletScript.SetupBullet(GetComponent<CharacterController>(), direction, effect, Upgrade,
+                        EffectDetails, explosion, isRing);
+                }
+                else
+                {
+                    var angle = Mathf.Atan2(direction.y,direction.x)-Upgrade.ShotGun.Angle;
+                    var diff = 2*Upgrade.ShotGun.Angle / Upgrade.ShotGun.NrProjectiles;
+                    for (int i = 0; i < Upgrade.ShotGun.NrProjectiles; i++)
+                    {
+                        angle += diff;
+                        direction=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle));
+                        var gameBullet = Instantiate(currentBullet,
+                            position + direction.normalized * distanceFromPlayer, Quaternion.identity);
+                        var bulletScript = gameBullet.GetComponent<Bullet>();
+                        bulletScript.SetupBullet(GetComponent<CharacterController>(), direction, effect, Upgrade,
+                            EffectDetails, explosion, isRing);
+                    }
+                }
             }
             else
             {

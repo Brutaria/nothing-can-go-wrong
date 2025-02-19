@@ -102,10 +102,13 @@ namespace NothingCanGoWrong.Abilities
         public float Speed;
         public float TimeOut;
     }
-
+    [System.Serializable]
     public class ShotGunDetails : AbilityDetails
     {
         public float Range;
+        public float Multiplier;
+        public float NrProjectiles;
+        public float Angle;
     }
 
     [System.Serializable]

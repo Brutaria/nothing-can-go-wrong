@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -4473186695779765781}
   m_Layer: 0
   m_Name: IEAttack
-  m_TagString: Untagged
+  m_TagString: Bullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -123,6 +123,12 @@ MonoBehaviour:
       TimeOut: 0
     Penetration:
       Enable: 0
+    ShotGun:
+      Enable: 0
+      Range: 0
+      Damage: 0
+      NrProjectiles: 0
+      Angle: 0
   effectDetails:
     None:
       Damage: 0
@@ -146,6 +152,7 @@ MonoBehaviour:
       EffectDuration: 0
   movement: {x: 0, y: 0}
   player: {fileID: 0}
+  explosion: {fileID: 0}
   isRing: 0
   angle: 0
 --- !u!54 &-3189863184651401742

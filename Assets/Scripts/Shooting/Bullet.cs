@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using NothingCanGoWrong.Abilities;
+using UnityEngine.Assertions.Must;
 using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
 
@@ -17,6 +18,7 @@ public class Bullet : MonoBehaviour
     public CharacterController player;
     private Rigidbody body;
     public GameObject explosion;
+    public Vector3 origin;
     
     public bool isRing;
 
@@ -27,6 +29,7 @@ public class Bullet : MonoBehaviour
     void Start()
     {
         body = GetComponent<Rigidbody>();
+        origin = transform.position;
     }
 
     // Update is called once per frame
@@ -46,7 +49,7 @@ public class Bullet : MonoBehaviour
             body.MovePosition(body.position + new Vector3(movement.x, movement.y, 0));
         }
 
-        if ((transform.position - player.transform.position).magnitude > effectDetails.None.Range)
+        if ((transform.position - origin).magnitude > GetRange())
         {
             Destroy(gameObject);
         }
@@ -65,16 +68,36 @@ public class Bullet : MonoBehaviour
 
     public float GetDamage()
     {
-        if (!upgrade.RandomDamage.Enable)
+        if (!upgrade.RandomDamage.Enable && !upgrade.ShotGun.Enable)
         {
             return effectDetails.None.Damage;
+            
+        }else if (upgrade.ShotGun.Enable && upgrade.RandomDamage.Enable)
+        {
+            return Random.Range(upgrade.RandomDamage.MinDamage, upgrade.RandomDamage.MaxDamage) /
+                   upgrade.ShotGun.Multiplier;
         }
-        else
+        else if(upgrade.RandomDamage.Enable)
         {
             return Random.Range(upgrade.RandomDamage.MinDamage, upgrade.RandomDamage.MaxDamage);
         }
+        else
+        {
+            return effectDetails.None.Damage / upgrade.ShotGun.Multiplier;
+        }
     }
-    
+
+    public float GetRange()
+    {
+        if (upgrade.ShotGun.Enable)
+        {
+            return upgrade.ShotGun.Range;
+        }
+        else
+        {
+            return effectDetails.None.Range;
+        }
+    }
     private void OnTriggerEnter(Collider other)
     {
         if (upgrade.Explosion.Enable == false)
@@ -118,13 +141,14 @@ public class Bullet : MonoBehaviour
                     movement = new Vector2(Mathf.Sin(randomAngle), Mathf.Cos(randomAngle));
                 }
             }
-            else
+            else if(!other.gameObject.CompareTag("Bullet"))
             {
                 Destroy(gameObject);
             }
         }
         else
         {
+            if(other.gameObject.CompareTag("Bullet"))return;
             foreach (var collider in Physics.OverlapSphere(transform.position, upgrade.Explosion.Radius))
             {
                 if (collider.gameObject.CompareTag("Player") || collider.gameObject.CompareTag("Enemies"))

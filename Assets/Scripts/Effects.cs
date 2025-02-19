@@ -7,7 +7,7 @@ public class Effects : MonoBehaviour
 {
     PlayerMovement playerMovement;
     private EnemyMovement enemyMovement;
-    Stats stats;
+    Health health;
     void Start()
     {
         if (CompareTag("Player"))
@@ -22,7 +22,7 @@ public class Effects : MonoBehaviour
         {
             Debug.LogError("No player or enemies found");
         }
-        stats = GetComponent<Stats>();
+        health = GetComponent<Health>();
     }
 
     float GetSpeed()
@@ -77,9 +77,9 @@ public class Effects : MonoBehaviour
 
     private IEnumerator ImmuneCoroutine(float duration)
     {
-        stats.immune = true;
+        health.immune = true;
         yield return new WaitForSeconds(duration);
-        stats.immune = false;
+        health.immune = false;
     }
 
     public void ApplyPoison(float damage, int ticks, float duration)
@@ -92,7 +92,7 @@ public class Effects : MonoBehaviour
     {
         for (int i = 0; i < ticks; i++)
         {
-            stats.Damage(damage);
+            health.Damage(damage);
             yield return new WaitForSeconds(waitTime);
         }
     }
@@ -107,13 +107,13 @@ public class Effects : MonoBehaviour
     {
         for (int i = 0; i < ticks; i++)
         {
-            stats.Heal(heal);
+            health.Heal(heal);
             yield return new WaitForSeconds(waitTime);
         }
     }
 
     public void ApplyDamage(float damage)
     {
-        stats.Damage(damage);
+        health.Damage(damage);
     }
 }

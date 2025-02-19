@@ -4,10 +4,8 @@ using TMPro;
 
 public class Stats : MonoBehaviour
 {
-    public float health;
-    public float maxHealth;
+    
     public float xp=0;
-    public bool immune = false;
     public float level=1;
     private int _minutes=0;
     private int _seconds=0;
@@ -27,8 +25,6 @@ public class Stats : MonoBehaviour
         timerUI = GameObject.Find("TimerUI").GetComponent<TextMeshProUGUI>();
         coinsUI = GameObject.Find("CoinsUI").GetComponent<TextMeshProUGUI>();
         killsUI = GameObject.Find("KillsUI").GetComponent<TextMeshProUGUI>();
-
-        health = maxHealth;
     }
 
     void Update()
@@ -45,25 +41,6 @@ public class Stats : MonoBehaviour
         //UpdateLevel();
         //UpdateTimer();
         //UpdateXpBar();
-    }
-
-    public void Damage(float damage)
-    {
-        if (immune)
-        {
-            return;
-        }
-        health -= damage;
-        if (health <= 0)
-        {
-            Destroy(gameObject);
-        }
-    }
-
-    public void Heal(float heal)
-    {
-        if(health + heal <= maxHealth)
-            health += heal;
     }
 
     public void CaculateTime(){

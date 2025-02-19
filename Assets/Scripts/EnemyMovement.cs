@@ -106,7 +106,11 @@ public class EnemyMovement : MonoBehaviour
             }
 
             //Debug.DrawLine(currentPosition,nextPos,Color.red);
-            controller.Move((nextPos-currentPosition).normalized * speed * Time.deltaTime);
+            
+            var motion = (nextPos - currentPosition);
+            motion.Normalize();
+            motion *= speed;
+            controller.Move( motion * Time.deltaTime);
         }
 
 
