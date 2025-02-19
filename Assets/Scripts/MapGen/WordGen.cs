@@ -96,7 +96,7 @@ public class WordGen : MonoBehaviour
                     frequency *= lacunarity;
                 }
 
-                noiseMap[x + addx, y + addy] = Mathf.InverseLerp(-1, 1, noiseHeight);
+                noiseMap[x + addx, y + addy] = Mathf.InverseLerp(-1f, 1f, noiseHeight);
 
                 Vector3Int tilePosition = new Vector3Int(x, y, 0);
                 Tile selectedTile = SampleToTile(noiseMap[x + addx, y + addy]);
@@ -292,9 +292,9 @@ public class WordGen : MonoBehaviour
             return _tiles[1];
         if (sample > 0.25f && sample < 0.4f)
             return _tiles[2];
-        if (sample > 0.4f && sample < 0.675f)
+        if (sample > 0.4f && sample < 0.6f)
             return _tiles[3];
-        if (sample > 0.675f && sample < 0.75f)
+        if (sample > 0.6f && sample < 0.75f)
             return _tiles[4];
         if (sample > 0.75f && sample < 0.875f)
             return _tiles[5];
