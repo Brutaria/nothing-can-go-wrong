@@ -6,8 +6,8 @@ using Random = UnityEngine.Random;
 
 public class PlayerMovement : MonoBehaviour
 {
-    private CharacterController controller;
-    private Animator animator;
+    private CharacterController _controller;
+    private Animator _animator;
     private Vector3 _velocity = Vector3.zero;
     
     private float _speed;
@@ -15,23 +15,27 @@ public class PlayerMovement : MonoBehaviour
     
     public bool randomSpeed;
     public float minRandSpeed;
-    
-    public bool accelerationBased;
-    public float acceleration;
-    public float deceleration;
-    
+    [Serializable]
+    public class AccelerationDetails
+    {
+        public bool enable;
+        public float acceleration;
+        public float deceleration;
+    };
+    public AccelerationDetails acceleration;
+
     // Start is called before the first frame update
     void Start()
     {
-        controller = GetComponent<CharacterController>();
-        animator = GetComponent<Animator>();
+        _controller = GetComponent<CharacterController>();
+        _animator = GetComponent<Animator>();
         _speed = maxSpeed;
     }
 
     // Update is called once per frame
     void Update()
     {
-        animator.SetBool("moving", _velocity.magnitude > 0.01);
+        _animator.SetBool("moving", _velocity.magnitude > 0.01);
         
         float vertical = Input.GetAxis("Vertical");
         float horizontal = Input.GetAxis("Horizontal");
@@ -41,11 +45,11 @@ public class PlayerMovement : MonoBehaviour
         //Flip player 
         if (horizontal > 0)
         {
-            controller.transform.localScale = new Vector3(1, 1, 1);
+            _controller.transform.localScale = new Vector3(1, 1, 1);
         }
         else if (horizontal < 0)
         {
-            controller.transform.localScale = new Vector3(-1, 1, 1);
+            _controller.transform.localScale = new Vector3(-1, 1, 1);
         }
         
         if (Math.Abs(_velocity.magnitude)<0.01 && movement.magnitude > 0 && randomSpeed)
@@ -57,17 +61,17 @@ public class PlayerMovement : MonoBehaviour
             _speed = maxSpeed;
         }
         
-        if (accelerationBased)
+        if (acceleration.enable)
         {
             if (movement.magnitude > 0)
             {
                 // Accelerate towards max speed
-                _velocity = Vector3.Lerp(_velocity, movement * _speed, acceleration * Time.deltaTime);
+                _velocity = Vector3.Lerp(_velocity, movement * _speed, acceleration.acceleration * Time.deltaTime);
             }
             else
             {
                 // Decelerate smoothly
-                _velocity = Vector3.Lerp(_velocity, Vector3.zero, deceleration * Time.deltaTime);
+                _velocity = Vector3.Lerp(_velocity, Vector3.zero, acceleration.deceleration * Time.deltaTime);
             }
         }
         else
@@ -75,6 +79,6 @@ public class PlayerMovement : MonoBehaviour
             _velocity = movement * _speed;
         }
         
-        controller.Move(_velocity*Time.deltaTime);
+        _controller.Move(_velocity*Time.deltaTime);
     }
 }

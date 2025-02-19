@@ -24,7 +24,6 @@ public class Bullet : MonoBehaviour
     private Upgrades upgrade;
     private CharacterController player;
     
-    
     private GameObject explosion;
     
 
@@ -157,7 +156,6 @@ public class Bullet : MonoBehaviour
             {
                 if (collider.gameObject.CompareTag("Player") || collider.gameObject.CompareTag("Enemies"))
                 {
-                    nrHit++;
                     var effectManager = collider.gameObject.GetComponent<Effects>();
                     switch (effect)
                     {

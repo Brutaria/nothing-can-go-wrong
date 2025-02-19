@@ -7,10 +7,15 @@ public class Health : MonoBehaviour
     public float health;
     public float maxHealth;
     public bool immune = false;
+    private Stats playerStats;
     // Start is called before the first frame update
     void Start()
     {
         health = maxHealth;
+        if (CompareTag("Enemies"))
+        {
+            playerStats = GameObject.FindGameObjectWithTag("Player").GetComponent<Stats>(); 
+        }
     }
     public void Damage(float damage)
     {
@@ -22,6 +27,11 @@ public class Health : MonoBehaviour
         health -= damage;
         if (health <= 0)
         {
+            if (CompareTag("Enemies"))
+            {
+                playerStats.kills++;
+                playerStats.UpdateKills();
+            }
             Destroy(gameObject);
         }
     }
