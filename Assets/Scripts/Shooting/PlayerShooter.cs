@@ -22,7 +22,7 @@ public class PlayerShooter : MonoBehaviour
     public float distanceFromPlayer;
     public GameObject dot;
     private GameObject dotInstance=null;
-    [HideInInspector]public  bool hasRing = false;
+    public  bool hasRing = false;
     
     // Start is called before the first frame update
     void Start()
@@ -37,42 +37,9 @@ public class PlayerShooter : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (dotInstance==null && Upgrade.DamageArea.Enable)
-        {
-            dotInstance=Instantiate(dot, transform.position, Quaternion.identity);
-        }else if (dotInstance != null)
-        {
-            if (!Upgrade.DamageArea.Enable)
-                Destroy(dotInstance);
-            else
-                dotInstance.transform.position = transform.position;
-        }
-
-        if (Time.time - lastDotTime > Upgrade.DamageArea.Duration && Upgrade.DamageArea.Enable)
-        {
-            lastDotTime = Time.time;
-            foreach (var other in Physics.OverlapSphere(transform.position, Upgrade.DamageArea.Radius))
-            {
-                if (other.CompareTag("Player") || other.CompareTag("Enemies"))
-                {
-                    var effect = other.GetComponent<Effects>();
-                    if(other.CompareTag("Player"))
-                        effect.ApplyDamage(Upgrade.DamageArea.PlayerDamage);
-                    else
-                        effect.ApplyDamage(Upgrade.DamageArea.EnemyDamage);
-                }
-            }
-        }
-
-        if (Upgrade.Ring.Enable && Time.time - lastRingTime > Upgrade.Ring.TimeOut && hasRing==false)
-        {
-            lastRingTime = Time.time;
-            hasRing = true;
-            var effect = 0;
-            if(Upgrade.RandomEffects.Enable)
-                effect= Random.Range(0, EffectsBullets.Length);
-            ShootProjectile(Vector2.zero, Vector2.zero,EffectsBullets[effect].Type,true);
-        }
+        UpdateDotArea();
+        UpdateRing();
+        
         if (Input.GetButtonDown("Fire1") && Time.time - lastShotTime > Cooldown)
         {
             lastShotTime = Time.time;
@@ -99,6 +66,48 @@ public class PlayerShooter : MonoBehaviour
                     effect = Random.Range(0, EffectsBullets.Length);
                 ShootProjectile(transform.position,target,EffectsBullets[effect].Type);
             }
+        }
+    }
+
+    void UpdateDotArea()
+    {
+        if (dotInstance == null && Upgrade.DamageArea.Enable)
+        {
+            dotInstance = Instantiate(dot, transform.position, Quaternion.identity);
+        }
+        else if (dotInstance != null)
+        {
+            if (!Upgrade.DamageArea.Enable)
+                Destroy(dotInstance);
+            else
+                dotInstance.transform.position = transform.position;
+        }
+
+        if (Time.time - lastDotTime > Upgrade.DamageArea.Duration && Upgrade.DamageArea.Enable)
+        {
+            lastDotTime = Time.time;
+            foreach (var other in Physics.OverlapSphere(transform.position, Upgrade.DamageArea.Radius))
+            {
+                if (other.CompareTag("Player") || other.CompareTag("Enemies"))
+                {
+                    var effect = other.GetComponent<Effects>();
+                    if (other.CompareTag("Player"))
+                        effect.ApplyDamage(Upgrade.DamageArea.PlayerDamage);
+                    else
+                        effect.ApplyDamage(Upgrade.DamageArea.EnemyDamage);
+                }
+            }
+        }
+    }
+    void UpdateRing(){
+        if (Upgrade.Ring.Enable && Time.time - lastRingTime > Upgrade.Ring.TimeOut && hasRing == false)
+        {
+            lastRingTime = Time.time;
+            hasRing = true;
+            var effect = 0;
+            if (Upgrade.RandomEffects.Enable)
+                effect = Random.Range(0, EffectsBullets.Length);
+            ShootProjectile(Vector2.zero, Vector2.zero, EffectsBullets[effect].Type, true);
         }
     }
     void ShootProjectile(Vector2 position,Vector2 direction,Effect effect=Effect.NONE,bool isRing=false)
@@ -128,7 +137,7 @@ public class PlayerShooter : MonoBehaviour
 
             if (currentBullet !=null)
             {
-                if (!Upgrade.ShotGun.Enable)
+                if (!Upgrade.ShotGun.Enable || isRing)
                 {
                     var gameBullet = Instantiate(currentBullet, position + direction.normalized*distanceFromPlayer, Quaternion.identity);
                     var bulletScript = gameBullet.GetComponent<Bullet>();
