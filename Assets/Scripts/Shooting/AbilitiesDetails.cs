@@ -92,7 +92,9 @@ namespace NothingCanGoWrong.Abilities
     public class DamageAreaDetails : AbilityDetails
     {
         public float Radius;
-        public float DamageTick;
+        public float PlayerDamage;
+        public float EnemyDamage;
+        public float Duration;
     }
 
     [System.Serializable]

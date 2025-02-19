@@ -540,6 +540,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
       insertIndex: -1
       addedObject: {fileID: 729390222}
+    - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 729390227}
   m_SourcePrefab: {fileID: 100100000, guid: 5649d83db5479374591b139e9478c395, type: 3}
 --- !u!4 &729390219 stripped
 Transform:
@@ -580,10 +583,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74c54749fd624608b23592720f194517, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: 0
-  maxHealth: 100
   xp: 0
-  immune: 0
   level: 1
   kills: 0
   coins: 0
@@ -612,9 +612,11 @@ MonoBehaviour:
     RandomEffects:
       Enable: 1
     DamageArea:
-      Enable: 0
-      Radius: 0
-      DamageTick: 0
+      Enable: 1
+      Radius: 1
+      PlayerDamage: 1
+      EnemyDamage: 10
+      Duration: 5
     Ring:
       Enable: 1
       Radius: 5
@@ -666,24 +668,40 @@ MonoBehaviour:
       Speed: 10
       Range: 100
     Heal:
-      EffectDuration: 0
-      HealPerTick: 0
-      nrTicks: 0
+      EffectDuration: 1
+      HealPerTick: 1
+      nrTicks: 1
     Speed:
-      EffectDuration: 0
-      multiplier: 0
+      EffectDuration: 1
+      multiplier: 1
     Poison:
-      EffectDuration: 0
-      DamagePerTick: 0
-      nrTicks: 0
+      EffectDuration: 1
+      DamagePerTick: 1
+      nrTicks: 11
     Freeze:
-      EffectDuration: 0
-      multiplier: 0
+      EffectDuration: 1
+      multiplier: 2
     Immunity:
-      EffectDuration: 0
+      EffectDuration: 1
   explosion: {fileID: 1355589269588516107, guid: 339ff9de6eae0384fa442bdd9872b22f, type: 3}
   distanceFromPlayer: 2
+  dot: {fileID: 6998098123128558373, guid: 2626607c08002724ab7baf89a407c125, type: 3}
   hasRing: 0
+--- !u!114 &729390227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 729390221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1351671ae931d4f5ebc443b2d4c18396, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 0
+  maxHealth: 100
+  immune: 0
 --- !u!1 &827954738
 GameObject:
   m_ObjectHideFlags: 0

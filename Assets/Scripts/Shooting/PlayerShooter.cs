@@ -18,9 +18,12 @@ public class PlayerShooter : MonoBehaviour
     public GameObject explosion;
     private float lastShotTime;
     private float lastRingTime;
+    private float lastDotTime;
     public float distanceFromPlayer;
-
+    public GameObject dot;
+    private GameObject dotInstance=null;
     [HideInInspector]public  bool hasRing = false;
+    
     // Start is called before the first frame update
     void Start()
     {
@@ -28,11 +31,39 @@ public class PlayerShooter : MonoBehaviour
         controller = GetComponent<CharacterController>();
         lastShotTime = Time.time;
         lastRingTime = Time.time;
+        lastDotTime = Time.time;
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (dotInstance==null && Upgrade.DamageArea.Enable)
+        {
+            dotInstance=Instantiate(dot, transform.position, Quaternion.identity);
+        }else if (dotInstance != null)
+        {
+            if (!Upgrade.DamageArea.Enable)
+                Destroy(dotInstance);
+            else
+                dotInstance.transform.position = transform.position;
+        }
+
+        if (Time.time - lastDotTime > Upgrade.DamageArea.Duration && Upgrade.DamageArea.Enable)
+        {
+            lastDotTime = Time.time;
+            foreach (var other in Physics.OverlapSphere(transform.position, Upgrade.DamageArea.Radius))
+            {
+                if (other.CompareTag("Player") || other.CompareTag("Enemies"))
+                {
+                    var effect = other.GetComponent<Effects>();
+                    if(other.CompareTag("Player"))
+                        effect.ApplyDamage(Upgrade.DamageArea.PlayerDamage);
+                    else
+                        effect.ApplyDamage(Upgrade.DamageArea.EnemyDamage);
+                }
+            }
+        }
+
         if (Upgrade.Ring.Enable && Time.time - lastRingTime > Upgrade.Ring.TimeOut && hasRing==false)
         {
             lastRingTime = Time.time;
@@ -125,4 +156,5 @@ public class PlayerShooter : MonoBehaviour
                 Debug.LogWarning("No effect bullet found");
             }
     }
+    
 }
