@@ -35,7 +35,7 @@ public class PlayerMovement : MonoBehaviour
         
         float vertical = Input.GetAxis("Vertical");
         float horizontal = Input.GetAxis("Horizontal");
-        Vector3 movement = new Vector3(horizontal, vertical, 0);
+        Vector2 movement = new Vector3(horizontal, vertical);
         if(movement.magnitude>1)movement=movement.normalized;
         
         //Flip player 

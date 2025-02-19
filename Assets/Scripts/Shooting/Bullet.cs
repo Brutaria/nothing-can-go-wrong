@@ -4,25 +4,29 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using NothingCanGoWrong.Abilities;
+using NothingCanGoWrong.Extensions;
 using UnityEngine.Assertions.Must;
 using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
 
 public class Bullet : MonoBehaviour
 {
-    public Effect effect;
-
-    public Upgrades upgrade;
-    public EffectDetails effectDetails;
-    public Vector2 movement;
-    public CharacterController player;
+    //Bullet Details
+    private Effect effect;
+    private EffectDetails effectDetails;
+    private Vector2 movement;
+    private Vector3 origin;
     private Rigidbody body;
-    public GameObject explosion;
-    public Vector3 origin;
+    private bool isRing;
+    private float angle;
     
-    public bool isRing;
-
-    public float angle;
+    //Player Details
+    private Upgrades upgrade;
+    private CharacterController player;
+    
+    
+    private GameObject explosion;
+    
 
     private int nrHit = 0;
     // Start is called before the first frame update
@@ -45,8 +49,8 @@ public class Bullet : MonoBehaviour
         }
         else
         {
-            movement = movement.normalized * effectDetails.None.Speed * Time.deltaTime;
-            body.MovePosition(body.position + new Vector3(movement.x, movement.y, 0));
+            var target=transform.position.ToVector2() + movement * Time.deltaTime;
+            body.MovePosition(target);
         }
 
         if ((transform.position - origin).magnitude > GetRange() && !isRing)
@@ -58,7 +62,7 @@ public class Bullet : MonoBehaviour
     public void SetupBullet(CharacterController player,Vector2 movement, Effect effect, Upgrades upgrade, EffectDetails effectDetails, GameObject explosion, bool isRing)
     {
         this.effect = effect;
-        this.movement = movement;
+        this.movement = movement.normalized * effectDetails.None.Speed;
         this.upgrade = upgrade;
         this.effectDetails = effectDetails;
         this.isRing = isRing;

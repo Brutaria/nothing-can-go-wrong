@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using JetBrains.Annotations;
+using NothingCanGoWrong.Extensions;
 using Unity.VisualScripting;
 using UnityEngine;
 [System.Serializable]
@@ -97,7 +98,7 @@ public class EnemyMovement : MonoBehaviour
         }
         else
         {
-            var currentPosition = new Vector2(transform.position.x, transform.position.y);
+            var currentPosition = transform.position.ToVector2();
             var next = path.First();
             var nextPos = next.ToVector2(pathOrigin,distance);
             if ((nextPos-currentPosition).magnitude <= distance)

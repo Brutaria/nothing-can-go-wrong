@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using NothingCanGoWrong.Extensions;
 using UnityEngine;
 
 [System.Serializable]
@@ -16,6 +17,8 @@ public class EnemyGen : MonoBehaviour
     private float lastSpawnTime;
     public float spawnTime;
     public EnemyDetails[] enemies;
+    public LayerMask obstacleLayer;
+
     
     void Start()
     {
@@ -49,9 +52,13 @@ public class EnemyGen : MonoBehaviour
                 //Spawn the enemy
                 else
                 {
-                    float angle = Random.Range(0f, Mathf.PI * 2);
-                    Vector3 dir = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0) * radius;
-                    Instantiate(enemy.prefab, playerController.transform.position + dir, Quaternion.identity);
+                    Vector2 dir;
+                    do
+                    {
+                        float angle = Random.Range(0f, Mathf.PI * 2);
+                        dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
+                    } while (Physics.OverlapSphere(playerController.transform.position.ToVector2()+dir, 1,obstacleLayer).Length > 0);
+                    Instantiate(enemy.prefab, playerController.transform.position.ToVector2() + dir, Quaternion.identity);
                     break;
                 }
             }

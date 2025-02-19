@@ -601,31 +601,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Upgrade:
     Two:
-      Enable: 1
+      Enable: 0
     RandomDamage:
-      Enable: 1
+      Enable: 0
       MinDamage: 1
       MaxDamage: 10
     Explosion:
-      Enable: 1
+      Enable: 0
       Radius: 1
     RandomEffects:
-      Enable: 1
+      Enable: 0
     DamageArea:
-      Enable: 1
+      Enable: 0
       Radius: 1
       PlayerDamage: 1
       EnemyDamage: 10
       Duration: 5
     Ring:
-      Enable: 1
+      Enable: 0
       Radius: 5
       Speed: 10
       TimeOut: 10
     Penetration:
-      Enable: 1
+      Enable: 0
     ShotGun:
-      Enable: 1
+      Enable: 0
       Range: 5
       Multiplier: 6
       NrProjectiles: 5
@@ -665,7 +665,7 @@ MonoBehaviour:
   EffectDetails:
     None:
       Damage: 10
-      Speed: 10
+      Speed: 500
       Range: 100
     Heal:
       EffectDuration: 1
@@ -684,7 +684,7 @@ MonoBehaviour:
     Immunity:
       EffectDuration: 1
   explosion: {fileID: 1355589269588516107, guid: 339ff9de6eae0384fa442bdd9872b22f, type: 3}
-  distanceFromPlayer: 2
+  distanceFromPlayer: 1
   dot: {fileID: 6998098123128558373, guid: 2626607c08002724ab7baf89a407c125, type: 3}
   hasRing: 0
 --- !u!114 &729390227
@@ -1662,6 +1662,9 @@ MonoBehaviour:
   enemies:
   - prefab: {fileID: 4243280258113275127, guid: bfd6491781a443c468b351b712f1d120, type: 3}
     spawnRate: 1
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!4 &1511720274
 Transform:
   m_ObjectHideFlags: 0
