@@ -90,11 +90,6 @@ public class EnemyMovement : MonoBehaviour
             var playerPos = CheckForPlayer(grid, pathOrigin, player_controller.transform.position);
             
             path = PathFinder(grid, playerPos);
-            while (path.Count > 1 && !Physics.Linecast(path[0].ToVector2(pathOrigin, distance),
-                       path[1].ToVector2(pathOrigin, distance), obstacleLayer))
-            {
-                path.RemoveAt(0);
-            }
         }
         else
         {
@@ -140,7 +135,7 @@ public class EnemyMovement : MonoBehaviour
                 int ii = Mathf.RoundToInt(dir.y);
                 int jj = Mathf.RoundToInt(dir.x);
                 var newPos = position.Move(ii, jj);
-                if (!Physics.Linecast(position.ToVector2(start_point, distance), newPos.ToVector2(start_point,distance),obstacleLayer) && (newPos.ToVector2(start_point, distance)-start_point).magnitude < range)
+                if (!Physics.SphereCast(new Ray(position.ToVector2(start_point, distance),dir),1.5f,distance,obstacleLayer) && (newPos.ToVector2(start_point, distance)-start_point).magnitude < range)
                 {
                     edges[position].Add(newPos);
                     if (!edges.ContainsKey(newPos))
