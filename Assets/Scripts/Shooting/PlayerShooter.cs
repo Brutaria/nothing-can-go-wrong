@@ -107,7 +107,7 @@ public class PlayerShooter : MonoBehaviour
             var effect = 0;
             if (Upgrade.RandomEffects.Enable)
                 effect = Random.Range(0, EffectsBullets.Length);
-            ShootProjectile(Vector2.zero, Vector2.zero, EffectsBullets[effect].Type, true);
+            ShootProjectile(transform.position, Vector2.right*distanceFromPlayer, EffectsBullets[effect].Type, true);
         }
     }
     void ShootProjectile(Vector2 position,Vector2 direction,Effect effect=Effect.NONE,bool isRing=false)
@@ -156,7 +156,7 @@ public class PlayerShooter : MonoBehaviour
                             position + direction.normalized * distanceFromPlayer, Quaternion.identity);
                         var bulletScript = gameBullet.GetComponent<Bullet>();
                         bulletScript.SetupBullet(GetComponent<CharacterController>(), direction, effect, Upgrade,
-                            EffectDetails, explosion, isRing);
+                            EffectDetails, explosion, false);
                     }
                 }
             }

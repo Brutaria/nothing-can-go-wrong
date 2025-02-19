@@ -49,7 +49,7 @@ public class Bullet : MonoBehaviour
             body.MovePosition(body.position + new Vector3(movement.x, movement.y, 0));
         }
 
-        if ((transform.position - origin).magnitude > GetRange())
+        if ((transform.position - origin).magnitude > GetRange() && !isRing)
         {
             Destroy(gameObject);
         }
@@ -176,6 +176,10 @@ public class Bullet : MonoBehaviour
             }
 
             Destroy(Instantiate(explosion, transform.position, Quaternion.identity),1);
+            if (isRing)
+            {
+                player.GetComponent<PlayerShooter>().hasRing = false;
+            }
             Destroy(gameObject);
         }
     }
