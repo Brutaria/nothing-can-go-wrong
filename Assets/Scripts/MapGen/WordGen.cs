@@ -33,7 +33,6 @@ public class WordGen : MonoBehaviour
     public int width = 256;
     public int height = 256;
     public int renderdist = 16;
-    public float scale = 2f;
     public int seed = 123;
 
     public int octaves = 4;

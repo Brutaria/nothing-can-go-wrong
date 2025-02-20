@@ -7,10 +7,12 @@ public class Health : MonoBehaviour
     public float health;
     public float maxHealth;
     public bool immune = false;
+    private LevelManager levelManager;
     private Stats playerStats;
     // Start is called before the first frame update
     void Start()
     {
+        levelManager = GameObject.Find("GameManager").GetComponent<LevelManager>();
         health = maxHealth;
         if (CompareTag("Enemies"))
         {
@@ -29,8 +31,19 @@ public class Health : MonoBehaviour
         {
             if (CompareTag("Enemies"))
             {
+                playerStats.xp+= 20 * levelManager.xpRatio;
+                playerStats.UpdateXpBar();
                 playerStats.kills++;
                 playerStats.UpdateKills();
+
+                ///Luck based coin drop
+
+                int randomValue = Random.Range(1, 11);
+                if(randomValue>=10-levelManager.LuckRatio){
+                    ///THIS IS RETARDED, PUT THE COIN PREFAB ON THE LEVELMANAGER SCRIPT (mi-e somn)
+                    Instantiate( GameObject.Find("Coin") , gameObject.GetComponent<Transform>().position, Quaternion.identity);
+                    playerStats.UpdateCoins();
+                }
             }
             Destroy(gameObject);
         }

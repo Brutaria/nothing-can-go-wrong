@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using NothingCanGoWrong.Extensions;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 [System.Serializable]
 public class EnemyDetails
@@ -9,6 +10,14 @@ public class EnemyDetails
     public GameObject prefab;
     public float spawnRate;
 }
+[System.Serializable]
+public class MobBiomes
+{
+    public string biomeName;
+    public EnemyDetails[] enemies;
+    public float totalSpawnRate;
+}
+
 public class EnemyGen : MonoBehaviour
 {
     // Start is called before the first frame update
@@ -16,42 +25,57 @@ public class EnemyGen : MonoBehaviour
     public float radius;
     private float lastSpawnTime;
     public float spawnTime;
-    public EnemyDetails[] enemies;
     public LayerMask obstacleLayer;
 
+    /// Biome Spawn elements
+    public MobBiomes[] EnemyBiomes;
+    public Tilemap tilemaps;
+    public Transform playerPosition;
+    public TileBase tile;
+    public int k;
     
     void Start()
     {
+        tilemaps = GameObject.Find("Tilemap").GetComponent<Tilemap>();
+        playerPosition = GameObject.Find("player").GetComponent<Transform>();
+
         lastSpawnTime = Time.time;
-        //Normalize
-        float totalSpawnRate = 0;
-        foreach (var enemy in enemies)
-        {
-            totalSpawnRate += enemy.spawnRate;
+        //Normalize spawn for every biome
+        for(int i=0;i<4;i++){
+            EnemyBiomes[i].totalSpawnRate=0;
         }
-        foreach (var enemy in enemies)
-        {
-            enemy.spawnRate /= totalSpawnRate;
-            enemy.spawnRate *= 100;
+        for(int i=0;i<4;i++){
+            foreach (var enemy in EnemyBiomes[i].enemies)
+            {
+                EnemyBiomes[i].totalSpawnRate += enemy.spawnRate;
+            }
+            foreach (var enemy in EnemyBiomes[i].enemies)
+            {
+                enemy.spawnRate /= EnemyBiomes[i].totalSpawnRate;
+                enemy.spawnRate *= 100;
+            }
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (Time.time - lastSpawnTime > spawnTime)
         {
             lastSpawnTime = Time.time;
             float rand = Random.Range(0, 100);
-            foreach (var enemy in enemies)
+
+            ///CHOOSING BIOME TYPE TO SPAWN FROM
+            k=BiomeType();
+
+            foreach (var enemy in EnemyBiomes[k].enemies)
             {
                 if (rand > enemy.spawnRate)
                 {
                     rand -= enemy.spawnRate;
                 }
-                //Spawn the enemy
                 else
                 {
+                    //Spawn the enemy
                     Vector2 dir;
                     do
                     {
@@ -63,5 +87,28 @@ public class EnemyGen : MonoBehaviour
                 }
             }
         }
+    }
+
+    public int BiomeType()
+    {
+        Vector3 PlayerV3 = playerController.transform.position;
+	    Vector3Int PlayerV3Int = Vector3Int.FloorToInt(PlayerV3);
+	    tile = tilemaps.GetTile(PlayerV3Int);
+        if(tile.name=="Tile0"){//SWAMP
+            return 0;
+        }
+        if(tile.name=="Tile1"){//SWAMP
+            return 0;
+        }
+        else if(tile.name=="Tile2"){//DESSERT
+            return 1;
+        }
+        else if(tile.name=="Tile3" || tile.name=="Tile4"){//PLAINS
+            return 2;
+        }
+        else if(tile.name=="Tile5" || tile.name=="Tile6"){//GRAVEYARD
+            return 3;
+        }
+        return 0;
     }
 }
