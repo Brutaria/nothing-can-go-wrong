@@ -41,10 +41,10 @@ public class EnemyGen : MonoBehaviour
 
         lastSpawnTime = Time.time;
         //Normalize spawn for every biome
-        for(int i=0;i<4;i++){
+        for(int i=0;i<EnemyBiomes.Length;i++){
             EnemyBiomes[i].totalSpawnRate=0;
         }
-        for(int i=0;i<4;i++){
+        for(int i=0;i<EnemyBiomes.Length;i++){
             foreach (var enemy in EnemyBiomes[i].enemies)
             {
                 EnemyBiomes[i].totalSpawnRate += enemy.spawnRate;
@@ -66,7 +66,10 @@ public class EnemyGen : MonoBehaviour
 
             ///CHOOSING BIOME TYPE TO SPAWN FROM
             k=BiomeType();
-
+            if (k == -1)
+            {
+                return;
+            }
             foreach (var enemy in EnemyBiomes[k].enemies)
             {
                 if (rand > enemy.spawnRate)
@@ -109,6 +112,6 @@ public class EnemyGen : MonoBehaviour
         else if(tile.name=="Tile5" || tile.name=="Tile6"){//GRAVEYARD
             return 3;
         }
-        return 0;
+        return -1;
     }
 }

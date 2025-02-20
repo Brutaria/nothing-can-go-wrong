@@ -49,7 +49,7 @@ public class PlayerShooter : MonoBehaviour
                 var effect = 0;
                 if (Upgrade.RandomEffects.Enable)
                     effect = Random.Range(0, EffectsBullets.Length);
-                ShootProjectile(transform.position, direction,EffectsBullets[effect].Type);
+                ShootProjectile(rb.position, direction,EffectsBullets[effect].Type);
             }
             else
             {
@@ -58,13 +58,13 @@ public class PlayerShooter : MonoBehaviour
                 var effect = 0;
                 if (Upgrade.RandomEffects.Enable)
                     effect = Random.Range(0, EffectsBullets.Length);
-                ShootProjectile(transform.position,target,EffectsBullets[effect].Type);
+                ShootProjectile(rb.position,target,EffectsBullets[effect].Type);
                 randomAngle=Random.Range(0,Mathf.PI*2);
                 target = new Vector2(Mathf.Sin(randomAngle),Mathf.Cos(randomAngle));
                 effect = 0;
                 if (Upgrade.RandomEffects.Enable)
                     effect = Random.Range(0, EffectsBullets.Length);
-                ShootProjectile(transform.position,target,EffectsBullets[effect].Type);
+                ShootProjectile(rb.position,target,EffectsBullets[effect].Type);
             }
         }
     }
@@ -107,7 +107,7 @@ public class PlayerShooter : MonoBehaviour
             var effect = 0;
             if (Upgrade.RandomEffects.Enable)
                 effect = Random.Range(0, EffectsBullets.Length);
-            ShootProjectile(transform.position, Vector2.right*distanceFromPlayer, EffectsBullets[effect].Type, true);
+            ShootProjectile(rb.position, Vector2.right*distanceFromPlayer, EffectsBullets[effect].Type, true);
         }
     }
     void ShootProjectile(Vector2 position,Vector2 direction,Effect effect=Effect.NONE,bool isRing=false)

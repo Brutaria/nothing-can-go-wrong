@@ -14,7 +14,7 @@ public class Bullet : MonoBehaviour
     private Effect effect;
     private EffectDetails effectDetails;
     private Vector2 movement;
-    private Vector3 origin;
+    private Vector2 origin;
     private Rigidbody2D body;
     private bool isRing;
     private float angle;
@@ -31,7 +31,7 @@ public class Bullet : MonoBehaviour
     void Start()
     {
         body = GetComponent<Rigidbody2D>();
-        origin = transform.position;
+        origin = body.position;
     }
 
     // Update is called once per frame
@@ -51,7 +51,7 @@ public class Bullet : MonoBehaviour
             body.MovePosition(target);
         }
 
-        if ((transform.position - origin).magnitude > GetRange() && !isRing)
+        if ((body.position - origin).magnitude > GetRange() && !isRing)
         {
             Destroy(gameObject);
         }
