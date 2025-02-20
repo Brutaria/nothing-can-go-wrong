@@ -111,6 +111,7 @@ GameObject:
   - component: {fileID: 6467112971968841863}
   - component: {fileID: 6890058719417356349}
   - component: {fileID: 5984037454718532234}
+  - component: {fileID: 4598256443574939956}
   m_Layer: 0
   m_Name: PlantEnemy
   m_TagString: Untagged
@@ -234,6 +235,32 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!143 &4598256443574939956
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1765986410113898300}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 1.93
+  m_Radius: 0.25
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0.24, y: -0.08, z: 0}
 --- !u!1 &2708152141743573349
 GameObject:
   m_ObjectHideFlags: 0

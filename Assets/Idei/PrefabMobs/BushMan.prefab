@@ -13,6 +13,9 @@ GameObject:
   - component: {fileID: -290204780388611159}
   - component: {fileID: 4140060284350365507}
   - component: {fileID: 1662750172862257136}
+  - component: {fileID: 897080088462853645}
+  - component: {fileID: 8275833141731892701}
+  - component: {fileID: 5231807747824220308}
   m_Layer: 0
   m_Name: BushMan
   m_TagString: Enemies
@@ -26,15 +29,15 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4488863744140222387}
+  m_GameObject: {fileID: 2322508691081828844}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.2864805, y: 0.186359, z: -0.039202906}
   m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4183048506451498106}
-  m_Father: {fileID: 0}
+  - {fileID: 8612894475476923836}
+  m_Father: {fileID: 8216608455824714748}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &-6813379752407568172
 CharacterController:
@@ -42,7 +45,7 @@ CharacterController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4488863744140222387}
+  m_GameObject: {fileID: 2322508691081828844}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -56,19 +59,19 @@ CharacterController:
   m_Enabled: 1
   serializedVersion: 3
   m_Height: 2
-  m_Radius: 0.5
+  m_Radius: 0.34
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: -0.18, y: -0.12, z: 0}
 --- !u!114 &-290204780388611159
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4488863744140222387}
+  m_GameObject: {fileID: 2322508691081828844}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8147362560484e5b8380fe10baa61f28, type: 3}
@@ -86,7 +89,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4488863744140222387}
+  m_GameObject: {fileID: 2322508691081828844}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d82fc9895d26c4f2586002e7bbfa87e0, type: 3}
@@ -98,7 +101,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4488863744140222387}
+  m_GameObject: {fileID: 2322508691081828844}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 74c54749fd624608b23592720f194517, type: 3}
@@ -108,41 +111,6 @@ MonoBehaviour:
   maxHealth: 10
   xp: 0
   immune: 0
---- !u!1 &6872619547431012680
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4183048506451498106}
-  - component: {fileID: 7881609072967028508}
-  - component: {fileID: 3391178026756658477}
-  - component: {fileID: 6033133361245966679}
-  m_Layer: 0
-  m_Name: BushEnemy
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2842057619971728257
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2322508691081828844}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 8612894475476923836}
-  m_Father: {fileID: 8216608455824714748}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &897080088462853645
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -195,27 +163,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &5231807747824220308
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2322508691081828844}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57c008f954fe54a8bb972de1018a2cb8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_RootBone: {fileID: 8612894475476923836}
-  m_BoneTransforms:
-  - {fileID: 8612894475476923836}
-  - {fileID: 8132353796252820226}
-  m_Bounds:
-    m_Center: {x: 2.6303635, y: 2.854953, z: 0}
-    m_Extent: {x: 1.026094, y: 1.5780942, z: 0}
-  m_AlwaysUpdate: 1
-  m_AutoRebind: 0
 --- !u!95 &8275833141731892701
 Animator:
   serializedVersion: 5
@@ -237,6 +184,27 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5231807747824220308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2322508691081828844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57c008f954fe54a8bb972de1018a2cb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_RootBone: {fileID: 8612894475476923836}
+  m_BoneTransforms:
+  - {fileID: 8612894475476923836}
+  - {fileID: 8132353796252820226}
+  m_Bounds:
+    m_Center: {x: 2.6303635, y: 2.854953, z: 0}
+    m_Extent: {x: 1.026094, y: 1.5780942, z: 0}
+  m_AlwaysUpdate: 1
+  m_AutoRebind: 0
 --- !u!1 &4158403481988899861
 GameObject:
   m_ObjectHideFlags: 0
@@ -267,7 +235,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8132353796252820226}
-  m_Father: {fileID: 2842057619971728257}
+  m_Father: {fileID: 5396492459144836259}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4931983505092938830
 GameObject:
@@ -294,11 +262,11 @@ Transform:
   m_GameObject: {fileID: 4931983505092938830}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.2864805, y: 3.886, z: -0.039202906}
+  m_LocalPosition: {x: -1.0476824, y: 2.5041957, z: -0.039202906}
   m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2842057619971728257}
+  - {fileID: 5396492459144836259}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7491250766535808646
