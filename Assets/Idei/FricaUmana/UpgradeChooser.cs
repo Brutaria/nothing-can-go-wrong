@@ -6,6 +6,7 @@ using UnityEngine;
 public class UpgradeChooser : MonoBehaviour
 {
     public GameObject Upgrader;
+    private GameObject PrevUpgrader;
     void Update()
     {
         if(Input.GetKeyDown(KeyCode.P))
@@ -15,8 +16,13 @@ public class UpgradeChooser : MonoBehaviour
     }
     void LeveledUp()
     {
-        var UpgradeChooserOBJ = Instantiate(Upgrader, transform.position, Quaternion.identity);
+        GameObject UpgradeChooserOBJ = Instantiate(Upgrader, transform.position, Quaternion.identity);
         //Click pe upgrade
-        //Destroy(UpgradeChooserOBJ);
+        PrevUpgrader = Upgrader;
+        Upgrader = UpgradeChooserOBJ;
+        if(PrevUpgrader != null)
+        {
+            Destroy(PrevUpgrader);
+        }
     }
 }

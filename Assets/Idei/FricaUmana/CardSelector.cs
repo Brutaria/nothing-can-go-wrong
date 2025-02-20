@@ -7,36 +7,70 @@ using UnityEngine;
 
 public class CardSelector : CardClass
 {
-    public GameObject Card1Position;
-    public GameObject Card2Position;
-    public GameObject Card3Position;
+    public GameObject Card1;
+    public GameObject Card2;
+    public GameObject Card3;
     public GameObject[] CardText;
     public GameObject[] Type;
 
     //Imi cer scuze pentru urmatoarele functii
     int SelectType()
     {
-        int CardType = Random.Range(0,3);
-        /*bool check = true;
-        while (check)
+        int CardType;
+        if(TypeAttack.Count > 0)
         {
-            check = false;
-            while(TypeAttack.Count == 0 && CardType == 0)
+            if(TypeMovement.Count > 0)
             {
-                CardType = Random.Range(0,3);
-                check = true;
+                if(TypeDumb.Count > 0)
+                {
+                    CardType = Random.Range(0,3);
+                }
+                else
+                {
+                    CardType = Random.Range(0,2);
+                }
             }
-            while(TypeMovement.Count == 0 && CardType == 1)
+            else
             {
-                CardType = Random.Range(0,3);
-                check = true;
+                if(TypeDumb.Count > 0)
+                {
+                    CardType = Random.Range(0,3);
+                    while(CardType == 1)
+                    {
+                        CardType = Random.Range(0,3);
+                    }
+                }
+                else
+                {
+                    CardType = 0;
+                }
             }
-            while(TypeDumb.Count == 0 && CardType == 2)
+        }
+        else
+        {
+            if(TypeMovement.Count > 0)
             {
-                CardType = Random.Range(0,3);
-                check = true;
+                if(TypeDumb.Count > 0)
+                {
+                    CardType = Random.Range(1,3);
+                }
+                else
+                {
+                    CardType = 1;
+                }
             }
-        }*/
+            else
+            {
+                if(TypeDumb.Count > 0)
+                {
+                    CardType = 2;
+                }
+                else
+                {
+                    CardType = 4;
+                }
+            }
+        }
         return CardType;
     }
 
@@ -70,25 +104,52 @@ public class CardSelector : CardClass
         }
     }
 
+    void CardRemove(int Type, int Card)
+    {
+        if(Type == 0)
+        {
+            TypeAttack.RemoveAt(Card);
+        } else if (Type == 1)
+        {
+            TypeMovement.RemoveAt(Card);
+        } else
+        {
+            TypeDumb.RemoveAt(Card);
+        }
+    }
+
     void Start()
     {
         //MAI E NEVOIE DE IMPLEMENTAT:
         //REMOVE DIN LISTA LA CARTILE ALESE
-        // SA NU APARA ACELEASI CARTI
-        // CAND UN TIP DE CARTE A FOST GOLIT SA CAUTE ALTUL
+        //SA NU APARA ACELEASI CARTI
+        //CAND UN TIP DE CARTE A FOST GOLIT SA CAUTE ALTUL
 
         int Type1Index = SelectType();
-        int Card1Index = SelectCard(Type1Index);
-        ShowText(Type1Index, Card1Index, 0);
+        if(Type1Index != 4)
+        {
+            int Card1Index = SelectCard(Type1Index);
+            ShowText(Type1Index, Card1Index, 0);
+            CardRemove(Type1Index, Card1Index);
+        }
         int Type2Index = SelectType();
-        int Card2Index = SelectCard(Type2Index);
-        ShowText(Type2Index, Card2Index, 1);
+        if(Type2Index != 4)
+        {
+            int Card2Index = SelectCard(Type2Index);
+            ShowText(Type2Index, Card2Index, 1);
+            CardRemove(Type2Index, Card2Index);
+        }
         int Type3Index = SelectType();
-        int Card3Index = SelectCard(Type3Index);
-        ShowText(Type3Index, Card3Index, 2);
-        Instantiate(Type[Type1Index], Card1Position.transform.position, Quaternion.identity);
-        Instantiate(Type[Type2Index], Card2Position.transform.position, Quaternion.identity);
-        Instantiate(Type[Type3Index], Card3Position.transform.position, Quaternion.identity);
+        if(Type3Index != 4)
+        {
+            int Card3Index = SelectCard(Type3Index);
+            ShowText(Type3Index, Card3Index, 2);
+            CardRemove(Type3Index, Card3Index);
+        }
+        
+        Card1.GetComponent<SpriteRenderer>().sprite = Type[Type1Index].GetComponent<SpriteRenderer>().sprite;
+        Card2.GetComponent<SpriteRenderer>().sprite = Type[Type2Index].GetComponent<SpriteRenderer>().sprite;
+        Card3.GetComponent<SpriteRenderer>().sprite = Type[Type3Index].GetComponent<SpriteRenderer>().sprite;
     }
 
 }
