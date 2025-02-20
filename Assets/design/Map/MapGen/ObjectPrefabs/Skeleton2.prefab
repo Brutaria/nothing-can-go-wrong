@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1604070683143941846}
   - component: {fileID: 5581082558563139469}
-  - component: {fileID: 7305993532562020108}
   m_Layer: 0
   m_Name: Skeleton2
   m_TagString: Untagged
@@ -85,24 +84,3 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!65 &7305993532562020108
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2290555635983757551}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 1.2438693, y: 1.4404635, z: 0.2}
-  m_Center: {x: -0.31001365, y: -0.03780651, z: 0}

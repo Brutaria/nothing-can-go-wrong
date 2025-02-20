@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7820836709609817129}
   - component: {fileID: 408219143759728955}
-  - component: {fileID: 6624885372330792190}
   m_Layer: 3
   m_Name: grass
   m_TagString: Untagged
@@ -85,24 +84,3 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!65 &6624885372330792190
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8759431285208439138}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 0.8960104, y: 0.81801677, z: 0.2}
-  m_Center: {x: 0.025997639, y: -0.02599752, z: 0}

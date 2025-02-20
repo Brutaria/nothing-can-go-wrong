@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4125497846740784836}
   - component: {fileID: 10382356904886854}
-  - component: {fileID: 7741798812735895324}
   m_Layer: 0
   m_Name: plant1
   m_TagString: Untagged
@@ -85,24 +84,3 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!65 &7741798812735895324
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2297533618457451532}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 0.59703684, y: 1.0129986, z: 0.2}
-  m_Center: {x: -0.006499529, y: 0.0064992905, z: 0}

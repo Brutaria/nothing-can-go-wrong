@@ -10,8 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3102590542866087229}
   - component: {fileID: 3728967439141825092}
-  - component: {fileID: 6500907140761927671}
-  - component: {fileID: 2790191590729795374}
   m_Layer: 0
   m_Name: Skeleton
   m_TagString: Untagged
@@ -86,45 +84,3 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!65 &6500907140761927671
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7401759343534852632}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 0.68433285, y: 0.5784743, z: 0.2}
-  m_Center: {x: -0.5368526, y: 0.27220702, z: 0}
---- !u!65 &2790191590729795374
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7401759343534852632}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 0.5331068, y: 0.6389648, z: 0.2}
-  m_Center: {x: 0.24196172, y: -0.3100136, z: 0}
