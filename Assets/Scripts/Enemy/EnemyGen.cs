@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using NothingCanGoWrong.Extensions;
 using UnityEngine;
 
 [System.Serializable]
@@ -12,7 +11,7 @@ public class EnemyDetails
 public class EnemyGen : MonoBehaviour
 {
     // Start is called before the first frame update
-    public CharacterController playerController;
+    private Rigidbody2D playerRb;
     public float radius;
     private float lastSpawnTime;
     public float spawnTime;
@@ -22,6 +21,7 @@ public class EnemyGen : MonoBehaviour
     
     void Start()
     {
+        playerRb = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody2D>();
         lastSpawnTime = Time.time;
         //Normalize
         float totalSpawnRate = 0;
@@ -57,8 +57,8 @@ public class EnemyGen : MonoBehaviour
                     {
                         float angle = Random.Range(0f, Mathf.PI * 2);
                         dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
-                    } while (Physics.OverlapSphere(playerController.transform.position.ToVector2()+dir, 1,obstacleLayer).Length > 0);
-                    Instantiate(enemy.prefab, playerController.transform.position.ToVector2() + dir, Quaternion.identity);
+                    } while (Physics.OverlapSphere(playerRb.position+dir, 1,obstacleLayer).Length > 0);
+                    Instantiate(enemy.prefab, playerRb.position + dir, Quaternion.identity);
                     break;
                 }
             }

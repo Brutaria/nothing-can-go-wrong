@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using JetBrains.Annotations;
-using NothingCanGoWrong.Extensions;
 using Unity.VisualScripting;
 using UnityEngine;
 [System.Serializable]
@@ -59,8 +58,8 @@ public class Edge
 public class EnemyMovement : MonoBehaviour
 {
     // Start is called before the first frame update
-    private CharacterController player_controller;
-    private CharacterController controller;
+    private Rigidbody2D playerRb;
+    private Rigidbody2D rb;
     public float speed;
     public LayerMask obstacleLayer;
     
@@ -73,8 +72,8 @@ public class EnemyMovement : MonoBehaviour
     void Start()
     {
         lastRefresh = Time.time;
-        player_controller = GameObject.FindGameObjectWithTag("Player").GetComponent<CharacterController>();
-        controller = GetComponent<CharacterController>();
+        playerRb = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody2D>();
+        rb = GetComponent<Rigidbody2D>();
     }
 
     // Update is called once per frame
@@ -86,14 +85,14 @@ public class EnemyMovement : MonoBehaviour
             lastRefresh = Time.time;
             pathOrigin = new Vector2(transform.position.x, transform.position.y);
             
-            var grid = InitGrid(pathOrigin, player_controller.transform.position);
-            var playerPos = CheckForPlayer(grid, pathOrigin, player_controller.transform.position);
+            var grid = InitGrid(pathOrigin, playerRb.position);
+            var playerPos = CheckForPlayer(grid, pathOrigin, playerRb.position);
             
             path = PathFinder(grid, playerPos);
         }
         else
         {
-            var currentPosition = transform.position.ToVector2();
+            var currentPosition = rb.position;
             var next = path.First();
             var nextPos = next.ToVector2(pathOrigin,distance);
             if ((nextPos-currentPosition).magnitude <= distance)
@@ -103,11 +102,8 @@ public class EnemyMovement : MonoBehaviour
 
             //Debug.DrawLine(currentPosition,nextPos,Color.red);
             
-            var motion = (nextPos - currentPosition);
-            motion.Normalize();
-            motion *= speed;
-            controller.Move( motion * Time.deltaTime);
-            transform.position= transform.position.ToVector2();
+            var motion=(nextPos - currentPosition).normalized*speed;
+            rb.MovePosition(currentPosition + motion * Time.fixedDeltaTime);
         }
 
 
@@ -136,7 +132,7 @@ public class EnemyMovement : MonoBehaviour
                 int ii = Mathf.RoundToInt(dir.y);
                 int jj = Mathf.RoundToInt(dir.x);
                 var newPos = position.Move(ii, jj);
-                if (!Physics.SphereCast(new Ray(position.ToVector2(start_point, distance),dir),1.5f,distance,obstacleLayer) && (newPos.ToVector2(start_point, distance)-start_point).magnitude < range)
+                if (!Physics2D.CircleCast(position.ToVector2(start_point, distance),1.5f,dir,distance,obstacleLayer) && (newPos.ToVector2(start_point, distance)-start_point).magnitude < range)
                 {
                     edges[position].Add(newPos);
                     if (!edges.ContainsKey(newPos))

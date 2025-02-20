@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using NothingCanGoWrong.Abilities;
-using NothingCanGoWrong.Extensions;
 using UnityEngine.Assertions.Must;
 using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
@@ -16,13 +15,13 @@ public class Bullet : MonoBehaviour
     private EffectDetails effectDetails;
     private Vector2 movement;
     private Vector3 origin;
-    private Rigidbody body;
+    private Rigidbody2D body;
     private bool isRing;
     private float angle;
     
     //Player Details
     private Upgrades upgrade;
-    private CharacterController player;
+    private Rigidbody2D playerRb;
     
     private GameObject explosion;
     
@@ -31,7 +30,7 @@ public class Bullet : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        body = GetComponent<Rigidbody>();
+        body = GetComponent<Rigidbody2D>();
         origin = transform.position;
     }
 
@@ -42,13 +41,13 @@ public class Bullet : MonoBehaviour
         {
             angle+=upgrade.Ring.Speed*Time.deltaTime;
             if(angle>2*Mathf.PI)angle=angle-2*Mathf.PI;
-            var targetLocation=new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * upgrade.Ring.Radius + new Vector2(player.transform.position.x,player.transform.position.y);
+            var targetLocation=new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * upgrade.Ring.Radius + playerRb.position;
             movement=targetLocation;
             body.MovePosition(movement);
         }
         else
         {
-            var target=transform.position.ToVector2() + movement * Time.deltaTime;
+            var target=body.position + movement * Time.fixedDeltaTime;
             body.MovePosition(target);
         }
 
@@ -58,14 +57,14 @@ public class Bullet : MonoBehaviour
         }
     }
 
-    public void SetupBullet(CharacterController player,Vector2 movement, Effect effect, Upgrades upgrade, EffectDetails effectDetails, GameObject explosion, bool isRing)
+    public void SetupBullet(Rigidbody2D player,Vector2 movement, Effect effect, Upgrades upgrade, EffectDetails effectDetails, GameObject explosion, bool isRing)
     {
         this.effect = effect;
         this.movement = movement.normalized * effectDetails.None.Speed;
         this.upgrade = upgrade;
         this.effectDetails = effectDetails;
         this.isRing = isRing;
-        this.player=player;
+        this.playerRb=player;
         this.explosion = explosion;
     }
 
@@ -101,7 +100,7 @@ public class Bullet : MonoBehaviour
             return effectDetails.None.Range;
         }
     }
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         if (upgrade.Explosion.Enable == false)
         {
@@ -133,7 +132,7 @@ public class Bullet : MonoBehaviour
                 {
                     if (isRing)
                     {
-                        player.GetComponent<PlayerShooter>().hasRing = false;
+                        playerRb.GetComponent<PlayerShooter>().hasRing = false;
                     }
 
                     Destroy(this.gameObject);
@@ -180,7 +179,7 @@ public class Bullet : MonoBehaviour
             Destroy(Instantiate(explosion, transform.position, Quaternion.identity),1);
             if (isRing)
             {
-                player.GetComponent<PlayerShooter>().hasRing = false;
+                playerRb.GetComponent<PlayerShooter>().hasRing = false;
             }
             Destroy(gameObject);
         }

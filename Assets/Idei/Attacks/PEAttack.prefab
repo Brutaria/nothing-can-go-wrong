@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 7791443842685984779}
   - component: {fileID: 3968718025245455479}
   - component: {fileID: 4016317282712793545}
-  - component: {fileID: -2192251193193495285}
-  - component: {fileID: 2893322648046398737}
+  - component: {fileID: 8606329284072419963}
+  - component: {fileID: 3577829227648921908}
   m_Layer: 0
   m_Name: PEAttack
   m_TagString: Bullet
@@ -99,96 +99,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b1ae6baa0d5140638e0491fd83b6e22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  effect: 0
-  upgrade:
-    Two:
-      Enable: 0
-    RandomDamage:
-      Enable: 0
-      MinDamage: 0
-      MaxDamage: 0
-    Explosion:
-      Enable: 0
-      Radius: 0
-    RandomEffects:
-      Enable: 0
-    DamageArea:
-      Enable: 0
-      Radius: 0
-      DamageTick: 0
-    Ring:
-      Enable: 0
-      Radius: 0
-      Speed: 0
-      TimeOut: 0
-    Penetration:
-      Enable: 0
-    ShotGun:
-      Enable: 0
-      Range: 0
-      Damage: 0
-      NrProjectiles: 0
-      Angle: 0
-  effectDetails:
-    None:
-      Damage: 0
-      Speed: 0
-      Range: 0
-    Heal:
-      EffectDuration: 0
-      HealPerTick: 0
-      nrTicks: 0
-    Speed:
-      EffectDuration: 0
-      multiplier: 0
-    Poison:
-      EffectDuration: 0
-      DamagePerTick: 0
-      nrTicks: 0
-    Freeze:
-      EffectDuration: 0
-      multiplier: 0
-    Immunity:
-      EffectDuration: 0
-  movement: {x: 0, y: 0}
-  player: {fileID: 0}
-  explosion: {fileID: 0}
-  isRing: 0
-  angle: 0
---- !u!54 &-2192251193193495285
-Rigidbody:
+--- !u!50 &8606329284072419963
+Rigidbody2D:
+  serializedVersion: 4
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2809807910107300802}
-  serializedVersion: 4
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
   m_Mass: 1
-  m_Drag: 0
+  m_LinearDrag: 0
   m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_SleepingMode: 1
   m_CollisionDetection: 0
---- !u!135 &2893322648046398737
-SphereCollider:
+  m_Constraints: 0
+--- !u!58 &3577829227648921908
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2809807910107300802}
+  m_Enabled: 1
+  m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -197,9 +143,21 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.1793189
-  m_Center: {x: 0.008286371, y: 0, z: 0}
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.4

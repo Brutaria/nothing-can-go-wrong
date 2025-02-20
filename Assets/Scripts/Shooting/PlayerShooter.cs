@@ -9,7 +9,7 @@ using Random = UnityEngine.Random;
 
 public class PlayerShooter : MonoBehaviour
 {
-    private CharacterController controller;
+    private Rigidbody2D rb;
     public Upgrades Upgrade;
     public float Cooldown;
     public EffectBullet[] EffectsBullets;
@@ -28,7 +28,7 @@ public class PlayerShooter : MonoBehaviour
     void Start()
     {
         cam = Camera.main;
-        controller = GetComponent<CharacterController>();
+        rb = GetComponent<Rigidbody2D>();
         lastShotTime = Time.time;
         lastRingTime = Time.time;
         lastDotTime = Time.time;
@@ -141,7 +141,7 @@ public class PlayerShooter : MonoBehaviour
                 {
                     var gameBullet = Instantiate(currentBullet, position + direction.normalized*distanceFromPlayer, Quaternion.identity);
                     var bulletScript = gameBullet.GetComponent<Bullet>();
-                    bulletScript.SetupBullet(GetComponent<CharacterController>(), direction, effect, Upgrade,
+                    bulletScript.SetupBullet(rb, direction, effect, Upgrade,
                         EffectDetails, explosion, isRing);
                 }
                 else
@@ -155,7 +155,7 @@ public class PlayerShooter : MonoBehaviour
                         var gameBullet = Instantiate(currentBullet,
                             position + direction.normalized * distanceFromPlayer, Quaternion.identity);
                         var bulletScript = gameBullet.GetComponent<Bullet>();
-                        bulletScript.SetupBullet(GetComponent<CharacterController>(), direction, effect, Upgrade,
+                        bulletScript.SetupBullet(rb, direction, effect, Upgrade,
                             EffectDetails, explosion, false);
                     }
                 }
