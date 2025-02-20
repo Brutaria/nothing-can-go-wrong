@@ -33,16 +33,6 @@ public class Stats : MonoBehaviour
         UpdateTimer();
     }
 
-    void FixedUpdate()
-    {
-        /// THIS IS INNEFICIENT, CALL UPDATE ONLY WHEN DATA CHANGES
-        //UpdateCoins();
-        //UpdateKills();
-        //UpdateLevel();
-        //UpdateTimer();
-        //UpdateXpBar();
-    }
-
     public void CaculateTime(){
         _minutes = Mathf.FloorToInt(Time.time/60);
         _seconds = Mathf.FloorToInt(Time.time%60);
@@ -52,7 +42,12 @@ public class Stats : MonoBehaviour
 
     public void UpdateXpBar()
     {
-        xpbarUI.value = xp / 100;
+        if(xp>=100){
+            xp=0;
+            level++;
+            UpdateLevel();
+        }
+        xpbarUI.value = xp;
     }
 
     public void UpdateLevel()
