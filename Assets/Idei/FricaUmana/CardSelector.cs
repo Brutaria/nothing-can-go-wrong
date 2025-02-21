@@ -7,6 +7,7 @@ using UnityEngine;
 
 public class CardSelector : CardClass
 {
+    private UpgradeChooser UC;
     public GameObject Card1;
     public GameObject Card2;
     public GameObject Card3;
@@ -124,25 +125,27 @@ public class CardSelector : CardClass
         }
     }
 
-    void Readd(int TypeIndex, int CardIndex, string Text)
+    //DACA E NECESAR PT LINK UP LA ENABLE SE POATE CU .INSERT(number, text)
+    void Readd(int TypeIndex, string Text)
     {
         if(TypeIndex == 0)
         {
-            TypeAttack.Insert(CardIndex, Text);
+            TypeAttack.Add( Text);
         } else if (TypeIndex == 1)
         {
-            TypeMovement.Insert(CardIndex, Text);
+            TypeMovement.Add( Text);
         } else
         {
-            TypeDumb.Insert(CardIndex, Text);
+            TypeDumb.Add( Text);
         }
     }
 
     void Start()
     {
         //MAI E NEVOIE DE IMPLEMENTAT:
-        //LINK UP CATRE SCRIPTUL CARE SPAWNEAZA ASTA
         //CHIAR SA DEA ENABLE CHESTIILE ALESE
+
+        UC = GameObject.Find("player").GetComponent<UpgradeChooser>();
 
         Type1Index = SelectType();
         if(Type1Index != 4)
@@ -190,20 +193,29 @@ public class CardSelector : CardClass
 			var ray = Camera.main.ScreenPointToRay(Input.mousePosition);
 			
 			if (Physics.Raycast(ray, out hit)) {
-				if(hit.transform.name == "Card1")
+				if(hit.transform.name == "Card1" && Type1Index != 4)
                 {
-                    Readd(Type2Index, Card2Index, Card2Text);
-                    Readd(Type3Index, Card3Index, Card3Text);
+                    if(Type2Index != 4)
+                        Readd(Type2Index, Card2Text);
+                    if(Type3Index != 4)
+                        Readd(Type3Index, Card3Text);
+                    UC.ChosedCard();
                 }
-                if(hit.transform.name == "Card2")
+                if(hit.transform.name == "Card2" && Type2Index != 4)
                 {
-                    Readd(Type1Index, Card1Index, Card1Text);
-                    Readd(Type3Index, Card3Index, Card3Text);
+                    if(Type1Index != 4)
+                        Readd(Type1Index, Card1Text);
+                    if(Type3Index != 4)
+                        Readd(Type3Index, Card3Text);
+                    UC.ChosedCard();
                 }
-                if(hit.transform.name == "Card3")
+                if(hit.transform.name == "Card3" && Type3Index != 4)
                 {
-                    Readd(Type1Index, Card1Index, Card1Text);
-                    Readd(Type2Index, Card2Index, Card2Text);
+                    if(Type1Index != 4)
+                        Readd(Type1Index, Card1Text);
+                    if(Type2Index != 4)
+                        Readd(Type2Index, Card2Text);
+                    UC.ChosedCard();
                 }
             }
 		}
