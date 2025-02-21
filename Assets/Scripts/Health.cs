@@ -14,10 +14,7 @@ public class Health : MonoBehaviour
     {
         levelManager = GameObject.Find("GameManager").GetComponent<LevelManager>();
         health = maxHealth;
-        if (CompareTag("Enemies"))
-        {
-            playerStats = GameObject.FindGameObjectWithTag("Player").GetComponent<Stats>(); 
-        }
+        playerStats = GameObject.FindGameObjectWithTag("Player").GetComponent<Stats>(); 
     }
     public void Damage(float damage)
     {
@@ -27,6 +24,9 @@ public class Health : MonoBehaviour
         }
 
         health -= damage;
+        if (CompareTag("Player")){
+            playerStats.UpdateHealthBar(health);
+        }
         if (health <= 0)
         {
             if (CompareTag("Enemies"))
@@ -44,8 +44,11 @@ public class Health : MonoBehaviour
                     Instantiate( GameObject.Find("Coin") , gameObject.GetComponent<Transform>().position, Quaternion.identity);
                     playerStats.UpdateCoins();
                 }
+                Destroy(gameObject);
             }
-            Destroy(gameObject);
+            if (CompareTag("Player")){
+                Debug.Log("You died!");
+            }
         }
     }
 
