@@ -62,13 +62,14 @@ public class EnemyMovement : MonoBehaviour
     private Rigidbody2D rb;
     public float speed;
     public LayerMask obstacleLayer;
-    
+    public float rangeFromPlayer;
     public float range;
     public float distance=1;
     public float refreshRate;
     private List<Position> path=new List<Position>();
     private Vector2 pathOrigin;
     private float lastRefresh;
+    
     void Start()
     {
         lastRefresh = Time.time;
@@ -155,7 +156,7 @@ public class EnemyMovement : MonoBehaviour
         float closest_distance = float.PositiveInfinity;
         foreach (var pos in grid.Keys)
         {
-            float currentDistance = (pos.ToVector2(start_point, distance) - player_point).magnitude;
+            float currentDistance = Mathf.Abs((pos.ToVector2(start_point, distance) - player_point).magnitude-rangeFromPlayer);
             if (currentDistance < closest_distance)
             {
                 closest = pos;
