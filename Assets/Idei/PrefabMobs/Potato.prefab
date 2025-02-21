@@ -231,13 +231,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8147362560484e5b8380fe10baa61f28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 500
+  speed: 200
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 8
   rangeFromPlayer: 1
   range: 5
-  distance: 1
+  distance: 0.5
   refreshRate: 0.5
 --- !u!114 &3510476040094313696
 MonoBehaviour:
