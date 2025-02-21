@@ -177,7 +177,7 @@ Tilemap:
   - m_RefCount: 1
     m_Data: {fileID: 21300000, guid: c667f8bec10e9ca47b775900aaea6518, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 21300000, guid: a613fa1f5377be14b84b103a993b77cb, type: 3}
+    m_Data: {fileID: 21300000, guid: 15c3fc13da9dacb42b9734d2af5b25fe, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 21300000, guid: 59979aaa6d4aeef4eb1c978f7f42b6b3, type: 3}
   - m_RefCount: 1
@@ -285,7 +285,7 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
---- !u!114 &3464513919447420610
+--- !u!114 &6896421708028169039
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
