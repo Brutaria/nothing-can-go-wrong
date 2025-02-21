@@ -141,7 +141,7 @@ public class PlayerShooter : MonoBehaviour
                 {
                     var gameBullet = Instantiate(currentBullet, position + direction.normalized*distanceFromPlayer, Quaternion.identity);
                     var bulletScript = gameBullet.GetComponent<Bullet>();
-                    bulletScript.SetupBullet(rb, direction, effect, Upgrade,
+                    bulletScript.SetupBulletPlayer(direction,rb, effect, Upgrade,
                         EffectDetails, explosion, isRing);
                 }
                 else
@@ -155,7 +155,7 @@ public class PlayerShooter : MonoBehaviour
                         var gameBullet = Instantiate(currentBullet,
                             position + direction.normalized * distanceFromPlayer, Quaternion.identity);
                         var bulletScript = gameBullet.GetComponent<Bullet>();
-                        bulletScript.SetupBullet(rb, direction, effect, Upgrade,
+                        bulletScript.SetupBulletPlayer(direction,rb, effect, Upgrade,
                             EffectDetails, explosion, false);
                     }
                 }
