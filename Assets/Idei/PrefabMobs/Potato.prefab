@@ -235,7 +235,7 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 8
-  rangeFromPlayer: 5
+  rangeFromPlayer: 1
   range: 5
   distance: 1
   refreshRate: 0.5
@@ -340,8 +340,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11e7bec370c1948299d95452cc83019d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
-  rangeForAttack: 7
+  type: 1
+  rangeForAttack: 1.5
   damage: 1
   timeBetweenAttacks: 1
   rangedDetails:

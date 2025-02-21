@@ -81,13 +81,18 @@ public class EnemyMovement : MonoBehaviour
     void Update()
     {
         distance = Mathf.Max(0.1f, distance); // Stop crashing
+        var target = (rb.position - playerRb.position).normalized * rangeFromPlayer + playerRb.position;
+        if ((rb.position - target).magnitude < distance)
+        {
+            return;
+        }
         if (Time.time - lastRefresh > refreshRate || path.Count == 0)
         {
             lastRefresh = Time.time;
             pathOrigin = new Vector2(transform.position.x, transform.position.y);
             
             var grid = InitGrid(pathOrigin, playerRb.position);
-            var playerPos = CheckForPlayer(grid, pathOrigin, (rb.position-playerRb.position).normalized*rangeFromPlayer + playerRb.position);
+            var playerPos = CheckForPlayer(grid, pathOrigin, target);
             
             path = PathFinder(grid, playerPos);
         }
