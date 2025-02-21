@@ -92,7 +92,9 @@ namespace NothingCanGoWrong.Abilities
     public class DamageAreaDetails : AbilityDetails
     {
         public float Radius;
-        public float DamageTick;
+        public float PlayerDamage;
+        public float EnemyDamage;
+        public float Duration;
     }
 
     [System.Serializable]
@@ -102,10 +104,13 @@ namespace NothingCanGoWrong.Abilities
         public float Speed;
         public float TimeOut;
     }
-
+    [System.Serializable]
     public class ShotGunDetails : AbilityDetails
     {
         public float Range;
+        public float Multiplier;
+        public float NrProjectiles;
+        public float Angle;
     }
 
     [System.Serializable]
