@@ -14,6 +14,7 @@ public class CardSelector : CardClass
     private PlayerMovement PM;
     private FreezeBoard FB;
     private DamageToHeal DTH;
+    private KillAll KA;
     public GameObject Card1;
     public GameObject Card2;
     public GameObject Card3;
@@ -240,7 +241,7 @@ public class CardSelector : CardClass
                     break;
                 }
                 case DumbUpgrade.KILL_ALL :{
-                    Debug.Log("Killed all");
+                    KA.Enable = true;
                     break;
                 }
                 case DumbUpgrade.KILL_LAST_BOSS :{
@@ -277,6 +278,7 @@ public class CardSelector : CardClass
         PM = GameObject.Find("player").GetComponent<PlayerMovement>();
         FB = GameObject.Find("player").GetComponent<FreezeBoard>();
         DTH = GameObject.Find("player").GetComponent<DamageToHeal>();
+        KA = GameObject.Find("player").GetComponent<KillAll>();
 
         Type1Index = SelectType();
         if(Type1Index != 4)

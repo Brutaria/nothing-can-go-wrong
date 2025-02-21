@@ -14,7 +14,7 @@ public class UpgradeChooser : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.P))
         {
-            ChooseClass();
+            LeveledUp();
         }
     }
     void LeveledUp()
