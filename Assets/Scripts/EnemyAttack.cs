@@ -57,10 +57,8 @@ public class EnemyAttack : MonoBehaviour
             else
             {
                 var direction = (playerRb.position - rb.position).normalized;
-                var effectDetails=new EffectDetails();
-                effectDetails.None = nd;
                 var bulletInstance=Instantiate(rangedDetails.bulletPrefab, rb.position + direction * rangedDetails.distanceFromBody, Quaternion.identity);
-                bulletInstance.GetComponent<Bullet>().SetupBullet(playerRb, direction, Effect.NONE, new Upgrades(), effectDetails,null, false);
+                bulletInstance.GetComponent<Bullet>().SetupBulletEnemy(direction, nd);
             }
         }
     }

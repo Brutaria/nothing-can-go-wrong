@@ -79,6 +79,6 @@ public class PlayerMovement : MonoBehaviour
             _velocity = movement * _speed;
         }
         
-        _rb.MovePosition(_rb.position+_velocity*Time.fixedDeltaTime);
+        _rb.velocity= _velocity * Time.fixedDeltaTime;
     }
 }

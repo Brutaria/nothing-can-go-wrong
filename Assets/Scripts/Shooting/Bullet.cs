@@ -8,6 +8,11 @@ using UnityEngine.Assertions.Must;
 using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
 
+public enum Allegiance
+{
+    Player,
+    Enemies
+}
 public class Bullet : MonoBehaviour
 {
     //Bullet Details
@@ -18,13 +23,14 @@ public class Bullet : MonoBehaviour
     private Rigidbody2D body;
     private bool isRing;
     private float angle;
+    private Allegiance allegiance;
     
     //Player Details
-    private Upgrades upgrade;
+    private Upgrades upgrade=new Upgrades();
     private Rigidbody2D playerRb;
     
     private GameObject explosion;
-    
+    private bool isSetup=false;
 
     private int nrHit = 0;
     // Start is called before the first frame update
@@ -37,6 +43,7 @@ public class Bullet : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!isSetup)return;
         if (isRing)
         {
             angle+=upgrade.Ring.Speed*Time.deltaTime;
@@ -47,8 +54,7 @@ public class Bullet : MonoBehaviour
         }
         else
         {
-            var target=body.position + movement * Time.fixedDeltaTime;
-            body.MovePosition(target);
+            body.velocity=movement*Time.fixedDeltaTime;
         }
 
         if ((body.position - origin).magnitude > GetRange() && !isRing)
@@ -56,9 +62,21 @@ public class Bullet : MonoBehaviour
             Destroy(gameObject);
         }
     }
-
-    public void SetupBullet(Rigidbody2D player,Vector2 movement, Effect effect, Upgrades upgrade, EffectDetails effectDetails, GameObject explosion, bool isRing)
+    #nullable enable
+    public void SetupBulletEnemy(Vector2 movement, NoneDetail nd)
     {
+        this.allegiance = Allegiance.Enemies;
+        this.effect = Effect.NONE;
+        this.movement = movement.normalized * nd.Speed;
+        this.upgrade = new Upgrades();
+        this.effectDetails = new EffectDetails();
+        this.effectDetails.None = nd;
+        this.isRing = false;
+        isSetup = true;
+    }
+    public void SetupBulletPlayer(Vector2 movement, Rigidbody2D player, Effect effect, Upgrades upgrade, EffectDetails effectDetails, GameObject explosion, bool isRing)
+    {
+        this.allegiance=Allegiance.Player;
         this.effect = effect;
         this.movement = movement.normalized * effectDetails.None.Speed;
         this.upgrade = upgrade;
@@ -66,6 +84,7 @@ public class Bullet : MonoBehaviour
         this.isRing = isRing;
         this.playerRb=player;
         this.explosion = explosion;
+        isSetup = true;
     }
 
     public float GetDamage()
@@ -104,7 +123,7 @@ public class Bullet : MonoBehaviour
     {
         if (upgrade.Explosion.Enable == false)
         {
-            if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("Enemies"))
+            if (other.gameObject.CompareTag("Enemies") && allegiance==Allegiance.Player || other.gameObject.CompareTag("Player") && allegiance == Allegiance.Enemies)
             {
                 nrHit++;
                 var effectManager = other.gameObject.GetComponent<Effects>();
@@ -143,7 +162,7 @@ public class Bullet : MonoBehaviour
                     movement = new Vector2(Mathf.Sin(randomAngle), Mathf.Cos(randomAngle));
                 }
             }
-            else if(!other.gameObject.CompareTag("Bullet"))
+            else if(!other.gameObject.CompareTag("Bullet") && !(other.gameObject.CompareTag("Player") && allegiance == Allegiance.Player) && !(other.gameObject.CompareTag("Enemies") && other.gameObject.CompareTag("Enemies")))
             {
                 Destroy(gameObject);
             }
