@@ -81,6 +81,14 @@ public class EnemyMovement : MonoBehaviour
     void Update()
     {
         distance = Mathf.Max(0.1f, distance); // Stop crashing
+        if (rb.position.x-playerRb.position.x > 0)
+        {
+            rb.transform.localScale = new Vector3(1, 1, 1);
+        }
+        else if (rb.velocity.x-playerRb.position.x < 0)
+        {
+            rb.transform.localScale = new Vector3(-1, 1, 1);
+        }
         var target = (rb.position - playerRb.position).normalized * rangeFromPlayer + playerRb.position;
         if ((rb.position - target).magnitude < distance)
         {
@@ -138,7 +146,7 @@ public class EnemyMovement : MonoBehaviour
                 int ii = Mathf.RoundToInt(dir.y);
                 int jj = Mathf.RoundToInt(dir.x);
                 var newPos = position.Move(ii, jj);
-                if (!Physics2D.CircleCast(position.ToVector2(start_point, distance),1.5f,dir,distance,obstacleLayer) && (newPos.ToVector2(start_point, distance)-start_point).magnitude < range)
+                if (!Physics2D.Linecast(position.ToVector2(start_point, distance),newPos.ToVector2(start_point,distance),obstacleLayer) && (newPos.ToVector2(start_point, distance)-start_point).magnitude < range)
                 {
                     edges[position].Add(newPos);
                     if (!edges.ContainsKey(newPos))

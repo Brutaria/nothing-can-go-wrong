@@ -15,6 +15,11 @@ public class PlayerMovement : MonoBehaviour
     
     public bool randomSpeed;
     public float minRandSpeed;
+    public float randSpeedChangeDuration;
+    private float lastRandSpeedTime;
+
+    public bool slide;
+    public float slideCoefficient;
     [Serializable]
     public class AccelerationDetails
     {
@@ -30,6 +35,7 @@ public class PlayerMovement : MonoBehaviour
         _rb = GetComponent<Rigidbody2D>();
         _animator = GetComponent<Animator>();
         _speed = maxSpeed;
+        lastRandSpeedTime = Time.time;
     }
 
     // Update is called once per frame
@@ -52,8 +58,9 @@ public class PlayerMovement : MonoBehaviour
             _rb.transform.localScale = new Vector3(-1, 1, 1);
         }
         
-        if (Math.Abs(_velocity.magnitude)<0.01 && movement.magnitude > 0 && randomSpeed)
+        if (randomSpeed && Time.time - lastRandSpeedTime > randSpeedChangeDuration)
         {
+            lastRandSpeedTime = Time.time;
             _speed = Random.Range(minRandSpeed, 2 * maxSpeed);
         }
         else if(!randomSpeed)
@@ -70,13 +77,27 @@ public class PlayerMovement : MonoBehaviour
             }
             else
             {
-                // Decelerate smoothly
-                _velocity = Vector2.Lerp(_velocity, Vector3.zero, acceleration.deceleration * Time.deltaTime);
+                if (!slide)
+                {
+                    // Decelerate smoothly
+                    _velocity = Vector2.Lerp(_velocity, Vector3.zero, acceleration.deceleration * Time.deltaTime);
+                }
             }
         }
         else
         {
-            _velocity = movement * _speed;
+            if (!slide)
+            {
+                _velocity = movement * _speed;
+            }
+            else
+            {
+                _velocity = (movement*_speed*Time.deltaTime + _velocity);
+                if (_velocity.magnitude > _speed)
+                {
+                    _velocity = _velocity.normalized * _speed;
+                }
+            }
         }
         
         _rb.velocity= _velocity * Time.fixedDeltaTime;
