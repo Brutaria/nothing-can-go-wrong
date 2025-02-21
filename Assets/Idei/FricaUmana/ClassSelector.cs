@@ -47,11 +47,11 @@ public class ClassSelector : CardClass
                 break;
             }
             case ClassUpgrade.SPEEDY :{
-                //-50% viata, -10% damage, +500% viteza
+                //-50% viata, -10% damage, +100% viteza
                 break;
             }
             case ClassUpgrade.ALL_ROUNDED :{
-                //-10% viata, -10% damage, -30%speed
+                //-30% viata, -10% damage, -30%speed
                 break;
             }
             default :{
