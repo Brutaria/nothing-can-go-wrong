@@ -5,17 +5,16 @@ using TMPro;
 
 public class ShopLogic : MonoBehaviour
 {
-    private GameObject _shopText;
+    public GameObject _shopText;
     public bool isPlayerInTrigger=false;
     public bool isShopOpen=false;
     private GameObject _ShopUI;
-    bool opened=false;
+    //bool opened=false;
 
     void Start()
     {
         _ShopUI = GameObject.Find("ShopUI");
         _ShopUI.SetActive(false);
-        _shopText = GameObject.Find("ShopOpenTextUI");
         _shopText.SetActive(false);
     }
 
@@ -23,7 +22,7 @@ public class ShopLogic : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            if(opened==false)
+            //if(opened==false)
                 _shopText.SetActive(true);
             isPlayerInTrigger=true;
         }
@@ -33,13 +32,13 @@ public class ShopLogic : MonoBehaviour
     {
         if(isPlayerInTrigger && Input.GetKeyDown(KeyCode.E))
         {
-            opened=true;
+            //opened=true;
             isShopOpen=!isShopOpen;
             Debug.Log("Shop Opened");
             _ShopUI.SetActive(isShopOpen);
-            if(isShopOpen){
-                _shopText.SetActive(false);
-            }
+            //if(isShopOpen){
+                //_shopText.SetActive(false);
+            //}
         }
     }
 
@@ -50,7 +49,7 @@ public class ShopLogic : MonoBehaviour
             isShopOpen=false;
             isPlayerInTrigger=false;
             _ShopUI.SetActive(false);
-            _shopText.SetActive(false);
+            //_shopText.SetActive(false);
         }
     }
 
