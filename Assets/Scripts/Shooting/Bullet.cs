@@ -4,28 +4,34 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using NothingCanGoWrong.Abilities;
+using UnityEngine.Assertions.Must;
 using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
 
 public class Bullet : MonoBehaviour
 {
-    public Effect effect;
-
-    public Upgrades upgrade;
-    public EffectDetails effectDetails;
-    public Vector2 movement;
-    public CharacterController player;
-    private Rigidbody body;
+    //Bullet Details
+    private Effect effect;
+    private EffectDetails effectDetails;
+    private Vector2 movement;
+    private Vector2 origin;
+    private Rigidbody2D body;
+    private bool isRing;
+    private float angle;
     
-    public bool isRing;
-
-    public float angle;
+    //Player Details
+    private Upgrades upgrade;
+    private Rigidbody2D playerRb;
+    
+    private GameObject explosion;
+    
 
     private int nrHit = 0;
     // Start is called before the first frame update
     void Start()
     {
-        body = GetComponent<Rigidbody>();
+        body = GetComponent<Rigidbody2D>();
+        origin = body.position;
     }
 
     // Update is called once per frame
@@ -35,44 +41,66 @@ public class Bullet : MonoBehaviour
         {
             angle+=upgrade.Ring.Speed*Time.deltaTime;
             if(angle>2*Mathf.PI)angle=angle-2*Mathf.PI;
-            var targetLocation=new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * upgrade.Ring.Radius + new Vector2(player.transform.position.x,player.transform.position.y);
+            var targetLocation=new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * upgrade.Ring.Radius + playerRb.position;
             movement=targetLocation;
             body.MovePosition(movement);
         }
         else
         {
-            movement = movement.normalized * effectDetails.None.Speed * Time.deltaTime;
-            body.MovePosition(body.position + new Vector3(movement.x, movement.y, 0));
+            var target=body.position + movement * Time.fixedDeltaTime;
+            body.MovePosition(target);
         }
 
-        if ((transform.position - player.transform.position).magnitude > effectDetails.None.Range)
+        if ((body.position - origin).magnitude > GetRange() && !isRing)
         {
             Destroy(gameObject);
         }
     }
 
-    public void SetupBullet(CharacterController player,Vector2 movement, Effect effect, Upgrades upgrade, EffectDetails effectDetails, bool isRing)
+    public void SetupBullet(Rigidbody2D player,Vector2 movement, Effect effect, Upgrades upgrade, EffectDetails effectDetails, GameObject explosion, bool isRing)
     {
         this.effect = effect;
-        this.movement = movement;
+        this.movement = movement.normalized * effectDetails.None.Speed;
         this.upgrade = upgrade;
         this.effectDetails = effectDetails;
         this.isRing = isRing;
-        this.player=player;
+        this.playerRb=player;
+        this.explosion = explosion;
     }
 
     public float GetDamage()
     {
-        if (!upgrade.RandomDamage.Enable)
+        if (!upgrade.RandomDamage.Enable && !upgrade.ShotGun.Enable)
         {
             return effectDetails.None.Damage;
+            
+        }else if (upgrade.ShotGun.Enable && upgrade.RandomDamage.Enable)
+        {
+            return Random.Range(upgrade.RandomDamage.MinDamage, upgrade.RandomDamage.MaxDamage) /
+                   upgrade.ShotGun.Multiplier;
         }
-        else
+        else if(upgrade.RandomDamage.Enable)
         {
             return Random.Range(upgrade.RandomDamage.MinDamage, upgrade.RandomDamage.MaxDamage);
         }
+        else
+        {
+            return effectDetails.None.Damage / upgrade.ShotGun.Multiplier;
+        }
     }
-    private void OnCollisionEnter(Collision other)
+
+    public float GetRange()
+    {
+        if (upgrade.ShotGun.Enable)
+        {
+            return upgrade.ShotGun.Range;
+        }
+        else
+        {
+            return effectDetails.None.Range;
+        }
+    }
+    private void OnTriggerEnter2D(Collider2D other)
     {
         if (upgrade.Explosion.Enable == false)
         {
@@ -82,28 +110,78 @@ public class Bullet : MonoBehaviour
                 var effectManager = other.gameObject.GetComponent<Effects>();
                 switch (effect)
                 {
-                    case Effect.NONE:effectManager.ApplyDamage(GetDamage());break;
-                    case Effect.HEAL:effectManager.ApplyHeal(effectDetails.Heal.HealPerTick,effectDetails.Heal.nrTicks,effectDetails.Heal.EffectDuration);break;
-                    case Effect.SPEED:effectManager.ApplySpeed(effectDetails.Speed.multiplier,effectDetails.Speed.EffectDuration);break;
-                    case Effect.FREEZE:effectManager.ApplySpeed(1/effectDetails.Freeze.multiplier,effectDetails.Freeze.EffectDuration);break;
-                    case Effect.POISON:effectManager.ApplyPoison(effectDetails.Poison.DamagePerTick,effectDetails.Poison.nrTicks,effectDetails.Poison.EffectDuration);break;
-                    case Effect.IMMUNITY:effectManager.ApplyImmune(effectDetails.Immunity.EffectDuration);break;
+                    case Effect.NONE: effectManager.ApplyDamage(GetDamage()); break;
+                    case Effect.HEAL:
+                        effectManager.ApplyHeal(effectDetails.Heal.HealPerTick, effectDetails.Heal.nrTicks,
+                            effectDetails.Heal.EffectDuration); break;
+                    case Effect.SPEED:
+                        effectManager.ApplySpeed(effectDetails.Speed.multiplier,
+                            effectDetails.Speed.EffectDuration); break;
+                    case Effect.FREEZE:
+                        effectManager.ApplySpeed(1 / effectDetails.Freeze.multiplier,
+                            effectDetails.Freeze.EffectDuration); break;
+                    case Effect.POISON:
+                        effectManager.ApplyPoison(effectDetails.Poison.DamagePerTick, effectDetails.Poison.nrTicks,
+                            effectDetails.Poison.EffectDuration); break;
+                    case Effect.IMMUNITY: effectManager.ApplyImmune(effectDetails.Immunity.EffectDuration); break;
+                }
+
+
+
+                if (!upgrade.Penetration.Enable || nrHit > 1)
+                {
+                    if (isRing)
+                    {
+                        playerRb.GetComponent<PlayerShooter>().hasRing = false;
+                    }
+
+                    Destroy(this.gameObject);
+                }
+                else
+                {
+                    var randomAngle = Random.Range(0, Mathf.PI * 2);
+                    movement = new Vector2(Mathf.Sin(randomAngle), Mathf.Cos(randomAngle));
                 }
             }
-        }
-
-        if (!upgrade.Penetration.Enable || nrHit>1)
-        {
-            if (isRing)
+            else if(!other.gameObject.CompareTag("Bullet"))
             {
-                player.GetComponent<PlayerShooter>().hasRing = false;
+                Destroy(gameObject);
             }
-            Destroy(this.gameObject);
         }
         else
         {
-            var randomAngle = Random.Range(0, Mathf.PI * 2);
-            movement = new Vector2(Mathf.Sin(randomAngle), Mathf.Cos(randomAngle));
+            if(other.gameObject.CompareTag("Bullet"))return;
+            foreach (var collider in Physics.OverlapSphere(transform.position, upgrade.Explosion.Radius))
+            {
+                if (collider.gameObject.CompareTag("Player") || collider.gameObject.CompareTag("Enemies"))
+                {
+                    var effectManager = collider.gameObject.GetComponent<Effects>();
+                    switch (effect)
+                    {
+                        case Effect.NONE: effectManager.ApplyDamage(GetDamage()); break;
+                        case Effect.HEAL:
+                            effectManager.ApplyHeal(effectDetails.Heal.HealPerTick, effectDetails.Heal.nrTicks,
+                                effectDetails.Heal.EffectDuration); break;
+                        case Effect.SPEED:
+                            effectManager.ApplySpeed(effectDetails.Speed.multiplier,
+                                effectDetails.Speed.EffectDuration); break;
+                        case Effect.FREEZE:
+                            effectManager.ApplySpeed(1 / effectDetails.Freeze.multiplier,
+                                effectDetails.Freeze.EffectDuration); break;
+                        case Effect.POISON:
+                            effectManager.ApplyPoison(effectDetails.Poison.DamagePerTick, effectDetails.Poison.nrTicks,
+                                effectDetails.Poison.EffectDuration); break;
+                        case Effect.IMMUNITY: effectManager.ApplyImmune(effectDetails.Immunity.EffectDuration); break;
+                    }
+                }
+            }
+
+            Destroy(Instantiate(explosion, transform.position, Quaternion.identity),1);
+            if (isRing)
+            {
+                playerRb.GetComponent<PlayerShooter>().hasRing = false;
+            }
+            Destroy(gameObject);
         }
     }
 }

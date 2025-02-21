@@ -1,31 +1,72 @@
 using UnityEngine;
-
+using UnityEngine.UI;
+using TMPro;
 
 public class Stats : MonoBehaviour
 {
-    public float health;
-    public float maxHealth;
-    public float xp;
-    public bool immune = false;
+    
+    public float xp=0;
+    public float level=1;
+    private int _minutes=0;
+    private int _seconds=0;
+    public float kills=0;
+    public float coins=0;
+
+    Slider xpbarUI;
+    TextMeshProUGUI ltextUI;
+    TextMeshProUGUI timerUI;
+    TextMeshProUGUI coinsUI;
+    TextMeshProUGUI killsUI;
+
     void Start()
     {
-        health = maxHealth;
+        xpbarUI = GameObject.Find("XpBarUI").GetComponent<Slider>();
+        ltextUI = GameObject.Find("LevelUI").GetComponent<TextMeshProUGUI>();
+        timerUI = GameObject.Find("TimerUI").GetComponent<TextMeshProUGUI>();
+        coinsUI = GameObject.Find("CoinsUI").GetComponent<TextMeshProUGUI>();
+        killsUI = GameObject.Find("KillsUI").GetComponent<TextMeshProUGUI>();
     }
 
     void Update()
     {
-        if (health <= 0)
-        {
-            Destroy(gameObject);
-        }
-    }
-    public void Damage(float damage)
-    {
-        health -= damage;
+        CaculateTime();
+        UpdateTimer();
     }
 
-    public void Heal(float heal)
+    public void CaculateTime(){
+        _minutes = Mathf.FloorToInt(Time.time/60);
+        _seconds = Mathf.FloorToInt(Time.time%60);
+    }
+
+    /// UI UPDATE FUNCIONS
+
+    public void UpdateXpBar()
     {
-        health += heal;
+        if(xp>=100){
+            xp=0;
+            level++;
+            UpdateLevel();
+        }
+        xpbarUI.value = xp;
+    }
+
+    public void UpdateLevel()
+    {
+        ltextUI.text = "LV " + level;
+    }
+
+    public void UpdateTimer()
+    {
+        timerUI.text = $"{_minutes:D2}:{_seconds:D2}";
+    }
+
+    public void UpdateCoins()
+    {
+        coinsUI.text = ""+coins;
+    }
+
+    public void UpdateKills()
+    {
+        killsUI.text = ""+kills;
     }
 }

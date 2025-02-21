@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,7 +7,7 @@ public class Effects : MonoBehaviour
 {
     PlayerMovement playerMovement;
     private EnemyMovement enemyMovement;
-    Stats stats;
+    Health health;
     void Start()
     {
         if (CompareTag("Player"))
@@ -21,29 +22,52 @@ public class Effects : MonoBehaviour
         {
             Debug.LogError("No player or enemies found");
         }
-        stats = GetComponent<Stats>();
-    }
-    // Start is called before the first frame update
-    public void ApplySpeed(float multiplier,float duration)
-    {
-        StartCoroutine(SpeedCoroutine(playerMovement.maxSpeed * multiplier, duration));
+        health = GetComponent<Health>();
     }
 
-    private IEnumerator SpeedCoroutine(float speed, float duration)
+    float GetSpeed()
     {
         if (CompareTag("Player"))
         {
-            float oldSpeed = playerMovement.maxSpeed;
+            return playerMovement.maxSpeed;
+        }
+        else if (CompareTag("Enemies"))
+        {
+            return enemyMovement.speed;
+        }
+        else
+        {
+            throw new System.Exception("No player or enemies found");
+        }
+    }
+
+    void SetSpeed(float speed)
+    {
+        if (CompareTag("Player"))
+        {
             playerMovement.maxSpeed = speed;
-            yield return new WaitForSeconds(duration);
-            playerMovement.maxSpeed = oldSpeed;
         }else if (CompareTag("Enemies"))
         {
-            float oldSpeed = enemyMovement.speed;
             enemyMovement.speed = speed;
-            yield return new WaitForSeconds(duration);
-            enemyMovement.speed = oldSpeed;
         }
+        else
+        {
+            throw new System.Exception("No player or enemies found");
+        }
+    }
+
+    // Start is called before the first frame update
+    public void ApplySpeed(float multiplier,float duration)
+    {
+        
+        StartCoroutine(SpeedCoroutine(multiplier, duration));
+    }
+
+    private IEnumerator SpeedCoroutine(float multiplier, float duration)
+    {
+        SetSpeed(GetSpeed()*multiplier);
+        yield return new WaitForSeconds(duration);
+        SetSpeed(GetSpeed()/multiplier);
     }
     
     public void ApplyImmune(float duration)
@@ -53,43 +77,43 @@ public class Effects : MonoBehaviour
 
     private IEnumerator ImmuneCoroutine(float duration)
     {
-        stats.immune = true;
+        health.immune = true;
         yield return new WaitForSeconds(duration);
-        stats.immune = false;
+        health.immune = false;
     }
 
     public void ApplyPoison(float damage, int ticks, float duration)
     {
         float waitTime = duration / ticks;
-        for (int i = 0; i < ticks; i++)
-        {
-                StartCoroutine(DamageCoroutine(damage,waitTime));
-        }
+        StartCoroutine(DamageCoroutine(damage,ticks,waitTime));
     }
 
-    private IEnumerator DamageCoroutine(float damage, float duration)
+    private IEnumerator DamageCoroutine(float damage,int ticks, float waitTime)
     {
-        stats.Damage(damage);
-        yield return new WaitForSeconds(duration);
+        for (int i = 0; i < ticks; i++)
+        {
+            health.Damage(damage);
+            yield return new WaitForSeconds(waitTime);
+        }
     }
 
     public void ApplyHeal(float heal, int ticks, float duration)
     {
         float waitTime = duration / ticks;
-        for (int i = 0; i < ticks; i++)
-        {
-            StartCoroutine(DamageCoroutine(heal, waitTime));
-        }
+        StartCoroutine(HealCoroutine(heal, ticks, waitTime));
     }
 
-    private IEnumerator HealCoroutine(float heal, float duration)
+    private IEnumerator HealCoroutine(float heal,int ticks,float waitTime)
     {
-        stats.Heal(heal);
-        yield return new WaitForSeconds(duration);
+        for (int i = 0; i < ticks; i++)
+        {
+            health.Heal(heal);
+            yield return new WaitForSeconds(waitTime);
+        }
     }
 
     public void ApplyDamage(float damage)
     {
-        stats.Damage(damage);
+        health.Damage(damage);
     }
 }

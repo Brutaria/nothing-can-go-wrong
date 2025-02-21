@@ -9,58 +9,105 @@ using Random = UnityEngine.Random;
 
 public class PlayerShooter : MonoBehaviour
 {
-    private CharacterController controller;
-    public float Range;
+    private Rigidbody2D rb;
     public Upgrades Upgrade;
     public float Cooldown;
-    public float Damage;
     public EffectBullet[] EffectsBullets;
     public EffectDetails EffectDetails;
     private Camera cam;
-    
+    public GameObject explosion;
     private float lastShotTime;
     private float lastRingTime;
-
+    private float lastDotTime;
+    public float distanceFromPlayer;
+    public GameObject dot;
+    private GameObject dotInstance=null;
     public  bool hasRing = false;
+    
     // Start is called before the first frame update
     void Start()
     {
         cam = Camera.main;
-        controller = GetComponent<CharacterController>();
+        rb = GetComponent<Rigidbody2D>();
         lastShotTime = Time.time;
         lastRingTime = Time.time;
+        lastDotTime = Time.time;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Upgrade.Ring.Enable && Time.time - lastRingTime > Upgrade.Ring.TimeOut && hasRing==false)
-        {
-            lastRingTime = Time.time;
-            hasRing = true;
-            var randomEffect= Random.Range(0, EffectsBullets.Length);
-            ShootProjectile(transform.position, Vector2.zero,EffectsBullets[randomEffect].Type,true);
-        }
+        UpdateDotArea();
+        UpdateRing();
+        
         if (Input.GetButtonDown("Fire1") && Time.time - lastShotTime > Cooldown)
         {
             lastShotTime = Time.time;
             if (!Upgrade.Two.Enable){
                 var target = cam.ScreenToWorldPoint(Input.mousePosition);
                 Vector2 direction = (target - transform.position).normalized;
-                var randomEffect = Random.Range(0, EffectsBullets.Length);
-                ShootProjectile(transform.position, direction,EffectsBullets[randomEffect].Type);
+                var effect = 0;
+                if (Upgrade.RandomEffects.Enable)
+                    effect = Random.Range(0, EffectsBullets.Length);
+                ShootProjectile(rb.position, direction,EffectsBullets[effect].Type);
             }
             else
             {
                 var randomAngle=Random.Range(0,Mathf.PI*2);
                 var target=new Vector2(Mathf.Sin(randomAngle),Mathf.Cos(randomAngle));
-                var randomEffect = Random.Range(0, EffectsBullets.Length);
-                ShootProjectile(transform.position,target,EffectsBullets[randomEffect].Type);
+                var effect = 0;
+                if (Upgrade.RandomEffects.Enable)
+                    effect = Random.Range(0, EffectsBullets.Length);
+                ShootProjectile(rb.position,target,EffectsBullets[effect].Type);
                 randomAngle=Random.Range(0,Mathf.PI*2);
                 target = new Vector2(Mathf.Sin(randomAngle),Mathf.Cos(randomAngle));
-                randomEffect = Random.Range(0, EffectsBullets.Length);
-                ShootProjectile(transform.position,target,EffectsBullets[randomEffect].Type);
+                effect = 0;
+                if (Upgrade.RandomEffects.Enable)
+                    effect = Random.Range(0, EffectsBullets.Length);
+                ShootProjectile(rb.position,target,EffectsBullets[effect].Type);
             }
+        }
+    }
+
+    void UpdateDotArea()
+    {
+        if (dotInstance == null && Upgrade.DamageArea.Enable)
+        {
+            dotInstance = Instantiate(dot, transform.position, Quaternion.identity);
+        }
+        else if (dotInstance != null)
+        {
+            if (!Upgrade.DamageArea.Enable)
+                Destroy(dotInstance);
+            else
+                dotInstance.transform.position = transform.position;
+        }
+
+        if (Time.time - lastDotTime > Upgrade.DamageArea.Duration && Upgrade.DamageArea.Enable)
+        {
+            lastDotTime = Time.time;
+            foreach (var other in Physics.OverlapSphere(transform.position, Upgrade.DamageArea.Radius))
+            {
+                if (other.CompareTag("Player") || other.CompareTag("Enemies"))
+                {
+                    var effect = other.GetComponent<Effects>();
+                    if (other.CompareTag("Player"))
+                        effect.ApplyDamage(Upgrade.DamageArea.PlayerDamage);
+                    else
+                        effect.ApplyDamage(Upgrade.DamageArea.EnemyDamage);
+                }
+            }
+        }
+    }
+    void UpdateRing(){
+        if (Upgrade.Ring.Enable && Time.time - lastRingTime > Upgrade.Ring.TimeOut && hasRing == false)
+        {
+            lastRingTime = Time.time;
+            hasRing = true;
+            var effect = 0;
+            if (Upgrade.RandomEffects.Enable)
+                effect = Random.Range(0, EffectsBullets.Length);
+            ShootProjectile(rb.position, Vector2.right*distanceFromPlayer, EffectsBullets[effect].Type, true);
         }
     }
     void ShootProjectile(Vector2 position,Vector2 direction,Effect effect=Effect.NONE,bool isRing=false)
@@ -90,13 +137,33 @@ public class PlayerShooter : MonoBehaviour
 
             if (currentBullet !=null)
             {
-                var gameBullet=Instantiate(currentBullet, position+direction.normalized*2, Quaternion.identity);
-                var bulletScript = gameBullet.GetComponent<Bullet>();
-                bulletScript.SetupBullet(GetComponent<CharacterController>(),direction,effect,Upgrade,EffectDetails,isRing);
+                if (!Upgrade.ShotGun.Enable || isRing)
+                {
+                    var gameBullet = Instantiate(currentBullet, position + direction.normalized*distanceFromPlayer, Quaternion.identity);
+                    var bulletScript = gameBullet.GetComponent<Bullet>();
+                    bulletScript.SetupBullet(rb, direction, effect, Upgrade,
+                        EffectDetails, explosion, isRing);
+                }
+                else
+                {
+                    var angle = Mathf.Atan2(direction.y,direction.x)-Upgrade.ShotGun.Angle;
+                    var diff = 2*Upgrade.ShotGun.Angle / Upgrade.ShotGun.NrProjectiles;
+                    for (int i = 0; i < Upgrade.ShotGun.NrProjectiles; i++)
+                    {
+                        angle += diff;
+                        direction=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle));
+                        var gameBullet = Instantiate(currentBullet,
+                            position + direction.normalized * distanceFromPlayer, Quaternion.identity);
+                        var bulletScript = gameBullet.GetComponent<Bullet>();
+                        bulletScript.SetupBullet(rb, direction, effect, Upgrade,
+                            EffectDetails, explosion, false);
+                    }
+                }
             }
             else
             {
                 Debug.LogWarning("No effect bullet found");
             }
     }
+    
 }
