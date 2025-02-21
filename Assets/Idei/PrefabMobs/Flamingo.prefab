@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5945219602233733659}
   m_Layer: 0
   m_Name: Flamingo
-  m_TagString: Untagged
+  m_TagString: Enemies
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -141,7 +141,7 @@ Transform:
   m_GameObject: {fileID: 4871927953013449921}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.67100555, w: 0.74145234}
-  m_LocalPosition: {x: -0.32816052, y: -0.6373524, z: 0}
+  m_LocalPosition: {x: -0.3281605, y: -0.6373524, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

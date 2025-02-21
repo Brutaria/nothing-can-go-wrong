@@ -140,7 +140,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3329632082115357227, guid: 5649d83db5479374591b139e9478c395, type: 3}
       propertyPath: maxSpeed
-      value: 10
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 3329632082115357227, guid: 5649d83db5479374591b139e9478c395, type: 3}
       propertyPath: controller
@@ -168,7 +168,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3329632082115357227, guid: 5649d83db5479374591b139e9478c395, type: 3}
       propertyPath: acceleration.enable
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3329632082115357227, guid: 5649d83db5479374591b139e9478c395, type: 3}
       propertyPath: acceleration.acceleration
@@ -265,6 +265,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
       insertIndex: -1
       addedObject: {fileID: 214055141}
+    - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 214055142}
   m_SourcePrefab: {fileID: 100100000, guid: 5649d83db5479374591b139e9478c395, type: 3}
 --- !u!1 &214055129 stripped
 GameObject:
@@ -419,7 +422,7 @@ MonoBehaviour:
   EffectDetails:
     None:
       Damage: 10
-      Speed: 15
+      Speed: 100
       Range: 100
     Heal:
       EffectDuration: 1
@@ -439,7 +442,7 @@ MonoBehaviour:
       EffectDuration: 1
   explosion: {fileID: 1355589269588516107, guid: 339ff9de6eae0384fa442bdd9872b22f, type: 3}
   distanceFromPlayer: 1
-  dot: {fileID: 6998098123128558373, guid: 2626607c08002724ab7baf89a407c125, type: 3}
+  dot: {fileID: 7379960884168607362, guid: 2626607c08002724ab7baf89a407c125, type: 3}
   hasRing: 0
 --- !u!4 &214055137 stripped
 Transform:
@@ -496,6 +499,7 @@ MonoBehaviour:
   Upgrader: {fileID: 6562722140822542414, guid: e46f3d1fd81e93e4aa1f831a2dedc441, type: 3}
   Classer: {fileID: 2827806689331993340, guid: ee6f9b0bf9b27294f929b7079cc1ccec, type: 3}
   ClassChooserOBJ: {fileID: 0}
+  Camera: {fileID: 444627395}
 --- !u!114 &214055140
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -521,6 +525,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3ca72cacbedcd2c47aa88ac926a8fa48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Enable: 0
+--- !u!114 &214055142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 214055129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fff3bf60d6895444181d5829146473b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Enable: 0
