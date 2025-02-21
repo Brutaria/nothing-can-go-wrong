@@ -87,7 +87,7 @@ public class EnemyMovement : MonoBehaviour
             pathOrigin = new Vector2(transform.position.x, transform.position.y);
             
             var grid = InitGrid(pathOrigin, playerRb.position);
-            var playerPos = CheckForPlayer(grid, pathOrigin, playerRb.position);
+            var playerPos = CheckForPlayer(grid, pathOrigin, (rb.position-playerRb.position).normalized*rangeFromPlayer + playerRb.position);
             
             path = PathFinder(grid, playerPos);
         }
@@ -156,7 +156,7 @@ public class EnemyMovement : MonoBehaviour
         float closest_distance = float.PositiveInfinity;
         foreach (var pos in grid.Keys)
         {
-            float currentDistance = Mathf.Abs((pos.ToVector2(start_point, distance) - player_point).magnitude-rangeFromPlayer);
+            float currentDistance = (pos.ToVector2(start_point, distance) - player_point).magnitude;
             if (currentDistance < closest_distance)
             {
                 closest = pos;
