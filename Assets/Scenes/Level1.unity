@@ -256,6 +256,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
       insertIndex: -1
       addedObject: {fileID: 214055138}
+    - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 214055139}
+    - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 214055140}
+    - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 214055141}
   m_SourcePrefab: {fileID: 100100000, guid: 5649d83db5479374591b139e9478c395, type: 3}
 --- !u!1 &214055129 stripped
 GameObject:
@@ -472,6 +481,49 @@ CapsuleCollider2D:
   m_Offset: {x: 0.0043275952, y: 0.05409479}
   m_Size: {x: 0.67310333, y: 1.1081896}
   m_Direction: 0
+--- !u!114 &214055139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 214055129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 140209f4e6e8fae448c862d6ff878e00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Upgrader: {fileID: 6562722140822542414, guid: e46f3d1fd81e93e4aa1f831a2dedc441, type: 3}
+  Classer: {fileID: 2827806689331993340, guid: ee6f9b0bf9b27294f929b7079cc1ccec, type: 3}
+  ClassChooserOBJ: {fileID: 0}
+--- !u!114 &214055140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 214055129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11726a3edc759684a9597e7d1cc94705, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Enable: 0
+  FreezeScreen: {fileID: 3193139556780826952, guid: f7e89144e5eb6724a95925c4ddf66936, type: 3}
+  LastFreeze: 0
+--- !u!114 &214055141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 214055129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ca72cacbedcd2c47aa88ac926a8fa48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Enable: 0
 --- !u!1 &356560990
 GameObject:
   m_ObjectHideFlags: 0

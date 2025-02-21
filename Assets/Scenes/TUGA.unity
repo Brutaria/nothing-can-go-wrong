@@ -336,6 +336,91 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Upgrader: {fileID: 6562722140822542414, guid: e46f3d1fd81e93e4aa1f831a2dedc441, type: 3}
+  Classer: {fileID: 2827806689331993340, guid: ee6f9b0bf9b27294f929b7079cc1ccec, type: 3}
+  ClassChooserOBJ: {fileID: 0}
+--- !u!114 &1104732134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1104732122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ada723a2920e41da890df5bbe87a29e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Upgrade:
+    Two:
+      Enable: 0
+    RandomDamage:
+      Enable: 0
+      MinDamage: 0
+      MaxDamage: 0
+    Explosion:
+      Enable: 0
+      Radius: 0
+    RandomEffects:
+      Enable: 0
+    DamageArea:
+      Enable: 0
+      Radius: 0
+      PlayerDamage: 0
+      EnemyDamage: 0
+      Duration: 0
+    Ring:
+      Enable: 0
+      Radius: 0
+      Speed: 0
+      TimeOut: 0
+    Penetration:
+      Enable: 0
+    ShotGun:
+      Enable: 0
+      Range: 0
+      Multiplier: 0
+      NrProjectiles: 0
+      Angle: 0
+  Cooldown: 0
+  EffectsBullets: []
+  EffectDetails:
+    None:
+      Damage: 0
+      Speed: 0
+      Range: 0
+    Heal:
+      EffectDuration: 0
+      HealPerTick: 0
+      nrTicks: 0
+    Speed:
+      EffectDuration: 0
+      multiplier: 0
+    Poison:
+      EffectDuration: 0
+      DamagePerTick: 0
+      nrTicks: 0
+    Freeze:
+      EffectDuration: 0
+      multiplier: 0
+    Immunity:
+      EffectDuration: 0
+  explosion: {fileID: 0}
+  distanceFromPlayer: 0
+  dot: {fileID: 0}
+  hasRing: 0
+--- !u!114 &1104732135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1104732122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fff3bf60d6895444181d5829146473b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Enable: 0
 --- !u!1 &1193920139
 GameObject:
   m_ObjectHideFlags: 0
@@ -432,6 +517,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: player
       objectReference: {fileID: 0}
+    - target: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 3329632082115357227, guid: 5649d83db5479374591b139e9478c395, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -489,6 +578,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1104732129}
+    - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1104732134}
+    - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1104732135}
   m_SourcePrefab: {fileID: 100100000, guid: 5649d83db5479374591b139e9478c395, type: 3}
 --- !u!1 &1251859447
 GameObject:
@@ -895,6 +990,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PotatoBoss
       objectReference: {fileID: 0}
+    - target: {fileID: 6476646365138610352, guid: 9e3126b91c544be4ab7b3eafb9fea631, type: 3}
+      propertyPath: m_TagString
+      value: Enemies
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -952,6 +1051,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Spider
       objectReference: {fileID: 0}
+    - target: {fileID: 3199633176398635007, guid: 465d25a24487bba44a5bed281f626f3a, type: 3}
+      propertyPath: m_TagString
+      value: Enemies
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1008,6 +1111,10 @@ PrefabInstance:
     - target: {fileID: 7477465427360735725, guid: 3b2bd55cee6b6b948b72d4c96e21ea0f, type: 3}
       propertyPath: m_Name
       value: Plant
+      objectReference: {fileID: 0}
+    - target: {fileID: 7477465427360735725, guid: 3b2bd55cee6b6b948b72d4c96e21ea0f, type: 3}
+      propertyPath: m_TagString
+      value: Enemies
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1180,6 +1287,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Peste
       objectReference: {fileID: 0}
+    - target: {fileID: 1687889048288032062, guid: e0340e0f5591ab346bc17d75b1514f6c, type: 3}
+      propertyPath: m_TagString
+      value: Enemies
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1196,6 +1307,10 @@ PrefabInstance:
     - target: {fileID: 225490718811976044, guid: 4723349662c415e40a5b8331297062f1, type: 3}
       propertyPath: m_Name
       value: Eye
+      objectReference: {fileID: 0}
+    - target: {fileID: 225490718811976044, guid: 4723349662c415e40a5b8331297062f1, type: 3}
+      propertyPath: m_TagString
+      value: Enemies
       objectReference: {fileID: 0}
     - target: {fileID: 3419836583924832178, guid: 4723349662c415e40a5b8331297062f1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1253,6 +1368,10 @@ PrefabInstance:
     - target: {fileID: 905044477736364241, guid: 9c7b4f29d840bf74ba0bf70ed98b6d1d, type: 3}
       propertyPath: m_Name
       value: Flamingo
+      objectReference: {fileID: 0}
+    - target: {fileID: 905044477736364241, guid: 9c7b4f29d840bf74ba0bf70ed98b6d1d, type: 3}
+      propertyPath: m_TagString
+      value: Enemies
       objectReference: {fileID: 0}
     - target: {fileID: 7139188053415937565, guid: 9c7b4f29d840bf74ba0bf70ed98b6d1d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1407,6 +1526,10 @@ PrefabInstance:
     - target: {fileID: 5604712923630041201, guid: bedde4806ef9a31448edaf845f9287ed, type: 3}
       propertyPath: m_Name
       value: Frog
+      objectReference: {fileID: 0}
+    - target: {fileID: 5604712923630041201, guid: bedde4806ef9a31448edaf845f9287ed, type: 3}
+      propertyPath: m_TagString
+      value: Enemies
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

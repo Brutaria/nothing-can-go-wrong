@@ -18,6 +18,8 @@ public class Stats : MonoBehaviour
     TextMeshProUGUI coinsUI;
     TextMeshProUGUI killsUI;
 
+    private UpgradeChooser UC;
+
     void Start()
     {
         xpbarUI = GameObject.Find("XpBarUI").GetComponent<Slider>();
@@ -25,6 +27,7 @@ public class Stats : MonoBehaviour
         timerUI = GameObject.Find("TimerUI").GetComponent<TextMeshProUGUI>();
         coinsUI = GameObject.Find("CoinsUI").GetComponent<TextMeshProUGUI>();
         killsUI = GameObject.Find("KillsUI").GetComponent<TextMeshProUGUI>();
+        UC = GameObject.Find("player").GetComponent<UpgradeChooser>();
     }
 
     void Update()
@@ -46,6 +49,7 @@ public class Stats : MonoBehaviour
             xp=0;
             level++;
             UpdateLevel();
+            UC.LeveledUp();
         }
         xpbarUI.value = xp;
     }
