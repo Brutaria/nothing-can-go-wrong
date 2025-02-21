@@ -7,12 +7,14 @@ using UnityEngine;
 public class UpgradeChooser : MonoBehaviour
 {
     public GameObject Upgrader;
+    public GameObject Classer;
     private GameObject PrevUpgrader;
+    public GameObject ClassChooserOBJ;
     void Update()
     {
         if(Input.GetKeyDown(KeyCode.P))
         {
-            LeveledUp();
+            ChooseClass();
         }
     }
     void LeveledUp()
@@ -30,5 +32,15 @@ public class UpgradeChooser : MonoBehaviour
     public void ChosedCard()
     {
         Upgrader.SetActive(false);
+    }
+
+    void ChooseClass()
+    {
+        ClassChooserOBJ = Instantiate(Classer, transform.position, Quaternion.identity);
+    }
+
+    public void ChosedClass()
+    {
+        Destroy(ClassChooserOBJ);
     }
 }

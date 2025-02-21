@@ -21,7 +21,7 @@ public enum DumbUpgrade
 [Serializable]
 public enum ClassUpgrade
 {
-    
+    GLASS_CANON, TANK, HEALER, SPEEDY, ALL_ROUNDED
 }
 [Serializable]
 public class Card{
@@ -41,7 +41,7 @@ public class DumbCard : Card{
 }
 [Serializable]
 public class ClassCard : Card{
-    public ClassUpgrade xfornow;
+    public ClassUpgrade classes;
 }
 [Serializable]
 public class CardClass : MonoBehaviour

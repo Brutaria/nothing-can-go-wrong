@@ -738,7 +738,7 @@ GameObject:
   - component: {fileID: 3233296375428944085}
   - component: {fileID: 1289342494687195285}
   m_Layer: 0
-  m_Name: Upgrade_ClassMeniu
+  m_Name: UpgradeMeniu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -817,17 +817,7 @@ MonoBehaviour:
     dumb: 6
   - text: Kills the last boss instantly
     dumb: 7
-  TypeClass:
-  - text: 
-    xfornow: 0
-  - text: 
-    xfornow: 0
-  - text: 
-    xfornow: 0
-  - text: 
-    xfornow: 0
-  - text: 
-    xfornow: 0
+  TypeClass: []
   Card1: {fileID: 8582616690627440941}
   Card2: {fileID: 1713381591269378614}
   Card3: {fileID: 2912557723226524496}
