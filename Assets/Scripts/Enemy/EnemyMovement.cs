@@ -104,7 +104,7 @@ public class EnemyMovement : MonoBehaviour
             //Debug.DrawLine(currentPosition,nextPos,Color.red);
             
             var motion=(nextPos - currentPosition).normalized*speed;
-            rb.MovePosition(currentPosition + motion * Time.fixedDeltaTime);
+            rb.velocity = motion * Time.fixedDeltaTime;
         }
 
 

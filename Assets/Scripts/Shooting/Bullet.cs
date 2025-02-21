@@ -54,8 +54,7 @@ public class Bullet : MonoBehaviour
         }
         else
         {
-            var target=body.position + movement * Time.fixedDeltaTime;
-            body.MovePosition(target);
+            body.velocity=movement*Time.fixedDeltaTime;
         }
 
         if ((body.position - origin).magnitude > GetRange() && !isRing)
