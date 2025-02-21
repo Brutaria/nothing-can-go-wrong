@@ -27,7 +27,6 @@ public class PlayerMovement : MonoBehaviour
         public float deceleration;
     };
     public AccelerationDetails acceleration;
-
     // Start is called before the first frame update
     void Start()
     {
@@ -53,7 +52,7 @@ public class PlayerMovement : MonoBehaviour
             _rb.transform.localScale = new Vector3(1, 1, 1);
         }
         else if (horizontal < 0)
-        {
+        {   
             _rb.transform.localScale = new Vector3(-1, 1, 1);
         }
         
