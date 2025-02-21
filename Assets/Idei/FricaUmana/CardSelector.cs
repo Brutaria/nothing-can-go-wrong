@@ -209,7 +209,7 @@ public class CardSelector : CardClass
         {
             switch(CardMovement[Index].movement){
                 case MovementUpgrade.ACCELERATION :{
-                    PM.accelerationBased = true;
+                    PM.acceleration.enable = true;
                     break;
                 }
                 case MovementUpgrade.RANDOM_SPEED :{
