@@ -19,7 +19,6 @@ public class PlayerMovement : MonoBehaviour
     private float lastRandSpeedTime;
 
     public bool slide;
-    public float slideCoefficient;
     [Serializable]
     public class AccelerationDetails
     {
