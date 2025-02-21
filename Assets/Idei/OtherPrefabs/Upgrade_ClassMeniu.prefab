@@ -775,34 +775,59 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TypeAttack:
-  - Shoot out 2 projectiles instead of one
-  - You can deal more damage per shot
-  - Your shots expode on hit
-  - Your shots give random effects
-  - Have a ring around you that protects you
-  - Have a zone around you that deals damage
-  - More projectile speed
-  - Projectiles can penetrate enemies
-  - Shoot out a shutgun type attack
+  - text: Shoot out 2 projectiles instead of one
+    attack: 0
+  - text: You can deal more damage per shot
+    attack: 1
+  - text: Your shots expode on hit
+    attack: 2
+  - text: Your shots give random effects
+    attack: 3
+  - text: Have a ring around you that protects you
+    attack: 5
+  - text: Have a zone around you that deals damage
+    attack: 4
+  - text: More projectile speed
+    attack: 8
+  - text: Projectiles can penetrate enemies
+    attack: 6
+  - text: Shoot out a shutgun type attack
+    attack: 7
   TypeMovement:
-  - You can move faster
-  - You can move faster
-  - You move automatically
+  - text: You can move faster
+    movement: 0
+  - text: You can move faster
+    movement: 1
+  - text: You move automatically
+    movement: 2
   TypeDumb:
-  - You can see the contents of the next upgrades
-  - You can see further
-  - You are lucky
-  - Your projectiles travel further
-  - Press H to damage yourself, then after 5 seconds get healed
-  - Press spacebar to freeze the board for 5 seconds
-  - Press K to kill everything on the board
-  - Kills the last boss instantly
+  - text: You can see the contents of the next upgrades
+    dumb: 0
+  - text: You can see further
+    dumb: 1
+  - text: You are lucky
+    dumb: 2
+  - text: Your projectiles travel further
+    dumb: 3
+  - text: Press H to damage yourself, then after 5 seconds get healed
+    dumb: 4
+  - text: Press spacebar to freeze the board for 5 seconds
+    dumb: 5
+  - text: Press K to kill everything on the board
+    dumb: 6
+  - text: Kills the last boss instantly
+    dumb: 7
   TypeClass:
-  - Glass-cannon
-  - Tank
-  - Healer
-  - Speedy
-  - All-rounded
+  - text: 
+    xfornow: 0
+  - text: 
+    xfornow: 0
+  - text: 
+    xfornow: 0
+  - text: 
+    xfornow: 0
+  - text: 
+    xfornow: 0
   Card1: {fileID: 8582616690627440941}
   Card2: {fileID: 1713381591269378614}
   Card3: {fileID: 2912557723226524496}
@@ -816,6 +841,27 @@ MonoBehaviour:
   - {fileID: 6170884202595095901, guid: feb1cd461a6f9f249baa392eb3701831, type: 3}
   - {fileID: 4996144233441032820, guid: 72f3e6cd5523c134f94728837d345413, type: 3}
   - {fileID: 4996144233441032820, guid: 72f3e6cd5523c134f94728837d345413, type: 3}
+  CardAttack:
+  - text: 
+    attack: 0
+  - text: 
+    attack: 0
+  - text: 
+    attack: 0
+  CardMovement:
+  - text: 
+    movement: 0
+  - text: 
+    movement: 0
+  - text: 
+    movement: 0
+  CardDumb:
+  - text: 
+    dumb: 0
+  - text: 
+    dumb: 0
+  - text: 
+    dumb: 0
 --- !u!1 &8582616690627440941
 GameObject:
   m_ObjectHideFlags: 0
