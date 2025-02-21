@@ -1847,9 +1847,9 @@ MonoBehaviour:
   m_LookaheadTime: 0
   m_LookaheadSmoothing: 0
   m_LookaheadIgnoreY: 0
-  m_XDamping: 1
-  m_YDamping: 1
-  m_ZDamping: 1
+  m_XDamping: 0
+  m_YDamping: 0
+  m_ZDamping: 0
   m_TargetMovementOnly: 1
   m_ScreenX: 0.5
   m_ScreenY: 0.5
@@ -1932,7 +1932,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 49d7a700102740a4b97ae7548875783a, type: 2}
   - {fileID: 11400000, guid: f33ea7422f76fca49a10b66715dd9641, type: 2}
   - {fileID: 11400000, guid: 269182b306c9f0645b070069e87988a7, type: 2}
-  _playerpos: {fileID: 0}
+  _playerpos: {fileID: 214055137}
   biomes:
   - biomeName: LowPlains
     minTreeHeight: 0.41
@@ -1964,20 +1964,27 @@ MonoBehaviour:
     - {fileID: 2297533618457451532, guid: ea18c6582bc458d45a5397aa1b5c1099, type: 3}
     - {fileID: 3413404358555576988, guid: e35949981b6eb8c44b46051a0bc39471, type: 3}
     - {fileID: 8759431285208439138, guid: c97f06323e461e344add7cd1c0d5a2ba, type: 3}
-  - biomeName: Graveyard
-    minTreeHeight: 0.8
-    maxTreeHeight: 1
+  - biomeName: LowGraveyard
+    minTreeHeight: 0.76
+    maxTreeHeight: 0.875
     poissonRadius: 5
     treePrefabs:
-    - {fileID: 639272509847631989, guid: 958a4255475031b419d889d4c0e51c21, type: 3}
-    - {fileID: 639272509847631989, guid: 15e9e6237daa1e84f98601be002270cd, type: 3}
     - {fileID: 639272509847631989, guid: e7aac8c92a8002842863727dabe240fc, type: 3}
+    - {fileID: 8759431285208439138, guid: 169483f782b2c7346b07e7e11c19532b, type: 3}
   - biomeName: HighPlanes
     minTreeHeight: 0.6
     maxTreeHeight: 0.75
     poissonRadius: 3
     treePrefabs:
     - {fileID: 6648610049053857895, guid: dcba3db49d9faed42a9f65dd8ec7d60d, type: 3}
+    - {fileID: 8759431285208439138, guid: 9810cd4c9fd39194abba13f5541624fb, type: 3}
+  - biomeName: HighGraveyard
+    minTreeHeight: 0.875
+    maxTreeHeight: 1
+    poissonRadius: 3
+    treePrefabs:
+    - {fileID: 639272509847631989, guid: 958a4255475031b419d889d4c0e51c21, type: 3}
+    - {fileID: 639272509847631989, guid: 15e9e6237daa1e84f98601be002270cd, type: 3}
   chunkSize: 16
 --- !u!4 &1207203162
 Transform:
