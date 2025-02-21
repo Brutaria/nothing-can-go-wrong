@@ -13,6 +13,9 @@ public class CardSelector : CardClass
     public GameObject[] CardText;
     public GameObject[] Type;
 
+    int Card1Index, Card2Index, Card3Index, Type1Index, Type2Index, Type3Index;
+    string Card1Text, Card2Text, Card3Text;
+
     //Imi cer scuze pentru urmatoarele functii
     int SelectType()
     {
@@ -90,17 +93,20 @@ public class CardSelector : CardClass
         return CardIndex;
     }
 
-    void ShowText(int TypeIndex, int CardIndex, int TextIndex)
+    string ShowText(int TypeIndex, int CardIndex, int TextIndex)
     {
         if(TypeIndex == 0)
         {
             CardText[TextIndex].GetComponent<TextMeshPro>().text = TypeAttack[CardIndex];
+            return TypeAttack[CardIndex];
         } else if (TypeIndex == 1)
         {
             CardText[TextIndex].GetComponent<TextMeshPro>().text = TypeMovement[CardIndex];
+            return TypeMovement[CardIndex];
         } else
         {
             CardText[TextIndex].GetComponent<TextMeshPro>().text = TypeDumb[CardIndex];
+            return TypeDumb[CardIndex];
         }
     }
 
@@ -118,38 +124,88 @@ public class CardSelector : CardClass
         }
     }
 
+    void Readd(int TypeIndex, int CardIndex, string Text)
+    {
+        if(TypeIndex == 0)
+        {
+            TypeAttack.Insert(CardIndex, Text);
+        } else if (TypeIndex == 1)
+        {
+            TypeMovement.Insert(CardIndex, Text);
+        } else
+        {
+            TypeDumb.Insert(CardIndex, Text);
+        }
+    }
+
     void Start()
     {
         //MAI E NEVOIE DE IMPLEMENTAT:
-        //REMOVE DIN LISTA LA CARTILE ALESE
-        //SA NU APARA ACELEASI CARTI
-        //CAND UN TIP DE CARTE A FOST GOLIT SA CAUTE ALTUL
+        //LINK UP CATRE SCRIPTUL CARE SPAWNEAZA ASTA
+        //CHIAR SA DEA ENABLE CHESTIILE ALESE
 
-        int Type1Index = SelectType();
+        Type1Index = SelectType();
         if(Type1Index != 4)
         {
-            int Card1Index = SelectCard(Type1Index);
-            ShowText(Type1Index, Card1Index, 0);
+            Card1Index = SelectCard(Type1Index);
+            Card1Text = ShowText(Type1Index, Card1Index, 0);
             CardRemove(Type1Index, Card1Index);
         }
-        int Type2Index = SelectType();
+        else
+        {
+            CardText[0].GetComponent<TextMeshPro>().text = "";
+        }
+        Type2Index = SelectType();
         if(Type2Index != 4)
         {
-            int Card2Index = SelectCard(Type2Index);
-            ShowText(Type2Index, Card2Index, 1);
+            Card2Index = SelectCard(Type2Index);
+            Card2Text = ShowText(Type2Index, Card2Index, 1);
             CardRemove(Type2Index, Card2Index);
         }
-        int Type3Index = SelectType();
+        else
+        {
+            CardText[1].GetComponent<TextMeshPro>().text = "";
+        }
+        Type3Index = SelectType();
         if(Type3Index != 4)
         {
-            int Card3Index = SelectCard(Type3Index);
-            ShowText(Type3Index, Card3Index, 2);
+            Card3Index = SelectCard(Type3Index);
+            Card3Text = ShowText(Type3Index, Card3Index, 2);
             CardRemove(Type3Index, Card3Index);
         }
-        
+        else
+        {
+            CardText[2].GetComponent<TextMeshPro>().text = "";
+        }
+
         Card1.GetComponent<SpriteRenderer>().sprite = Type[Type1Index].GetComponent<SpriteRenderer>().sprite;
         Card2.GetComponent<SpriteRenderer>().sprite = Type[Type2Index].GetComponent<SpriteRenderer>().sprite;
         Card3.GetComponent<SpriteRenderer>().sprite = Type[Type3Index].GetComponent<SpriteRenderer>().sprite;
     }
 
+    void Update()
+    {
+		if (Input.GetMouseButtonDown(0)) {
+			RaycastHit hit;
+			var ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+			
+			if (Physics.Raycast(ray, out hit)) {
+				if(hit.transform.name == "Card1")
+                {
+                    Readd(Type2Index, Card2Index, Card2Text);
+                    Readd(Type3Index, Card3Index, Card3Text);
+                }
+                if(hit.transform.name == "Card2")
+                {
+                    Readd(Type1Index, Card1Index, Card1Text);
+                    Readd(Type3Index, Card3Index, Card3Text);
+                }
+                if(hit.transform.name == "Card3")
+                {
+                    Readd(Type1Index, Card1Index, Card1Text);
+                    Readd(Type2Index, Card2Index, Card2Text);
+                }
+            }
+		}
+    }
 }
