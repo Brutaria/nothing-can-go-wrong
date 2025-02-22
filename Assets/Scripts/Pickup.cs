@@ -8,6 +8,7 @@ public class Pickup : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
+            //@tuga play audio here
             Stats playerStats = other.gameObject.GetComponent<Stats>();
             playerStats.coins += 1;
             playerStats.UpdateCoins();
