@@ -44,7 +44,6 @@ public class Health : MonoBehaviour
                 if(randomValue>=10-levelManager.LuckRatio){
                     ///THIS IS RETARDED, PUT THE COIN PREFAB ON THE LEVELMANAGER SCRIPT (mi-e somn)
                     Instantiate( levelManager.CoinPrefab , gameObject.GetComponent<Transform>().position, Quaternion.identity);
-                    playerStats.UpdateCoins();
                 }
                 Destroy(gameObject);
             }
