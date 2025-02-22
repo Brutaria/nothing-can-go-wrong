@@ -30,6 +30,12 @@ public class TreeSpawnData
 
 public class WordGen : MonoBehaviour
 {
+    public GameObject shopkeeperPrefab; 
+    public float shopkeeperSpacing = 300f;
+    public float minSeparation = 2f; 
+    private Dictionary<Vector2Int, GameObject> activeShopkeepers = new Dictionary<Vector2Int, GameObject>();
+
+
     public int width = 256;
     public int height = 256;
     public int renderdist = 16;
@@ -49,11 +55,13 @@ public class WordGen : MonoBehaviour
 
     public int chunkSize = 16;
 
+    private GameObject _ObjectsParent;
     private Dictionary<Vector2Int, List<TreeSpawnData>> chunkTreePositions = new Dictionary<Vector2Int, List<TreeSpawnData>>();
     private Dictionary<Vector2Int, List<GameObject>> activeChunkTrees = new Dictionary<Vector2Int, List<GameObject>>();
 
     void Start()
     {
+        _ObjectsParent = GameObject.Find("ObjectsParent");
         _playerpos = GameObject.Find("player").GetComponent<Transform>();
     }
 
@@ -61,6 +69,7 @@ public class WordGen : MonoBehaviour
     {
         LoadChunksOctaves();
         ManageChunks();
+        ManageShopkeepers();
     }
 
     void LoadChunksOctaves()
@@ -164,6 +173,7 @@ public class WordGen : MonoBehaviour
                     {
                         int randomIndex = Random.Range(0, possiblePrefabs.Length);
                         GameObject tree = Instantiate(possiblePrefabs[randomIndex], new Vector3(spawnData.position.x, spawnData.position.y, 0), Quaternion.identity);
+                        tree.transform.SetParent(_ObjectsParent.transform);
                         trees.Add(tree);
                     }
                 }
@@ -309,4 +319,87 @@ public class WordGen : MonoBehaviour
             return _tiles[6];
         return _tiles[0];
     }
+
+    ///SHOPKEEPER SPAWNING
+
+    void ManageShopkeepers()
+    {
+        float shopRenderDist = renderdist * 2f;
+        Vector2 playerPos = _playerpos.position;
+
+        int minX = Mathf.FloorToInt((playerPos.x - shopRenderDist) / shopkeeperSpacing);
+        int maxX = Mathf.CeilToInt((playerPos.x + shopRenderDist) / shopkeeperSpacing);
+        int minY = Mathf.FloorToInt((playerPos.y - shopRenderDist) / shopkeeperSpacing);
+        int maxY = Mathf.CeilToInt((playerPos.y + shopRenderDist) / shopkeeperSpacing);
+
+        HashSet<Vector2Int> cellsInRange = new HashSet<Vector2Int>();
+
+        for (int x = minX; x <= maxX; x++)
+        {
+            for (int y = minY; y <= maxY; y++)
+            {
+                Vector2Int cell = new Vector2Int(x, y);
+                cellsInRange.Add(cell);
+                if (!activeShopkeepers.ContainsKey(cell))
+                {
+                    Vector2 candidateSpawn = new Vector2(x * shopkeeperSpacing, y * shopkeeperSpacing);
+                    
+                    bool validSpawn = false;
+                    const int maxAttempts = 10;
+                    for (int attempt = 0; attempt < maxAttempts; attempt++)
+                    {
+                        Vector2 offset = new Vector2(Random.Range(-2f, 2f), Random.Range(-2f, 2f));
+                        Vector2 finalPos = candidateSpawn + offset;
+                        if (IsPositionClear(finalPos, minSeparation))
+                        {
+                            candidateSpawn = finalPos;
+                            validSpawn = true;
+                            break;
+                        }
+                    }
+                    
+                    if (validSpawn)
+                    {
+                        GameObject shopkeeper = Instantiate(shopkeeperPrefab, candidateSpawn, Quaternion.identity);
+                        shopkeeper.transform.SetParent(_ObjectsParent.transform);
+                        activeShopkeepers[cell] = shopkeeper;
+                    }
+                }
+            }
+        }
+
+        List<Vector2Int> cellsToRemove = new List<Vector2Int>();
+        foreach (var kvp in activeShopkeepers)
+        {
+            if (!cellsInRange.Contains(kvp.Key))
+            {
+                Destroy(kvp.Value);
+                cellsToRemove.Add(kvp.Key);
+            }
+        }
+        foreach (Vector2Int cell in cellsToRemove)
+        {
+            activeShopkeepers.Remove(cell);
+        }
+    }
+
+    bool IsPositionClear(Vector2 candidatePos, float minDistance)
+    {
+        foreach (var kvp in activeShopkeepers)
+        {
+            if (Vector2.Distance(candidatePos, kvp.Value.transform.position) < minDistance)
+                return false;
+        }
+        
+        foreach (var treeList in activeChunkTrees.Values)
+        {
+            foreach (GameObject tree in treeList)
+            {
+                if (Vector2.Distance(candidatePos, tree.transform.position) < minDistance)
+                    return false;
+            }
+        }
+        return true;
+    }
+
 }

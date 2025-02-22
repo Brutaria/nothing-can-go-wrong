@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
+    public Animator animator;
     public float health;
     public float maxHealth;
     public bool immune = false;
@@ -12,12 +13,10 @@ public class Health : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        animator = GetComponent<Animator>();
         levelManager = GameObject.Find("GameManager").GetComponent<LevelManager>();
         health = maxHealth;
-        if (CompareTag("Enemies"))
-        {
-            playerStats = GameObject.FindGameObjectWithTag("Player").GetComponent<Stats>(); 
-        }
+        playerStats = GameObject.FindGameObjectWithTag("Player").GetComponent<Stats>(); 
     }
     public void Damage(float damage)
     {
@@ -25,8 +24,11 @@ public class Health : MonoBehaviour
         {
             return;
         }
-
+        animator.SetTrigger("damage");
         health -= damage;
+        if (CompareTag("Player")){
+            playerStats.UpdateHealthBar(health);
+        }
         if (health <= 0)
         {
             if (CompareTag("Enemies"))
@@ -41,11 +43,14 @@ public class Health : MonoBehaviour
                 int randomValue = Random.Range(1, 11);
                 if(randomValue>=10-levelManager.LuckRatio){
                     ///THIS IS RETARDED, PUT THE COIN PREFAB ON THE LEVELMANAGER SCRIPT (mi-e somn)
-                    Instantiate( GameObject.Find("Coin") , gameObject.GetComponent<Transform>().position, Quaternion.identity);
+                    Instantiate( levelManager.CoinPrefab , gameObject.GetComponent<Transform>().position, Quaternion.identity);
                     playerStats.UpdateCoins();
                 }
+                Destroy(gameObject);
             }
-            Destroy(gameObject);
+            if (CompareTag("Player")){
+                Debug.Log("You died!");
+            }
         }
     }
 
