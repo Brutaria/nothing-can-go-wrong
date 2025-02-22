@@ -6,7 +6,7 @@ using UnityEngine;
 public class Continue : MonoBehaviour
 {
     private MenuController escapeController;
-    public AudioSource AS;
+
     void Start()
     {
         escapeController = GameObject.Find("MenuController").GetComponent<MenuController>();
@@ -14,7 +14,6 @@ public class Continue : MonoBehaviour
 
     public void ContinueGame()
     {
-        AS.Play();
         escapeController.ToggleMenu();
     }
 }

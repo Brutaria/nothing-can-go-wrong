@@ -4,10 +4,8 @@ using UnityEngine;
 
 public class Exit : MonoBehaviour
 {
-    public AudioSource AS;
     public void QuitButtonClicked()
     {
-        AS.Play();
         Application.Quit();
     }
 }
