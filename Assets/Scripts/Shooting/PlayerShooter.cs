@@ -23,6 +23,10 @@ public class PlayerShooter : MonoBehaviour
     public GameObject dot;
     private GameObject dotInstance=null;
     public  bool hasRing = false;
+    [SerializeField]
+    public AudioSource AS;
+    [SerializeField]
+    public List<AudioClip> AC = new List<AudioClip>();
     
     // Start is called before the first frame update
     void Start()
@@ -42,6 +46,8 @@ public class PlayerShooter : MonoBehaviour
         
         if (Input.GetButtonDown("Fire1") && Time.time - lastShotTime > Cooldown)
         {
+            AS.clip = AC[Random.Range(0,2)];
+            AS.Play();
             lastShotTime = Time.time;
             if (!Upgrade.Two.Enable){
                 var target = cam.ScreenToWorldPoint(Input.mousePosition);

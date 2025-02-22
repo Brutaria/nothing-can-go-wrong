@@ -117,7 +117,7 @@ GameObject:
   - component: {fileID: 9031837367262184796}
   m_Layer: 0
   m_Name: DOTZone
-  m_TagString: Player
+  m_TagString: Enemies
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
