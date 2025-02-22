@@ -9,10 +9,19 @@ public class ShopLogic : MonoBehaviour
     public bool isPlayerInTrigger=false;
     public bool isShopOpen=false;
     private GameObject _ShopUI;
-    //bool opened=false;
+
+    private PlayerMovement _playerMovement;
+    private Health _playerHealth;
+    private PlayerShooter _playerShooter;
+    private Stats _playerStats;
 
     void Start()
     {
+        _playerMovement = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();
+        _playerHealth = GameObject.FindGameObjectWithTag("Player").GetComponent<Health>();
+        _playerShooter = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerShooter>();
+        _playerStats = GameObject.FindGameObjectWithTag("Player").GetComponent<Stats>();
+        
         _ShopUI = GameObject.Find("ShopUI");
         _ShopUI.SetActive(false);
         _shopText.SetActive(false);
@@ -22,9 +31,9 @@ public class ShopLogic : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            //if(opened==false)
-                _shopText.SetActive(true);
+            _shopText.SetActive(true);
             isPlayerInTrigger=true;
+            _playerShooter.enabled=false;
         }
     }
 
@@ -32,13 +41,9 @@ public class ShopLogic : MonoBehaviour
     {
         if(isPlayerInTrigger && Input.GetKeyDown(KeyCode.E))
         {
-            //opened=true;
             isShopOpen=!isShopOpen;
             Debug.Log("Shop Opened");
             _ShopUI.SetActive(isShopOpen);
-            //if(isShopOpen){
-                //_shopText.SetActive(false);
-            //}
         }
     }
 
@@ -49,31 +54,94 @@ public class ShopLogic : MonoBehaviour
             isShopOpen=false;
             isPlayerInTrigger=false;
             _ShopUI.SetActive(false);
-            //_shopText.SetActive(false);
+            _playerShooter.enabled=true;
         }
     }
 
     public void BootsBuy(){
-        Debug.Log("Boots buy action");
+        if(_playerStats.coins>=5){
+            _playerStats.coins-=5;
+            _playerMovement.maxSpeed+=25;
+            /// Audio de buy @tuga
+            GameObject _boots = GameObject.Find("BootButton");
+            _playerStats.UpdateCoins();
+            _boots.SetActive(false);
+        }
+        else{
+            // Audio de not enough coins @tuga
+        }
     }
 
     public void HeartBuy(){
-        Debug.Log("Heart buy action");
+        if(_playerStats.coins>=5){
+            _playerStats.coins-=5;
+            _playerHealth.maxHealth+=5;
+            /// Audio de buy @tuga
+            GameObject _boots = GameObject.Find("HeartButton");
+            _playerStats.UpdateCoins();
+            _boots.SetActive(false);
+        }
+        else{
+            // Audio de not enough coins @tuga
+        }
     }
 
     public void PowederBuy(){
-        Debug.Log("Gunpowder buy action");
+        if(_playerStats.coins>=5){
+            _playerStats.coins-=5;
+            _playerShooter.EffectDetails.None.Damage+=0.5f;
+            /// Audio de buy @tuga
+            GameObject _boots = GameObject.Find("PowderButton");
+            _playerStats.UpdateCoins();
+            _boots.SetActive(false);
+        }
+        else{
+            // Audio de not enough coins @tuga
+        }
     }
 
     public void PepperBuy(){
-        Debug.Log("Chilly Pepper buy action");
+        if(_playerStats.coins>=5){
+            _playerStats.coins-=5;
+            _playerShooter.Cooldown-=0.05f;
+            if(_playerShooter.Cooldown<0)
+                _playerShooter.Cooldown=0;
+            /// Audio de buy @tuga
+            GameObject _boots = GameObject.Find("PepperButton");
+            _playerStats.UpdateCoins();
+            _boots.SetActive(false);
+        }
+        else{
+            // Audio de not enough coins @tuga
+        }
     }
 
     public void PotionBuy(){
-        Debug.Log("Potion buy action");
+        if(_playerStats.coins>=5){
+            _playerStats.coins-=5;
+            _playerHealth.health+=20;
+            /// Audio de buy @tuga
+            GameObject _boots = GameObject.Find("PotionButton");
+            _playerStats.UpdateCoins();
+            _boots.SetActive(false);
+        }
+        else{
+            // Audio de not enough coins @tuga
+        }
     }
 
     public void ClassBuy(){
-        Debug.Log("Class buy action");
+        if(_playerStats.coins>=5){
+            _playerStats.coins-=5;
+            /// CHOOSE CLASS
+            Debug.Log("Choose Class");
+            /// Audio de buy @tuga
+            GameObject _boots = GameObject.Find("ClassButton");
+            _playerStats.UpdateCoins();
+            _boots.SetActive(false);
+        }
+        else{
+            // Audio de not enough coins @tuga
+        }
     }
 }

@@ -516,9 +516,6 @@ PrefabInstance:
       addedObject: {fileID: 107137984}
     - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 107137987}
-    - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 107137982}
     - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
       insertIndex: -1
@@ -660,7 +657,7 @@ MonoBehaviour:
   xp: 0
   level: 1
   kills: 0
-  coins: 0
+  coins: 200
   coords:
   - 0
   - 0
@@ -709,7 +706,7 @@ MonoBehaviour:
       Multiplier: 6
       NrProjectiles: 5
       Angle: 0.3
-  Cooldown: 0
+  Cooldown: 1
   EffectsBullets:
   - Type: 0
     Bullet: {fileID: 3145801133738592764, guid: 6c5aa777bf3c6fe45ba8bef892f55c73, type: 3}
@@ -763,14 +760,9 @@ MonoBehaviour:
     Immunity:
       EffectDuration: 1
   explosion: {fileID: 1355589269588516107, guid: 339ff9de6eae0384fa442bdd9872b22f, type: 3}
-  distanceFromPlayer: 1
+  distanceFromPlayer: 0
   dot: {fileID: 7379960884168607362, guid: 2626607c08002724ab7baf89a407c125, type: 3}
   hasRing: 0
-  AS: {fileID: 107137987}
-  AC:
-  - {fileID: 8300000, guid: 73eb89484c5efeb478c7cf87ba58aec1, type: 3}
-  - {fileID: 8300000, guid: 94a8a94680a036249b5cc7c0f8a3363d, type: 3}
---- !u!82 &107137987
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -782,7 +774,6 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.2
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -866,7 +857,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!82 &107137988
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -878,7 +868,6 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.2
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -1764,6 +1753,127 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 394184970}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: -1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 404543963}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0.40990067, y: 0}
+  m_SizeDelta: {x: 0.8198, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &883084230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883084228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 0.09852217, b: 0, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: c66cf9df81faa5740925cb4afa7943f9, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &883084231
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883084228}
+  m_CullTransparentMesh: 1
+--- !u!1 &1017962466
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1017962468}
+  - component: {fileID: 1017962467}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1017962467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017962466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90589dc324e0783429675a0113dfbe44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  xpRatio: 1
+  CoinPrefab: {fileID: 4092643401517071487, guid: c40c1f645fc82401c84665f0395a11ec, type: 3}
+--- !u!4 &1017962468
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017962466}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.607696, y: -0.30142748, z: -0.08474653}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1033624097
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1033624098}
+  - component: {fileID: 1033624100}
+  - component: {fileID: 1033624099}
+  m_Layer: 5
+  m_Name: LevelUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1033624098
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1033624097}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -6095,46 +6205,98 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 0
-  m_TargetGraphic: {fileID: 0}
-  m_FillRect: {fileID: 883084229}
-  m_HandleRect: {fileID: 0}
-  m_Direction: 0
-  m_MinValue: 0
-  m_MaxValue: 100
-  m_WholeNumbers: 0
-  m_Value: 100
-  m_OnValueChanged:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!1 &1680769508
+  shopkeeperPrefab: {fileID: 1737301459060520088, guid: 7b8297fb25a9157408a1c556e6150dc2, type: 3}
+  shopkeeperSpacing: 200
+  minSeparation: 1
+  width: 256
+  height: 256
+  renderdist: 30
+  seed: 458
+  octaves: 6
+  persistance: 0.5
+  lacunarity: 2
+  _tilemap: {fileID: 1163081029}
+  _watertilemap: {fileID: 356560991}
+  _tiles:
+  - {fileID: 11400000, guid: 13685cf60edc3b64a874f36a587f4319, type: 2}
+  - {fileID: 11400000, guid: 1390ec0ac31a5864fac3312efd1d5b28, type: 2}
+  - {fileID: 11400000, guid: bb835142852027f42922df86e91fcd4e, type: 2}
+  - {fileID: 11400000, guid: 2e26136a3f627e746967bc239fdc43ca, type: 2}
+  - {fileID: 11400000, guid: 49d7a700102740a4b97ae7548875783a, type: 2}
+  - {fileID: 11400000, guid: f33ea7422f76fca49a10b66715dd9641, type: 2}
+  - {fileID: 11400000, guid: 269182b306c9f0645b070069e87988a7, type: 2}
+  _playerpos: {fileID: 0}
+  biomes:
+  - biomeName: LowPlains
+    minTreeHeight: 0.41
+    maxTreeHeight: 0.6
+    poissonRadius: 4
+    treePrefabs:
+    - {fileID: 600907239331095547, guid: edc638cd27f126d43b04b0f27010813e, type: 3}
+    - {fileID: 1215047340147105389, guid: 3f14c0503355b58478b006c7407b05c1, type: 3}
+  - biomeName: Dessert
+    minTreeHeight: 0.26
+    maxTreeHeight: 0.39
+    poissonRadius: 8
+    treePrefabs:
+    - {fileID: 639272509847631989, guid: 44586cba485f78e4ea9a8a73f21943de, type: 3}
+    - {fileID: 3864406249467922039, guid: 531e724ad30ec9c49b87a7cb42b3af24, type: 3}
+    - {fileID: 7401759343534852632, guid: 007d018e2361fac4085640bf64faaf8b, type: 3}
+    - {fileID: 2290555635983757551, guid: da163db35c67dfc4a80555ce3f133b4c, type: 3}
+    - {fileID: 335356286624803191, guid: bebf9eefad2402649a69dd496df927e2, type: 3}
+    - {fileID: 4862156134743368776, guid: ee56613bfb47c8d40bec5fdb04249c48, type: 3}
+    - {fileID: 6088706508148910573, guid: 4e33d838f0cc5c84ea03c7bbea97e1ca, type: 3}
+    - {fileID: 4294392337733542332, guid: 244689fe087b6354393c95aeee5ca0a7, type: 3}
+  - biomeName: Swap
+    minTreeHeight: 0.14
+    maxTreeHeight: 0.24
+    poissonRadius: 5
+    treePrefabs:
+    - {fileID: 7586476349421924617, guid: 9c1a4d319520c9e478ab4475907aae1c, type: 3}
+    - {fileID: 2282777971012223580, guid: ac94aa69b5a4255469da9590d20c0960, type: 3}
+    - {fileID: 2297533618457451532, guid: ea18c6582bc458d45a5397aa1b5c1099, type: 3}
+    - {fileID: 3413404358555576988, guid: e35949981b6eb8c44b46051a0bc39471, type: 3}
+    - {fileID: 8759431285208439138, guid: c97f06323e461e344add7cd1c0d5a2ba, type: 3}
+  - biomeName: LowGraveyard
+    minTreeHeight: 0.76
+    maxTreeHeight: 0.875
+    poissonRadius: 5
+    treePrefabs:
+    - {fileID: 639272509847631989, guid: e7aac8c92a8002842863727dabe240fc, type: 3}
+    - {fileID: 8759431285208439138, guid: 169483f782b2c7346b07e7e11c19532b, type: 3}
+  - biomeName: HighPlanes
+    minTreeHeight: 0.6
+    maxTreeHeight: 0.75
+    poissonRadius: 3
+    treePrefabs:
+    - {fileID: 6648610049053857895, guid: dcba3db49d9faed42a9f65dd8ec7d60d, type: 3}
+    - {fileID: 8759431285208439138, guid: 9810cd4c9fd39194abba13f5541624fb, type: 3}
+  - biomeName: HighGraveyard
+    minTreeHeight: 0.875
+    maxTreeHeight: 1
+    poissonRadius: 3
+    treePrefabs:
+    - {fileID: 639272509847631989, guid: 958a4255475031b419d889d4c0e51c21, type: 3}
+    - {fileID: 639272509847631989, guid: 15e9e6237daa1e84f98601be002270cd, type: 3}
+  chunkSize: 16
+--- !u!4 &1207203162
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207203160}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 843962373}
+  - {fileID: 1787816544}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1337040173
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
