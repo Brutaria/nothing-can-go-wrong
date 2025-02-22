@@ -298,7 +298,12 @@ GameObject:
   - component: {fileID: 6264577883075510653}
   - component: {fileID: 7606844252926664048}
   - component: {fileID: 4705660010731293284}
-  - component: {fileID: 4739309116768827236}
+  - component: {fileID: 3707522323162366614}
+  - component: {fileID: 3933481233466689660}
+  - component: {fileID: 3445568072178466049}
+  - component: {fileID: 8929310085074548137}
+  - component: {fileID: 1114456430349726278}
+  - component: {fileID: 3493922567701259729}
   m_Layer: 0
   m_Name: PesteEnemy
   m_TagString: Untagged
@@ -424,13 +429,69 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!143 &4739309116768827236
-CharacterController:
+--- !u!114 &3707522323162366614
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8145522921159884266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d82fc9895d26c4f2586002e7bbfa87e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &3933481233466689660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8145522921159884266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1351671ae931d4f5ebc443b2d4c18396, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 0
+  maxHealth: 10
+  immune: 0
+--- !u!50 &3445568072178466049
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8145522921159884266}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 2
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
+--- !u!70 &8929310085074548137
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8145522921159884266}
+  m_Enabled: 1
+  m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -439,17 +500,65 @@ CharacterController:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.36, y: -0.11}
+  m_Size: {x: 2.96, y: 2.94}
+  m_Direction: 0
+--- !u!114 &1114456430349726278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8145522921159884266}
   m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2.01
-  m_Radius: 1.52
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: -0.41, y: 0, z: 0}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11e7bec370c1948299d95452cc83019d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  type: 1
+  rangeForAttack: 1.5
+  damage: 1
+  timeBetweenAttacks: 1
+  rangedDetails:
+    bulletSpeed: 1200
+    bulletRange: 5
+    distanceFromBody: 1
+    bulletPrefab: {fileID: 3309229821964006408, guid: d995e3d8c38ddae4596a1eaedffc774e, type: 3}
+--- !u!114 &3493922567701259729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8145522921159884266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8147362560484e5b8380fe10baa61f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 200
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  rangeFromPlayer: 1
+  range: 10
+  distance: 1
+  refreshRate: 0.5
 --- !u!1 &8294775006401570597
 GameObject:
   m_ObjectHideFlags: 0
