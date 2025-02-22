@@ -140,7 +140,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3329632082115357227, guid: 5649d83db5479374591b139e9478c395, type: 3}
       propertyPath: maxSpeed
-      value: 10
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 3329632082115357227, guid: 5649d83db5479374591b139e9478c395, type: 3}
       propertyPath: controller
@@ -342,6 +342,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1351671ae931d4f5ebc443b2d4c18396, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animator: {fileID: 0}
   health: 0
   maxHealth: 100
   immune: 0
@@ -471,7 +472,7 @@ MonoBehaviour:
       EffectDuration: 1
   explosion: {fileID: 1355589269588516107, guid: 339ff9de6eae0384fa442bdd9872b22f, type: 3}
   distanceFromPlayer: 1
-  dot: {fileID: 6998098123128558373, guid: 2626607c08002724ab7baf89a407c125, type: 3}
+  dot: {fileID: 7379960884168607362, guid: 2626607c08002724ab7baf89a407c125, type: 3}
   hasRing: 0
 --- !u!1 &356560990
 GameObject:
@@ -1885,7 +1886,11 @@ MonoBehaviour:
     totalSpawnRate: 10
   - biomeName: Plains
     enemies:
-    - prefab: {fileID: 4243280258113275127, guid: bfd6491781a443c468b351b712f1d120, type: 3}
+    - prefab: {fileID: 4531561647854895443, guid: d3e1e856bfa863f40bb69cd0f73074e9, type: 3}
+      spawnRate: 5
+    - prefab: {fileID: 1807162020584142136, guid: a623b914c71c47243937f093b6b7174a, type: 3}
+      spawnRate: 5
+    - prefab: {fileID: 4635597108091839493, guid: 76048962721d2b645a492a5ff1df0139, type: 3}
       spawnRate: 5
     totalSpawnRate: 10
   - biomeName: Graveyard

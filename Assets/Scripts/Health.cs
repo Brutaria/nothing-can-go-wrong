@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
+    public Animator animator;
     public float health;
     public float maxHealth;
     public bool immune = false;
@@ -12,6 +13,7 @@ public class Health : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        animator = GetComponent<Animator>();
         levelManager = GameObject.Find("GameManager").GetComponent<LevelManager>();
         health = maxHealth;
         playerStats = GameObject.FindGameObjectWithTag("Player").GetComponent<Stats>(); 
@@ -22,7 +24,7 @@ public class Health : MonoBehaviour
         {
             return;
         }
-
+        animator.SetTrigger("damage");
         health -= damage;
         if (CompareTag("Player")){
             playerStats.UpdateHealthBar(health);
