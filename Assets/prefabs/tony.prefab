@@ -105,10 +105,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74c54749fd624608b23592720f194517, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: 0
-  maxHealth: 0
   xp: 0
-  immune: 0
+  level: 1
+  kills: 0
+  coins: 0
 --- !u!114 &-601335422789373010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -125,8 +125,10 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 0
+  rangeFromPlayer: 0
   range: 0
   distance: 1
+  refreshRate: 0
 --- !u!114 &-4508821584393188512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -158,8 +160,8 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.5
+  m_Height: 1.01
+  m_Radius: 0.32
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
