@@ -43,7 +43,7 @@ public class Health : MonoBehaviour
                 int randomValue = Random.Range(1, 11);
                 if(randomValue>=10-levelManager.LuckRatio){
                     ///THIS IS RETARDED, PUT THE COIN PREFAB ON THE LEVELMANAGER SCRIPT (mi-e somn)
-                    Instantiate( GameObject.Find("Coin") , gameObject.GetComponent<Transform>().position, Quaternion.identity);
+                    Instantiate( levelManager.CoinPrefab , gameObject.GetComponent<Transform>().position, Quaternion.identity);
                     playerStats.UpdateCoins();
                 }
                 Destroy(gameObject);

@@ -11,6 +11,7 @@ public class Stats : MonoBehaviour
     private int _seconds=0;
     public float kills=0;
     public float coins=0;
+    public float[] coords=new float[2];
 
     Slider xpbarUI;
     Slider hpbarUI;
@@ -18,15 +19,23 @@ public class Stats : MonoBehaviour
     TextMeshProUGUI timerUI;
     TextMeshProUGUI coinsUI;
     TextMeshProUGUI killsUI;
+    GameObject Playergo;
 
     void Start()
     {
+        Playergo = GameObject.FindGameObjectWithTag("Player");
         hpbarUI = GameObject.Find("HpBarUI").GetComponent<Slider>();
         xpbarUI = GameObject.Find("XpBarUI").GetComponent<Slider>();
         ltextUI = GameObject.Find("LevelUI").GetComponent<TextMeshProUGUI>();
         timerUI = GameObject.Find("TimerUI").GetComponent<TextMeshProUGUI>();
         coinsUI = GameObject.Find("CoinsUI").GetComponent<TextMeshProUGUI>();
         killsUI = GameObject.Find("KillsUI").GetComponent<TextMeshProUGUI>();
+    }
+
+    void FixedUpdate(){
+        coords[0]=Playergo.transform.position.x;
+        coords[1]=Playergo.transform.position.y;
+        UpdateCoords();
     }
 
     void Update()
@@ -75,5 +84,10 @@ public class Stats : MonoBehaviour
     public void UpdateKills()
     {
         killsUI.text = ""+kills;
+    }
+
+    public void UpdateCoords()
+    {
+        GameObject.Find("CoordsUI").GetComponent<TextMeshProUGUI>().text = "X: "+ Mathf.FloorToInt(coords[0]) +"\nY: "+ Mathf.FloorToInt(coords[1]);
     }
 }
