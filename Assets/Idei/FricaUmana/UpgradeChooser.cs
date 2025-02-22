@@ -9,7 +9,7 @@ public class UpgradeChooser : MonoBehaviour
     public GameObject Upgrader;
     public GameObject Classer;
     private GameObject PrevUpgrader;
-    public GameObject ClassChooserOBJ;
+    private GameObject ClassChooserOBJ;
     public GameObject Camera;
     public void LeveledUp()
     {

@@ -43,7 +43,6 @@ public class Health : MonoBehaviour
                 int randomValue = Random.Range(1, 11);
                 if(randomValue>=10){
                     Instantiate( levelManager.CoinPrefab , gameObject.GetComponent<Transform>().position, Quaternion.identity);
-                    playerStats.UpdateCoins();
                 }
                 Destroy(gameObject);
             }
