@@ -247,9 +247,6 @@ PrefabInstance:
       addedObject: {fileID: 107137984}
     - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 107137987}
-    - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 107137982}
     - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
       insertIndex: -1
@@ -265,13 +262,6 @@ PrefabInstance:
       addedObject: {fileID: 107137983}
     - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 107137989}
-    - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 107137988}
-    - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 107137990}
   m_SourcePrefab: {fileID: 100100000, guid: 5649d83db5479374591b139e9478c395, type: 3}
 --- !u!1 &107137977 stripped
 GameObject:
@@ -388,7 +378,7 @@ MonoBehaviour:
   xp: 0
   level: 1
   kills: 0
-  coins: 0
+  coins: 200
   coords:
   - 0
   - 0
@@ -437,7 +427,7 @@ MonoBehaviour:
       Multiplier: 6
       NrProjectiles: 5
       Angle: 0.3
-  Cooldown: 0
+  Cooldown: 1
   EffectsBullets:
   - Type: 0
     Bullet: {fileID: 3145801133738592764, guid: 6c5aa777bf3c6fe45ba8bef892f55c73, type: 3}
@@ -491,14 +481,9 @@ MonoBehaviour:
     Immunity:
       EffectDuration: 1
   explosion: {fileID: 1355589269588516107, guid: 339ff9de6eae0384fa442bdd9872b22f, type: 3}
-  distanceFromPlayer: 1
+  distanceFromPlayer: 0
   dot: {fileID: 7379960884168607362, guid: 2626607c08002724ab7baf89a407c125, type: 3}
   hasRing: 0
-  AS: {fileID: 107137987}
-  AC:
-  - {fileID: 8300000, guid: 73eb89484c5efeb478c7cf87ba58aec1, type: 3}
-  - {fileID: 8300000, guid: 94a8a94680a036249b5cc7c0f8a3363d, type: 3}
---- !u!82 &107137987
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -510,7 +495,6 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.2
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -594,7 +578,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!82 &107137988
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -606,7 +589,6 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.2
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -1630,7 +1612,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   xpRatio: 1
-  LuckRatio: 1
   CoinPrefab: {fileID: 4092643401517071487, guid: c40c1f645fc82401c84665f0395a11ec, type: 3}
 --- !u!4 &1017962468
 Transform:
@@ -2238,7 +2219,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1185267057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2419,7 +2400,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   shopkeeperPrefab: {fileID: 1737301459060520088, guid: 7b8297fb25a9157408a1c556e6150dc2, type: 3}
   shopkeeperSpacing: 200
-  minSeparation: 3
+  minSeparation: 1
   width: 256
   height: 256
   renderdist: 30
