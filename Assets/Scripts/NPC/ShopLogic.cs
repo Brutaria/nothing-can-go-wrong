@@ -67,6 +67,9 @@ public class ShopLogic : MonoBehaviour
             _playerStats.UpdateCoins();
             _boots.SetActive(false);
         }
+        else{
+            // Audio de not enough coins @tuga
+        }
     }
 
     public void HeartBuy(){
@@ -78,6 +81,9 @@ public class ShopLogic : MonoBehaviour
             _playerStats.UpdateCoins();
             _boots.SetActive(false);
         }
+        else{
+            // Audio de not enough coins @tuga
+        }
     }
 
     public void PowederBuy(){
@@ -88,6 +94,9 @@ public class ShopLogic : MonoBehaviour
             GameObject _boots = GameObject.Find("PowderButton");
             _playerStats.UpdateCoins();
             _boots.SetActive(false);
+        }
+        else{
+            // Audio de not enough coins @tuga
         }
     }
 
@@ -102,6 +111,9 @@ public class ShopLogic : MonoBehaviour
             _playerStats.UpdateCoins();
             _boots.SetActive(false);
         }
+        else{
+            // Audio de not enough coins @tuga
+        }
     }
 
     public void PotionBuy(){
@@ -112,6 +124,9 @@ public class ShopLogic : MonoBehaviour
             GameObject _boots = GameObject.Find("PotionButton");
             _playerStats.UpdateCoins();
             _boots.SetActive(false);
+        }
+        else{
+            // Audio de not enough coins @tuga
         }
     }
 
@@ -124,6 +139,9 @@ public class ShopLogic : MonoBehaviour
             GameObject _boots = GameObject.Find("ClassButton");
             _playerStats.UpdateCoins();
             _boots.SetActive(false);
+        }
+        else{
+            // Audio de not enough coins @tuga
         }
     }
 }
