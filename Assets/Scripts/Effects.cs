@@ -5,11 +5,13 @@ using UnityEngine;
 
 public class Effects : MonoBehaviour
 {
+    private Animator animator;
     PlayerMovement playerMovement;
     private EnemyMovement enemyMovement;
     Health health;
     void Start()
     {
+        animator = GetComponent<Animator>();
         if (CompareTag("Player"))
         {
             playerMovement = GetComponent<PlayerMovement>();
@@ -59,7 +61,8 @@ public class Effects : MonoBehaviour
     // Start is called before the first frame update
     public void ApplySpeed(float multiplier,float duration)
     {
-        
+        if (multiplier < 1)
+            animator.SetTrigger("freeze");
         StartCoroutine(SpeedCoroutine(multiplier, duration));
     }
 
@@ -77,6 +80,7 @@ public class Effects : MonoBehaviour
 
     private IEnumerator ImmuneCoroutine(float duration)
     {
+        animator.SetTrigger("immunity");
         health.immune = true;
         yield return new WaitForSeconds(duration);
         health.immune = false;
@@ -92,6 +96,7 @@ public class Effects : MonoBehaviour
     {
         for (int i = 0; i < ticks; i++)
         {
+            animator.SetTrigger("dot");
             health.Damage(damage);
             yield return new WaitForSeconds(waitTime);
         }
@@ -107,6 +112,7 @@ public class Effects : MonoBehaviour
     {
         for (int i = 0; i < ticks; i++)
         {
+            animator.SetTrigger("heal");
             health.Heal(heal);
             yield return new WaitForSeconds(waitTime);
         }
