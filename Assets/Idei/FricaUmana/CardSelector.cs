@@ -233,7 +233,7 @@ public class CardSelector : CardClass
                     break;
                 }
                 case DumbUpgrade.FURTHER_PROJECTILES :{
-                    Debug.Log("Furtghe progj");
+                    Debug.Log("WOW!!11");
                     break;
                 }
                 case DumbUpgrade.H_TO_HEAL :{

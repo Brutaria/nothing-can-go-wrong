@@ -22,6 +22,8 @@ public class Stats : MonoBehaviour
     GameObject Playergo;
 
     private UpgradeChooser UC;
+    public AudioSource AS;
+    public AudioClip AC;
 
     void Start()
     {
@@ -82,6 +84,8 @@ public class Stats : MonoBehaviour
 
     public void UpdateCoins()
     {
+        AS.clip = AC;
+        AS.Play();
         coinsUI.text = ""+coins;
     }
 
