@@ -262,6 +262,10 @@ PrefabInstance:
       addedObject: {fileID: 107137983}
     - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 107137987}
+    - targetCorrespondingSourceObject: {fileID: 3137826505796523725, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 107137988}
   m_SourcePrefab: {fileID: 100100000, guid: 5649d83db5479374591b139e9478c395, type: 3}
 --- !u!1 &107137977 stripped
 GameObject:
@@ -484,6 +488,11 @@ MonoBehaviour:
   distanceFromPlayer: 0
   dot: {fileID: 7379960884168607362, guid: 2626607c08002724ab7baf89a407c125, type: 3}
   hasRing: 0
+  AS: {fileID: 107137987}
+  AC:
+  - {fileID: 8300000, guid: 73eb89484c5efeb478c7cf87ba58aec1, type: 3}
+  - {fileID: 8300000, guid: 94a8a94680a036249b5cc7c0f8a3363d, type: 3}
+--- !u!82 &107137987
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1613,6 +1622,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   xpRatio: 1
   CoinPrefab: {fileID: 4092643401517071487, guid: c40c1f645fc82401c84665f0395a11ec, type: 3}
+  slope: 0.005
+  waveTime: 20
+  expGrowth: 1.005
 --- !u!4 &1017962468
 Transform:
   m_ObjectHideFlags: 0
