@@ -170,7 +170,9 @@ public class Bullet : MonoBehaviour
         else
         {
             if(other.gameObject.CompareTag("Bullet"))return;
-            foreach (var collider in Physics.OverlapSphere(transform.position, upgrade.Explosion.Radius))
+            var results = new List<Collider2D>();
+            Physics2D.OverlapCircle(body.position, upgrade.Explosion.Radius, new ContactFilter2D().NoFilter(), results);
+            foreach (var collider in results)
             {
                 if (collider.gameObject.CompareTag("Player") || collider.gameObject.CompareTag("Enemies"))
                 {

@@ -10,16 +10,10 @@ public class UpgradeChooser : MonoBehaviour
     public GameObject Classer;
     private GameObject PrevUpgrader;
     public GameObject ClassChooserOBJ;
-    void Update()
+    public GameObject Camera;
+    public void LeveledUp()
     {
-        if(Input.GetKeyDown(KeyCode.P))
-        {
-            LeveledUp();
-        }
-    }
-    void LeveledUp()
-    {
-        GameObject UpgradeChooserOBJ = Instantiate(Upgrader, transform.position, Quaternion.identity);
+        GameObject UpgradeChooserOBJ = Instantiate(Upgrader, new Vector3 (Camera.transform.position.x, Camera.transform.position.y, 0), Quaternion.identity);
         PrevUpgrader = Upgrader;
         Upgrader = UpgradeChooserOBJ;
         Upgrader.SetActive(true);
@@ -27,11 +21,13 @@ public class UpgradeChooser : MonoBehaviour
         {
             Destroy(PrevUpgrader);
         }
+        Time.timeScale = 0;
     }
 
     public void ChosedCard()
     {
         Upgrader.SetActive(false);
+        Time.timeScale = 1;
     }
 
     void ChooseClass()

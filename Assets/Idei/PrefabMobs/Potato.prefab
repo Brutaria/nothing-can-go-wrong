@@ -87,7 +87,7 @@ Transform:
   m_GameObject: {fileID: 2060347986349509339}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 0.07087088, y: 0.12979352, z: 0}
+  m_LocalPosition: {x: 0.07087088, y: 0.1297935, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -169,12 +169,12 @@ GameObject:
   m_Component:
   - component: {fileID: 7607955517630972917}
   - component: {fileID: 3195803763371674967}
-  - component: {fileID: -3327812260473118355}
   - component: {fileID: 3510476040094313696}
   - component: {fileID: -7097072867520016616}
   - component: {fileID: 8457928343145713477}
   - component: {fileID: 1384666136860135529}
   - component: {fileID: 2022663064474533188}
+  - component: {fileID: -3636974745086212661}
   m_Layer: 0
   m_Name: Potato
   m_TagString: Enemies
@@ -191,7 +191,7 @@ Transform:
   m_GameObject: {fileID: 4243280258113275127}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.16427054, y: 0.18120015, z: 0.08646078}
+  m_LocalPosition: {x: -0.52567744, y: -0.030220687, z: 0.08646078}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -219,26 +219,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &-3327812260473118355
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4243280258113275127}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8147362560484e5b8380fe10baa61f28, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 200
-  obstacleLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  rangeFromPlayer: 1
-  range: 5
-  distance: 0.5
-  refreshRate: 0.5
 --- !u!114 &3510476040094313696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -292,7 +272,7 @@ Rigidbody2D:
   m_Interpolate: 2
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!70 &1384666136860135529
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -349,6 +329,26 @@ MonoBehaviour:
     bulletRange: 5
     distanceFromBody: 1
     bulletPrefab: {fileID: 3309229821964006408, guid: d995e3d8c38ddae4596a1eaedffc774e, type: 3}
+--- !u!114 &-3636974745086212661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4243280258113275127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8147362560484e5b8380fe10baa61f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 200
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  rangeFromPlayer: 1
+  range: 10
+  distance: 1
+  refreshRate: 0.5
 --- !u!1 &6196480773652680984
 GameObject:
   m_ObjectHideFlags: 0

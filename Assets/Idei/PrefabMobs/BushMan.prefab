@@ -9,13 +9,15 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5396492459144836259}
-  - component: {fileID: -6813379752407568172}
   - component: {fileID: -290204780388611159}
   - component: {fileID: 4140060284350365507}
-  - component: {fileID: 1662750172862257136}
   - component: {fileID: 897080088462853645}
   - component: {fileID: 8275833141731892701}
   - component: {fileID: 5231807747824220308}
+  - component: {fileID: 6317875633499746575}
+  - component: {fileID: 6437587058774556580}
+  - component: {fileID: 742583617388474882}
+  - component: {fileID: 7226369288529030069}
   m_Layer: 0
   m_Name: BushMan
   m_TagString: Enemies
@@ -33,38 +35,12 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.2864805, y: 0.186359, z: -0.039202906}
-  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
+  m_LocalScale: {x: -0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8612894475476923836}
   m_Father: {fileID: 8216608455824714748}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!143 &-6813379752407568172
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2322508691081828844}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.34
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: -0.18, y: -0.12, z: 0}
 --- !u!114 &-290204780388611159
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81,8 +57,10 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 0
+  rangeFromPlayer: 0
   range: 10
   distance: 1
+  refreshRate: 0
 --- !u!114 &4140060284350365507
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95,22 +73,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d82fc9895d26c4f2586002e7bbfa87e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1662750172862257136
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2322508691081828844}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 74c54749fd624608b23592720f194517, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  health: 10
-  maxHealth: 10
-  xp: 0
-  immune: 0
 --- !u!212 &897080088462853645
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -205,6 +167,104 @@ MonoBehaviour:
     m_Extent: {x: 1.026094, y: 1.5780942, z: 0}
   m_AlwaysUpdate: 1
   m_AutoRebind: 0
+--- !u!114 &6317875633499746575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2322508691081828844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11e7bec370c1948299d95452cc83019d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  type: 1
+  rangeForAttack: 1.5
+  damage: 1
+  timeBetweenAttacks: 1
+  rangedDetails:
+    bulletSpeed: 1200
+    bulletRange: 5
+    distanceFromBody: 1
+    bulletPrefab: {fileID: 3309229821964006408, guid: d995e3d8c38ddae4596a1eaedffc774e, type: 3}
+--- !u!114 &6437587058774556580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2322508691081828844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1351671ae931d4f5ebc443b2d4c18396, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 0
+  maxHealth: 10
+  immune: 0
+--- !u!50 &742583617388474882
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2322508691081828844}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 2
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
+--- !u!70 &7226369288529030069
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2322508691081828844}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.19, y: -0.11}
+  m_Size: {x: 1.72, y: 1.96}
+  m_Direction: 0
 --- !u!1 &4158403481988899861
 GameObject:
   m_ObjectHideFlags: 0
@@ -262,7 +322,7 @@ Transform:
   m_GameObject: {fileID: 4931983505092938830}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.0476824, y: 2.5041957, z: -0.039202906}
+  m_LocalPosition: {x: -4.1626053, y: -0.57813656, z: -0.039202906}
   m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

@@ -33,8 +33,10 @@ public class EnemyAttack : MonoBehaviour
         public GameObject bulletPrefab;
     }
     public RangedDetails rangedDetails;
+    private Animator animator;
     void Start()
     {
+        animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         playerRb = GameObject.FindGameObjectWithTag("Player").GetComponent<Rigidbody2D>();
         playerEffect = GameObject.FindGameObjectWithTag("Player").GetComponent<Effects>();
@@ -59,6 +61,31 @@ public class EnemyAttack : MonoBehaviour
                 var direction = (playerRb.position - rb.position).normalized;
                 var bulletInstance=Instantiate(rangedDetails.bulletPrefab, rb.position + direction * rangedDetails.distanceFromBody, Quaternion.identity);
                 bulletInstance.GetComponent<Bullet>().SetupBulletEnemy(direction, nd);
+            }
+        }
+
+        if((playerRb.position - rb.position).magnitude <= rangeForAttack)
+        {
+            animator.SetBool("Attacking", true);
+            if (rb.position.x-playerRb.position.x > 0)
+            {
+                rb.transform.localScale = new Vector3(1, 1, 1);
+            }
+            else if (rb.velocity.x-playerRb.position.x < 0)
+            {
+                rb.transform.localScale = new Vector3(-1, 1, 1);
+            }
+        }
+        else
+        {
+            animator.SetBool("Attacking", false);
+            if (rb.position.x-playerRb.position.x > 0)
+            {
+                rb.transform.localScale = new Vector3(1, 1, 1);
+            }
+            else if (rb.velocity.x-playerRb.position.x < 0)
+            {
+                rb.transform.localScale = new Vector3(-1, 1, 1);
             }
         }
     }
