@@ -49,11 +49,13 @@ public class WordGen : MonoBehaviour
 
     public int chunkSize = 16;
 
+    private GameObject _ObjectsParent;
     private Dictionary<Vector2Int, List<TreeSpawnData>> chunkTreePositions = new Dictionary<Vector2Int, List<TreeSpawnData>>();
     private Dictionary<Vector2Int, List<GameObject>> activeChunkTrees = new Dictionary<Vector2Int, List<GameObject>>();
 
     void Start()
     {
+        _ObjectsParent = GameObject.Find("ObjectsParent");
         _playerpos = GameObject.Find("player").GetComponent<Transform>();
     }
 
@@ -164,6 +166,7 @@ public class WordGen : MonoBehaviour
                     {
                         int randomIndex = Random.Range(0, possiblePrefabs.Length);
                         GameObject tree = Instantiate(possiblePrefabs[randomIndex], new Vector3(spawnData.position.x, spawnData.position.y, 0), Quaternion.identity);
+                        tree.transform.SetParent(_ObjectsParent.transform);
                         trees.Add(tree);
                     }
                 }

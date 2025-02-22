@@ -279,7 +279,7 @@ GameObject:
   - component: {fileID: 127013987}
   - component: {fileID: 127013989}
   - component: {fileID: 127013988}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: WaterTilemap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1594,7 +1594,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3329632082115357227, guid: 5649d83db5479374591b139e9478c395, type: 3}
       propertyPath: acceleration.enable
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3329632082115357227, guid: 5649d83db5479374591b139e9478c395, type: 3}
+      propertyPath: randSpeedChangeDuration
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3329632082115357227, guid: 5649d83db5479374591b139e9478c395, type: 3}
       propertyPath: acceleration.acceleration

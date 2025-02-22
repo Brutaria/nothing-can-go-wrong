@@ -13,6 +13,7 @@ public class Stats : MonoBehaviour
     public float coins=0;
 
     Slider xpbarUI;
+    Slider hpbarUI;
     TextMeshProUGUI ltextUI;
     TextMeshProUGUI timerUI;
     TextMeshProUGUI coinsUI;
@@ -20,6 +21,7 @@ public class Stats : MonoBehaviour
 
     void Start()
     {
+        hpbarUI = GameObject.Find("HpBarUI").GetComponent<Slider>();
         xpbarUI = GameObject.Find("XpBarUI").GetComponent<Slider>();
         ltextUI = GameObject.Find("LevelUI").GetComponent<TextMeshProUGUI>();
         timerUI = GameObject.Find("TimerUI").GetComponent<TextMeshProUGUI>();
@@ -48,6 +50,11 @@ public class Stats : MonoBehaviour
             UpdateLevel();
         }
         xpbarUI.value = xp;
+    }
+
+    public void UpdateHealthBar(float DisplayHP)
+    {
+        hpbarUI.value = DisplayHP;
     }
 
     public void UpdateLevel()

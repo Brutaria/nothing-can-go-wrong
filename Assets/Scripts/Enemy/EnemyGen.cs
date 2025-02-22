@@ -84,7 +84,7 @@ public class EnemyGen : MonoBehaviour
                     {
                         float angle = Random.Range(0f, Mathf.PI * 2);
                         dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
-                    } while (Physics.OverlapSphere(playerRb.position+dir, 1,obstacleLayer).Length > 0);
+                    } while (Physics2D.OverlapCircle(playerRb.position+dir, 2,obstacleLayer));
                     Instantiate(enemy.prefab, playerRb.position + dir, Quaternion.identity);
                     break;
                 }
