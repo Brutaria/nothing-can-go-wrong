@@ -24,6 +24,11 @@ public class PlayerMovement : MonoBehaviour
     };
     public AccelerationDetails acceleration;
 
+    public float GetSpeed()
+    {
+        return _speed;
+    }
+
     // Start is called before the first frame update
     void Start()
     {
