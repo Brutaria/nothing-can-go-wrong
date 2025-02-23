@@ -53,7 +53,7 @@ public class Health : MonoBehaviour
                 Destroy(gameObject);
             }
             if (CompareTag("Player")){
-                GameObject.Find("GameManager").GetComponent<DeathManger>().Die(playerStats.coins, playerStats.kills, Mathf.FloorToInt(Time.time/60),Mathf.FloorToInt(Time.time%60));
+                GameObject.Find("GameManager").GetComponent<DeathManger>().Die(playerStats.coins, playerStats.kills, playerStats.GetMinutes(), playerStats.GetSeconds());
                 Debug.Log("You died!");
             }
         }
