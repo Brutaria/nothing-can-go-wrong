@@ -10,8 +10,13 @@ public class LevelManager : MonoBehaviour
     public float waveTime;
     public float expGrowth;
     private float start;
+
+    private WordGen _wordGen;
+
     void Start()
     {
+        _wordGen = GameObject.Find("WordGeneration").GetComponent<WordGen>();
+        _wordGen.seed = Mathf.FloorToInt(Random.Range(0, 1001));
         _enemyGen = GameObject.Find("EnemySpawner").GetComponent<EnemyGen>();
         start = Time.time;
     }

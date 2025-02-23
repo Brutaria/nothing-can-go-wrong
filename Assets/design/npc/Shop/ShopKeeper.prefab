@@ -5956,7 +5956,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 8630576174283623944}
         m_TargetAssemblyTypeName: ShopLogic, Assembly-CSharp
         m_MethodName: PotionBuy
         m_Mode: 1
@@ -6174,7 +6174,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 8630576174283623944}
         m_TargetAssemblyTypeName: ShopLogic, Assembly-CSharp
         m_MethodName: BootsBuy
         m_Mode: 1
@@ -6765,7 +6765,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 8630576174283623944}
         m_TargetAssemblyTypeName: ShopLogic, Assembly-CSharp
         m_MethodName: ClassBuy
         m_Mode: 1
@@ -6983,7 +6983,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 8630576174283623944}
         m_TargetAssemblyTypeName: ShopLogic, Assembly-CSharp
         m_MethodName: PowederBuy
         m_Mode: 1
@@ -7201,7 +7201,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 8630576174283623944}
         m_TargetAssemblyTypeName: ShopLogic, Assembly-CSharp
         m_MethodName: PepperBuy
         m_Mode: 1
@@ -7335,7 +7335,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 8630576174283623944}
         m_TargetAssemblyTypeName: ShopLogic, Assembly-CSharp
         m_MethodName: HeartBuy
         m_Mode: 1

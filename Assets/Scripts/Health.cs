@@ -47,7 +47,7 @@ public class Health : MonoBehaviour
                 ///Luck based coin drop
 
                 int randomValue = Random.Range(1, 11);
-                if(randomValue>=10){
+                if(randomValue>=5){
                     Instantiate( levelManager.CoinPrefab , gameObject.GetComponent<Transform>().position, Quaternion.identity);
                 }
                 Destroy(gameObject);
