@@ -5858,7 +5858,8 @@ MonoBehaviour:
   _shopText: {fileID: 6808958129891631247}
   isPlayerInTrigger: 0
   isShopOpen: 0
-  AS: {fileID: 0}
+  _ShopUI: {fileID: 3920170583952704337}
+  AS: {fileID: 6503555107729800782}
   AC: []
 --- !u!1 &2336742452806634289
 GameObject:
@@ -6494,7 +6495,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2853187922836239417
 RectTransform:
   m_ObjectHideFlags: 0

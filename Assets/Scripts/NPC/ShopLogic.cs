@@ -8,7 +8,7 @@ public class ShopLogic : MonoBehaviour
     public GameObject _shopText;
     public bool isPlayerInTrigger=false;
     public bool isShopOpen=false;
-    private GameObject _ShopUI;
+    public GameObject _ShopUI;
 
     private PlayerMovement _playerMovement;
     private Health _playerHealth;
@@ -26,7 +26,6 @@ public class ShopLogic : MonoBehaviour
         _playerStats = GameObject.FindGameObjectWithTag("Player").GetComponent<Stats>();
         UC = GameObject.FindGameObjectWithTag("Player").GetComponent<UpgradeChooser>();
         
-        _ShopUI = GameObject.Find("ShopUI");
         _ShopUI.SetActive(false);
         _shopText.SetActive(false);
     }
