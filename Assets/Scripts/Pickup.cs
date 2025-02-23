@@ -4,11 +4,18 @@ using UnityEngine;
 
 public class Pickup : MonoBehaviour
 {
+    public AudioSource AS;
+    public AudioClip AC;
+    void Start()
+    {
+        AS = GameObject.Find("player").GetComponents<AudioSource>()[0];
+    }
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            //@tuga play audio here
+            AS.clip = AC;
+            AS.Play();
             Stats playerStats = other.gameObject.GetComponent<Stats>();
             playerStats.coins += 1;
             playerStats.UpdateCoins();

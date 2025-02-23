@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Text;
 using UnityEngine;
 
 public class Health : MonoBehaviour
@@ -10,13 +11,16 @@ public class Health : MonoBehaviour
     public bool immune = false;
     private LevelManager levelManager;
     private Stats playerStats;
+    private AudioSource AS;
+    public AudioClip AC;
     // Start is called before the first frame update
     void Start()
     {
         animator = GetComponent<Animator>();
         levelManager = GameObject.Find("GameManager").GetComponent<LevelManager>();
         health = maxHealth;
-        playerStats = GameObject.FindGameObjectWithTag("Player").GetComponent<Stats>(); 
+        playerStats = GameObject.FindGameObjectWithTag("Player").GetComponent<Stats>();
+        AS = GameObject.Find("player").GetComponents<AudioSource>()[0];
     }
     public void Damage(float damage)
     {
@@ -24,6 +28,8 @@ public class Health : MonoBehaviour
         {
             return;
         }
+        AS.clip = AC;
+        AS.Play();
         animator.SetTrigger("damage");
         health -= damage;
         if (CompareTag("Player")){

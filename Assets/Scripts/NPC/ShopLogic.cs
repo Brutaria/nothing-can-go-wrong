@@ -14,6 +14,8 @@ public class ShopLogic : MonoBehaviour
     private Health _playerHealth;
     private PlayerShooter _playerShooter;
     private Stats _playerStats;
+    public AudioSource AS;
+    public AudioClip[] AC;
 
     void Start()
     {
@@ -41,6 +43,8 @@ public class ShopLogic : MonoBehaviour
     {
         if(isPlayerInTrigger && Input.GetKeyDown(KeyCode.E))
         {
+            AS.clip = AC[2];
+            AS.Play();
             isShopOpen=!isShopOpen;
             Debug.Log("Shop Opened");
             _ShopUI.SetActive(isShopOpen);
@@ -62,7 +66,8 @@ public class ShopLogic : MonoBehaviour
         if(_playerStats.coins>=5){
             _playerStats.coins-=5;
             _playerMovement.maxSpeed+=25;
-            /// Audio de buy @tuga
+            AS.clip = AC[0];
+            AS.Play();
             GameObject _boots = GameObject.Find("BootButton");
             _playerStats.UpdateCoins();
             _boots.SetActive(false);
@@ -76,7 +81,8 @@ public class ShopLogic : MonoBehaviour
         if(_playerStats.coins>=5){
             _playerStats.coins-=5;
             _playerHealth.maxHealth+=5;
-            /// Audio de buy @tuga
+            AS.clip = AC[0];
+            AS.Play();
             GameObject _boots = GameObject.Find("HeartButton");
             _playerStats.UpdateCoins();
             _boots.SetActive(false);
@@ -90,7 +96,8 @@ public class ShopLogic : MonoBehaviour
         if(_playerStats.coins>=5){
             _playerStats.coins-=5;
             _playerShooter.EffectDetails.None.Damage+=0.5f;
-            /// Audio de buy @tuga
+            AS.clip = AC[0];
+            AS.Play();
             GameObject _boots = GameObject.Find("PowderButton");
             _playerStats.UpdateCoins();
             _boots.SetActive(false);
@@ -106,7 +113,8 @@ public class ShopLogic : MonoBehaviour
             _playerShooter.Cooldown-=0.05f;
             if(_playerShooter.Cooldown<0)
                 _playerShooter.Cooldown=0;
-            /// Audio de buy @tuga
+            AS.clip = AC[0];
+            AS.Play();
             GameObject _boots = GameObject.Find("PepperButton");
             _playerStats.UpdateCoins();
             _boots.SetActive(false);
@@ -120,7 +128,8 @@ public class ShopLogic : MonoBehaviour
         if(_playerStats.coins>=5){
             _playerStats.coins-=5;
             _playerHealth.health+=20;
-            /// Audio de buy @tuga
+            AS.clip = AC[0];
+            AS.Play();
             GameObject _boots = GameObject.Find("PotionButton");
             _playerStats.UpdateCoins();
             _boots.SetActive(false);
@@ -135,7 +144,8 @@ public class ShopLogic : MonoBehaviour
             _playerStats.coins-=5;
             /// CHOOSE CLASS
             Debug.Log("Choose Class");
-            /// Audio de buy @tuga
+            AS.clip = AC[0];
+            AS.Play();
             GameObject _boots = GameObject.Find("ClassButton");
             _playerStats.UpdateCoins();
             _boots.SetActive(false);

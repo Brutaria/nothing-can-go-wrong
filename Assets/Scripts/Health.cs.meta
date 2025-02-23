@@ -3,7 +3,10 @@ guid: 1351671ae931d4f5ebc443b2d4c18396
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - animator: {instanceID: 0}
+  - AS: {instanceID: 0}
+  - AC: {fileID: 8300000, guid: 09a4d5d8e649b704b8bfec8bdc3d5a45, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 
