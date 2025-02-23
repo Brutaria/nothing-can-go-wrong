@@ -10,4 +10,10 @@ public class Exit : MonoBehaviour
         AS.Play();
         Application.Quit();
     }
+
+    public void QuitToMenu()
+    {
+        AS.Play();
+        UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+    }
 }

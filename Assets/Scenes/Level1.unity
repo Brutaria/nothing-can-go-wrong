@@ -1263,7 +1263,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 169681493}
         m_TargetAssemblyTypeName: Exit, Assembly-CSharp
-        m_MethodName: QuitButtonClicked
+        m_MethodName: QuitToMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
