@@ -51,7 +51,7 @@ GameObject:
   - component: {fileID: 7179212418534369780}
   m_Layer: 0
   m_Name: CopacEnemy
-  m_TagString: Untagged
+  m_TagString: Enemies
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -112,7 +112,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: c6a1fafbf2eb96d4f83dd481a029f739, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -197,9 +197,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1351671ae931d4f5ebc443b2d4c18396, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animator: {fileID: 0}
   health: 0
   maxHealth: 10
   immune: 0
+  AC: {fileID: 8300000, guid: 09a4d5d8e649b704b8bfec8bdc3d5a45, type: 3}
 --- !u!50 &955370221559070769
 Rigidbody2D:
   serializedVersion: 4
@@ -303,6 +305,7 @@ MonoBehaviour:
   range: 10
   distance: 1
   refreshRate: 0.5
+  dieRange: 50
 --- !u!1 &936039863267474878
 GameObject:
   m_ObjectHideFlags: 0
@@ -570,7 +573,7 @@ GameObject:
   - component: {fileID: 5191292250416161566}
   m_Layer: 0
   m_Name: CopacEnemy
-  m_TagString: Untagged
+  m_TagString: Enemies
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

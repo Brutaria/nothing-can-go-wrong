@@ -247,7 +247,7 @@ MonoBehaviour:
   health: 0
   maxHealth: 10
   immune: 0
-  AC: {fileID: 0}
+  AC: {fileID: 8300000, guid: 09a4d5d8e649b704b8bfec8bdc3d5a45, type: 3}
 --- !u!50 &8457928343145713477
 Rigidbody2D:
   serializedVersion: 4

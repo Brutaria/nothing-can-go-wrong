@@ -26,7 +26,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 3.3129094, y: 0.08000878, z: 0.09228739}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: -1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5082233738558550989}
@@ -52,7 +52,7 @@ GameObject:
   - component: {fileID: 1672954507373089217}
   m_Layer: 0
   m_Name: EyeEnemy
-  m_TagString: Untagged
+  m_TagString: Enemies
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -67,7 +67,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: -1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2081978286206589746}
@@ -114,7 +114,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: fd1ba8da031eea34fbf3e5cd8dc5821b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -192,9 +192,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1351671ae931d4f5ebc443b2d4c18396, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animator: {fileID: 0}
   health: 0
   maxHealth: 10
   immune: 0
+  AC: {fileID: 8300000, guid: 09a4d5d8e649b704b8bfec8bdc3d5a45, type: 3}
 --- !u!50 &6343771530817486795
 Rigidbody2D:
   serializedVersion: 4
@@ -269,13 +271,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11e7bec370c1948299d95452cc83019d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
-  rangeForAttack: 1.5
-  damage: 1
-  timeBetweenAttacks: 1
+  type: 0
+  rangeForAttack: 5
+  damage: 3
+  timeBetweenAttacks: 3
   rangedDetails:
-    bulletSpeed: 1200
-    bulletRange: 5
+    bulletSpeed: 500
+    bulletRange: 10
     distanceFromBody: 1
     bulletPrefab: {fileID: 3309229821964006408, guid: d995e3d8c38ddae4596a1eaedffc774e, type: 3}
 --- !u!114 &1672954507373089217
@@ -294,10 +296,11 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 8
-  rangeFromPlayer: 1
+  rangeFromPlayer: 4
   range: 10
   distance: 1
   refreshRate: 0.5
+  dieRange: 50
 --- !u!1 &5313668352918848863
 GameObject:
   m_ObjectHideFlags: 0

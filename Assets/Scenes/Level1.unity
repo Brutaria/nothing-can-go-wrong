@@ -4615,27 +4615,45 @@ MonoBehaviour:
   EnemyBiomes:
   - biomeName: Swamp
     enemies:
-    - prefab: {fileID: 4243280258113275127, guid: bfd6491781a443c468b351b712f1d120, type: 3}
-      spawnRate: 5
+    - prefab: {fileID: 5604712923630041201, guid: bedde4806ef9a31448edaf845f9287ed, type: 3}
+      spawnRate: 74
+    - prefab: {fileID: 905044477736364241, guid: 9c7b4f29d840bf74ba0bf70ed98b6d1d, type: 3}
+      spawnRate: 25
+    - prefab: {fileID: 1687889048288032062, guid: e0340e0f5591ab346bc17d75b1514f6c, type: 3}
+      spawnRate: 1
     totalSpawnRate: 10
   - biomeName: Dessert
     enemies:
-    - prefab: {fileID: 4243280258113275127, guid: bfd6491781a443c468b351b712f1d120, type: 3}
-      spawnRate: 5
+    - prefab: {fileID: 4635597108091839493, guid: 76048962721d2b645a492a5ff1df0139, type: 3}
+      spawnRate: 49
+    - prefab: {fileID: 4531561647854895443, guid: d3e1e856bfa863f40bb69cd0f73074e9, type: 3}
+      spawnRate: 25
+    - prefab: {fileID: 1807162020584142136, guid: a623b914c71c47243937f093b6b7174a, type: 3}
+      spawnRate: 25
+    - prefab: {fileID: 1918251576398038274, guid: 9e3126b91c544be4ab7b3eafb9fea631, type: 3}
+      spawnRate: 1
+    - prefab: {fileID: 225490718811976044, guid: 4723349662c415e40a5b8331297062f1, type: 3}
+      spawnRate: 1000
     totalSpawnRate: 10
   - biomeName: Plains
     enemies:
-    - prefab: {fileID: 4531561647854895443, guid: d3e1e856bfa863f40bb69cd0f73074e9, type: 3}
-      spawnRate: 5
-    - prefab: {fileID: 1807162020584142136, guid: a623b914c71c47243937f093b6b7174a, type: 3}
-      spawnRate: 5
-    - prefab: {fileID: 4635597108091839493, guid: 76048962721d2b645a492a5ff1df0139, type: 3}
-      spawnRate: 5
+    - prefab: {fileID: 7477465427360735725, guid: 3b2bd55cee6b6b948b72d4c96e21ea0f, type: 3}
+      spawnRate: 25
+    - prefab: {fileID: 4931983505092938830, guid: e63ebb8f413806a4f8b4183d91f29a1b, type: 3}
+      spawnRate: 25
+    - prefab: {fileID: 4243280258113275127, guid: bfd6491781a443c468b351b712f1d120, type: 3}
+      spawnRate: 49
+    - prefab: {fileID: 9097194497551654809, guid: 098a97fbe34db974fbb36737e5b18f57, type: 3}
+      spawnRate: 1
     totalSpawnRate: 10
   - biomeName: Graveyard
     enemies:
-    - prefab: {fileID: 4243280258113275127, guid: bfd6491781a443c468b351b712f1d120, type: 3}
-      spawnRate: 5
+    - prefab: {fileID: 225490718811976044, guid: 4723349662c415e40a5b8331297062f1, type: 3}
+      spawnRate: 25
+    - prefab: {fileID: 1807162020584142136, guid: a623b914c71c47243937f093b6b7174a, type: 3}
+      spawnRate: 74
+    - prefab: {fileID: 4590666219505883597, guid: 6302239902bcd83489eae58cf974c0bf, type: 3}
+      spawnRate: 1
     totalSpawnRate: 10
   tilemaps: {fileID: 0}
   playerPosition: {fileID: 0}
