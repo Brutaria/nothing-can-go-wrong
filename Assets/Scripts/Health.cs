@@ -20,7 +20,7 @@ public class Health : MonoBehaviour
         levelManager = GameObject.Find("GameManager").GetComponent<LevelManager>();
         health = maxHealth;
         playerStats = GameObject.FindGameObjectWithTag("Player").GetComponent<Stats>();
-        AS = GameObject.Find("player").GetComponents<AudioSource>()[0];
+        AS = GameObject.Find("player").GetComponents<AudioSource>()[1];
     }
     public void Damage(float damage)
     {
