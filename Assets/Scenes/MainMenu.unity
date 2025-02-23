@@ -4733,9 +4733,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 43902463098169488, guid: 7b8297fb25a9157408a1c556e6150dc2, type: 3}
+      propertyPath: m_SortingOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1518254310504489344, guid: 7b8297fb25a9157408a1c556e6150dc2, type: 3}
+      propertyPath: m_SortingOrder
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1737301459060520088, guid: 7b8297fb25a9157408a1c556e6150dc2, type: 3}
       propertyPath: m_Name
       value: chinese_man
+      objectReference: {fileID: 0}
+    - target: {fileID: 3274374430868472356, guid: 7b8297fb25a9157408a1c556e6150dc2, type: 3}
+      propertyPath: m_SortingOrder
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3829688569217193934, guid: 7b8297fb25a9157408a1c556e6150dc2, type: 3}
       propertyPath: m_IsActive
@@ -4779,6 +4791,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4942957930861456751, guid: 7b8297fb25a9157408a1c556e6150dc2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5157423138344237126, guid: 7b8297fb25a9157408a1c556e6150dc2, type: 3}
+      propertyPath: m_SortingOrder
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7394757110910476508, guid: 7b8297fb25a9157408a1c556e6150dc2, type: 3}
