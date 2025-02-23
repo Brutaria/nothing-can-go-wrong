@@ -9,8 +9,8 @@ public class Stats : MonoBehaviour
     public float level=1;
     private int _minutes=0;
     private int _seconds=0;
-    public float kills=0;
-    public float coins=0;
+    public int kills=0;
+    public int coins=0;
     public float[] coords=new float[2];
 
     Slider xpbarUI;
