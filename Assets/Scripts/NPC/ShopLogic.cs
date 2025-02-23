@@ -16,6 +16,7 @@ public class ShopLogic : MonoBehaviour
     private Stats _playerStats;
     public AudioSource AS;
     public AudioClip[] AC;
+    private UpgradeChooser UC;
 
     void Start()
     {
@@ -23,6 +24,7 @@ public class ShopLogic : MonoBehaviour
         _playerHealth = GameObject.FindGameObjectWithTag("Player").GetComponent<Health>();
         _playerShooter = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerShooter>();
         _playerStats = GameObject.FindGameObjectWithTag("Player").GetComponent<Stats>();
+        UC = GameObject.FindGameObjectWithTag("Player").GetComponent<UpgradeChooser>();
         
         _ShopUI = GameObject.Find("ShopUI");
         _ShopUI.SetActive(false);
@@ -73,7 +75,8 @@ public class ShopLogic : MonoBehaviour
             _boots.SetActive(false);
         }
         else{
-            // Audio de not enough coins @tuga
+            AS.clip = AC[1];
+            AS.Play();
         }
     }
 
@@ -88,7 +91,8 @@ public class ShopLogic : MonoBehaviour
             _boots.SetActive(false);
         }
         else{
-            // Audio de not enough coins @tuga
+            AS.clip = AC[1];
+            AS.Play();
         }
     }
 
@@ -103,7 +107,8 @@ public class ShopLogic : MonoBehaviour
             _boots.SetActive(false);
         }
         else{
-            // Audio de not enough coins @tuga
+            AS.clip = AC[1];
+            AS.Play();
         }
     }
 
@@ -120,7 +125,8 @@ public class ShopLogic : MonoBehaviour
             _boots.SetActive(false);
         }
         else{
-            // Audio de not enough coins @tuga
+            AS.clip = AC[1];
+            AS.Play();
         }
     }
 
@@ -135,14 +141,15 @@ public class ShopLogic : MonoBehaviour
             _boots.SetActive(false);
         }
         else{
-            // Audio de not enough coins @tuga
+            AS.clip = AC[1];
+            AS.Play();
         }
     }
 
     public void ClassBuy(){
         if(_playerStats.coins>=5){
             _playerStats.coins-=5;
-            /// CHOOSE CLASS
+            UC.ChooseClass();
             Debug.Log("Choose Class");
             AS.clip = AC[0];
             AS.Play();
@@ -151,7 +158,8 @@ public class ShopLogic : MonoBehaviour
             _boots.SetActive(false);
         }
         else{
-            // Audio de not enough coins @tuga
+            AS.clip = AC[1];
+            AS.Play();
         }
     }
 }
