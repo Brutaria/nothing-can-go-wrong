@@ -115,6 +115,7 @@ MonoBehaviour:
   range: 5
   distance: 0.5
   refreshRate: 0.5
+  dieRange: 50
 --- !u!114 &-2887336138425980709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -131,6 +132,7 @@ MonoBehaviour:
   health: 0
   maxHealth: 10
   immune: 0
+  AC: {fileID: 0}
 --- !u!50 &2255054237047974011
 Rigidbody2D:
   serializedVersion: 4

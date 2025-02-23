@@ -66,6 +66,7 @@ public class EnemyMovement : MonoBehaviour
     public float range;
     public float distance=1;
     public float refreshRate;
+    public float dieRange;
     private List<Position> path=new List<Position>();
     private Vector2 pathOrigin;
     private float lastRefresh;
@@ -81,6 +82,7 @@ public class EnemyMovement : MonoBehaviour
     void Update()
     {
         distance = Mathf.Max(0.1f, distance); // Stop crashing
+        if((rb.position-playerRb.position).magnitude > dieRange)Destroy(gameObject);
         if (rb.position.x-playerRb.position.x > 0)
         {
             rb.transform.localScale = new Vector3(1, 1, 1);

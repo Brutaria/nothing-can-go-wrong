@@ -243,9 +243,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1351671ae931d4f5ebc443b2d4c18396, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animator: {fileID: 0}
   health: 0
   maxHealth: 10
   immune: 0
+  AC: {fileID: 0}
 --- !u!50 &8457928343145713477
 Rigidbody2D:
   serializedVersion: 4
@@ -349,6 +351,7 @@ MonoBehaviour:
   range: 10
   distance: 1
   refreshRate: 0.5
+  dieRange: 50
 --- !u!1 &6196480773652680984
 GameObject:
   m_ObjectHideFlags: 0
