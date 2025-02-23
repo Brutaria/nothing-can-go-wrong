@@ -5524,7 +5524,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 4
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -5533,7 +5533,7 @@ ParticleSystemRenderer:
   m_CameraVelocityScale: 0
   m_VelocityScale: 0
   m_LengthScale: 2
-  m_SortingFudge: 0
+  m_SortingFudge: 2.68
   m_NormalDirection: 1
   m_ShadowBias: 0
   m_RenderAlignment: 0
@@ -5651,7 +5651,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4942957930861456751}
   - component: {fileID: 7044918322446536311}
-  - component: {fileID: 2621573983780099391}
   - component: {fileID: 7394757110910476508}
   - component: {fileID: 6503555107729800782}
   m_Layer: 0
@@ -5702,26 +5701,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &2621573983780099391
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1737301459060520088}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a3a85b6329a71c447b3d4598bed41da7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _shopText: {fileID: 6808958129891631247}
-  isPlayerInTrigger: 0
-  isShopOpen: 0
-  AS: {fileID: 6503555107729800782}
-  AC:
-  - {fileID: 8300000, guid: d6037a7ffb33e714fb7cc45bedbb7f9f, type: 3}
-  - {fileID: 8300000, guid: 59a7fd11fcd9f7a42a3e69954390b33b, type: 3}
-  - {fileID: 8300000, guid: f303835641f6ff54ab2fcb6000e4804e, type: 3}
 --- !u!61 &7394757110910476508
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5955,7 +5934,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2621573983780099391}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ShopLogic, Assembly-CSharp
         m_MethodName: PotionBuy
         m_Mode: 1
@@ -6173,7 +6152,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2621573983780099391}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ShopLogic, Assembly-CSharp
         m_MethodName: BootsBuy
         m_Mode: 1
@@ -6497,7 +6476,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2853187922836239417
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6764,7 +6743,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2621573983780099391}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ShopLogic, Assembly-CSharp
         m_MethodName: ClassBuy
         m_Mode: 1
@@ -7070,7 +7049,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2621573983780099391}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ShopLogic, Assembly-CSharp
         m_MethodName: PowederBuy
         m_Mode: 1
@@ -7288,7 +7267,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2621573983780099391}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ShopLogic, Assembly-CSharp
         m_MethodName: PepperBuy
         m_Mode: 1
@@ -7422,7 +7401,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2621573983780099391}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ShopLogic, Assembly-CSharp
         m_MethodName: HeartBuy
         m_Mode: 1
