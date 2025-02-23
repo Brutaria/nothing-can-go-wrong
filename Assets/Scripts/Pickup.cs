@@ -4,8 +4,7 @@ using UnityEngine;
 
 public class Pickup : MonoBehaviour
 {
-    public AudioSource AS;
-    public AudioClip AC;
+    private AudioSource AS;
     void Start()
     {
         AS = GameObject.Find("player").GetComponents<AudioSource>()[4];
@@ -14,7 +13,6 @@ public class Pickup : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            AS.clip = AC;
             AS.Play();
             Stats playerStats = other.gameObject.GetComponent<Stats>();
             playerStats.coins += 1;
