@@ -30,13 +30,15 @@ public class UpgradeChooser : MonoBehaviour
         Time.timeScale = 1;
     }
 
-    void ChooseClass()
+    public void ChooseClass()
     {
         ClassChooserOBJ = Instantiate(Classer, transform.position, Quaternion.identity);
+        Time.timeScale = 0;
     }
 
     public void ChosedClass()
     {
+        Time.timeScale = 1;
         Destroy(ClassChooserOBJ);
     }
 }
