@@ -1,7 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.Experimental.Rendering;
 using UnityEngine;
 
 public class UpgradeChooser : MonoBehaviour
