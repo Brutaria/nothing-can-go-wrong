@@ -181,7 +181,7 @@ public class CardSelector : CardClass
                     break;
                 }
                 case AttackUpgrade.PROJECTILE_SPEED :{
-                    Debug.Log("ProjectileSpeed");
+                    PS.EffectDetails.None.Speed *= 2f;
                     break;
                 }
                 case AttackUpgrade.RANDOM_DAMAGE :{
@@ -217,7 +217,8 @@ public class CardSelector : CardClass
                     break;
                 }
                 case MovementUpgrade.SLIDE :{
-                    Debug.Log("Sliderrr");
+                    PM.acceleration.enable = true;
+                    PM.acceleration.deceleration = 0;
                     break;
                 }
                 default:{
@@ -252,8 +253,9 @@ public class CardSelector : CardClass
                     //Debug.Log("What a lucky player!");
                     break;
                 }
-                case DumbUpgrade.SEE_FURTHER :{
-                    Debug.Log("All seer");
+                case DumbUpgrade.SEE_FURTHER :
+                {
+                    Camera.main.orthographicSize *= 1.1f;
                     break;
                 }
                 case DumbUpgrade.SEE_UPGRADES :{

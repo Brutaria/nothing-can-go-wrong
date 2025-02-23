@@ -19,8 +19,7 @@ public class LevelManager : MonoBehaviour
     void Update()
     {
         xpRatio-=xpRatio*slope*Time.deltaTime;
-        float frq = Mathf.Max(Mathf.Pow(expGrowth, Time.time) * Mathf.Sin(Mathf.PI * Time.time / waveTime), 0) +
-                    Time.time * slope;
+        float frq = Mathf.Max(Mathf.Pow(expGrowth, Time.time) * Mathf.Sin(Mathf.PI * Time.time / waveTime), 0);
         _enemyGen.spawnTime = 1 / frq;
     }
 }
