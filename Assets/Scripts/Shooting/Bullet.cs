@@ -159,17 +159,17 @@ public class Bullet : MonoBehaviour
                 else
                 {
                     var randomAngle = Random.Range(0, Mathf.PI * 2);
-                    movement = new Vector2(Mathf.Sin(randomAngle), Mathf.Cos(randomAngle));
+                    movement = new Vector2(Mathf.Sin(randomAngle), Mathf.Cos(randomAngle)) * effectDetails.None.Speed;
                 }
             }
-            else if(!other.gameObject.CompareTag("Bullet") && !(other.gameObject.CompareTag("Player") && allegiance == Allegiance.Player) && !(other.gameObject.CompareTag("Enemies") && other.gameObject.CompareTag("Enemies")))
+            else if(!other.gameObject.CompareTag("Bullet") && !other.gameObject.CompareTag("Coin") && !(other.gameObject.CompareTag("Player") && allegiance == Allegiance.Player) && !(other.gameObject.CompareTag("Enemies") && other.gameObject.CompareTag("Enemies")))
             {
                 Destroy(gameObject);
             }
         }
         else
         {
-            if(other.gameObject.CompareTag("Bullet"))return;
+            if(other.gameObject.CompareTag("Bullet") || other.gameObject.CompareTag("Coin"))return;
             var results = new List<Collider2D>();
             Physics2D.OverlapCircle(body.position, upgrade.Explosion.Radius, new ContactFilter2D().NoFilter(), results);
             foreach (var collider in results)

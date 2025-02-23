@@ -597,7 +597,7 @@ MonoBehaviour:
     Immunity:
       EffectDuration: 1
   explosion: {fileID: 1355589269588516107, guid: 339ff9de6eae0384fa442bdd9872b22f, type: 3}
-  distanceFromPlayer: 0
+  distanceFromPlayer: 1
   dot: {fileID: 7379960884168607362, guid: 2626607c08002724ab7baf89a407c125, type: 3}
   hasRing: 0
   AS: {fileID: 107137993}
@@ -3512,7 +3512,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 5.4, y: 244.29}
-  m_SizeDelta: {x: 71.26, y: 23.5}
+  m_SizeDelta: {x: 75.12, y: 23.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &902334601
 MonoBehaviour:
