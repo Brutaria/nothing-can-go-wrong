@@ -5860,7 +5860,10 @@ MonoBehaviour:
   isShopOpen: 0
   _ShopUI: {fileID: 3920170583952704337}
   AS: {fileID: 6503555107729800782}
-  AC: []
+  AC:
+  - {fileID: 8300000, guid: d6037a7ffb33e714fb7cc45bedbb7f9f, type: 3}
+  - {fileID: 8300000, guid: 59a7fd11fcd9f7a42a3e69954390b33b, type: 3}
+  - {fileID: 8300000, guid: f303835641f6ff54ab2fcb6000e4804e, type: 3}
 --- !u!1 &2336742452806634289
 GameObject:
   m_ObjectHideFlags: 0
