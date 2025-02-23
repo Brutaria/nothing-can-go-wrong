@@ -577,7 +577,7 @@ MonoBehaviour:
     Immunity:
       EffectDuration: 1
   explosion: {fileID: 1355589269588516107, guid: 339ff9de6eae0384fa442bdd9872b22f, type: 3}
-  distanceFromPlayer: 0
+  distanceFromPlayer: 1
   dot: {fileID: 7379960884168607362, guid: 2626607c08002724ab7baf89a407c125, type: 3}
   hasRing: 0
   AS: {fileID: 107137993}

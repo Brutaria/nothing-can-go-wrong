@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -752851420570443038}
   m_Layer: 0
   m_Name: Coin
-  m_TagString: Untagged
+  m_TagString: Coin
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -99,8 +99,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fd542c637ed0f64f836f0f11954a7f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AS: {fileID: -752851420570443038}
-  AC: {fileID: 8300000, guid: 54ed01028d08abd49a0a634823737ccf, type: 3}
 --- !u!58 &2330513369207638017
 CircleCollider2D:
   m_ObjectHideFlags: 0
