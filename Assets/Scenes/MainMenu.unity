@@ -670,6 +670,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99508e8fae2424f2a85e2e7a3654c70c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  AS: {fileID: 0}
 --- !u!1 &113598599
 GameObject:
   m_ObjectHideFlags: 0
@@ -1405,7 +1406,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 4
   m_TargetDisplay: 0
 --- !u!224 &182380561
 RectTransform:
@@ -1779,6 +1780,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c41c009c4ffc349ab8e00128de01d989, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  AS: {fileID: 0}
 --- !u!1 &350907165
 GameObject:
   m_ObjectHideFlags: 0
@@ -4735,6 +4737,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: chinese_man
       objectReference: {fileID: 0}
+    - target: {fileID: 3829688569217193934, guid: 7b8297fb25a9157408a1c556e6150dc2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4942957930861456751, guid: 7b8297fb25a9157408a1c556e6150dc2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.5
@@ -4774,6 +4780,10 @@ PrefabInstance:
     - target: {fileID: 4942957930861456751, guid: 7b8297fb25a9157408a1c556e6150dc2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7394757110910476508, guid: 7b8297fb25a9157408a1c556e6150dc2, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -13,6 +13,8 @@ public class Stats : MonoBehaviour
     public int coins=0;
     public float[] coords=new float[2];
 
+    private float _start;
+
     Slider xpbarUI;
     Slider hpbarUI;
     TextMeshProUGUI ltextUI;
@@ -25,6 +27,7 @@ public class Stats : MonoBehaviour
 
     void Start()
     {
+        _start = Time.time;
         Playergo = GameObject.FindGameObjectWithTag("Player");
         hpbarUI = GameObject.Find("HpBarUI").GetComponent<Slider>();
         xpbarUI = GameObject.Find("XpBarUI").GetComponent<Slider>();
@@ -48,8 +51,8 @@ public class Stats : MonoBehaviour
     }
 
     public void CaculateTime(){
-        _minutes = Mathf.FloorToInt(Time.time/60);
-        _seconds = Mathf.FloorToInt(Time.time%60);
+        _minutes = Mathf.FloorToInt((Time.time-_start)/60);
+        _seconds = Mathf.FloorToInt((Time.time-_start)%60);
     }
 
     /// UI UPDATE FUNCIONS
