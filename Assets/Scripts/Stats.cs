@@ -38,6 +38,16 @@ public class Stats : MonoBehaviour
         UC = GameObject.Find("player").GetComponent<UpgradeChooser>();
     }
 
+    public int GetMinutes()
+    {
+        return _minutes;
+    }
+
+    public int GetSeconds()
+    {
+        return _seconds;
+    }
+
     void FixedUpdate(){
         coords[0]=Playergo.transform.position.x;
         coords[1]=Playergo.transform.position.y;
