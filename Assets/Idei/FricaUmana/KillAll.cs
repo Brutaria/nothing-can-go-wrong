@@ -10,7 +10,8 @@ public class KillAll : MonoBehaviour
         GameObject[] Enemies = GameObject.FindGameObjectsWithTag("Enemies");
         foreach(GameObject Enemy in Enemies)
             Destroy(Enemy);
-        Destroy(GameObject.FindWithTag("Player"));
+        var PlayerHealth = GameObject.FindWithTag("Player").GetComponent<Health>();
+        PlayerHealth.health = 0;
     }
     void Update()
     {
