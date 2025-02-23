@@ -8,7 +8,7 @@ public class Pickup : MonoBehaviour
     public AudioClip AC;
     void Start()
     {
-        AS = GameObject.Find("player").GetComponents<AudioSource>()[0];
+        AS = GameObject.Find("player").GetComponents<AudioSource>()[4];
     }
     private void OnTriggerEnter2D(Collider2D other)
     {

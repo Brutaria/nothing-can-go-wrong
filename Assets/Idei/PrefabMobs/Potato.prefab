@@ -245,7 +245,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 0}
   health: 0
-  maxHealth: 10
+  maxHealth: 15
   immune: 0
   AC: {fileID: 8300000, guid: 09a4d5d8e649b704b8bfec8bdc3d5a45, type: 3}
 --- !u!50 &8457928343145713477
@@ -324,8 +324,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 1
   rangeForAttack: 1.5
-  damage: 1
-  timeBetweenAttacks: 1
+  damage: 10
+  timeBetweenAttacks: 0.5
   rangedDetails:
     bulletSpeed: 1200
     bulletRange: 5

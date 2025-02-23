@@ -273,10 +273,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 0
   rangeForAttack: 5
-  damage: 3
+  damage: 10
   timeBetweenAttacks: 3
   rangedDetails:
-    bulletSpeed: 500
+    bulletSpeed: 400
     bulletRange: 10
     distanceFromBody: 1
     bulletPrefab: {fileID: 3309229821964006408, guid: d995e3d8c38ddae4596a1eaedffc774e, type: 3}
@@ -292,7 +292,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8147362560484e5b8380fe10baa61f28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 200
+  speed: 150
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 8

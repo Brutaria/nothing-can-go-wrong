@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5396492459144836259}
-  - component: {fileID: -290204780388611159}
   - component: {fileID: 4140060284350365507}
   - component: {fileID: 897080088462853645}
   - component: {fileID: 8275833141731892701}
@@ -35,34 +34,13 @@ Transform:
   m_GameObject: {fileID: 2322508691081828844}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.2864805, y: 0.186359, z: -0.039202906}
+  m_LocalPosition: {x: 0, y: 0, z: -0.039202906}
   m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8612894475476923836}
   m_Father: {fileID: 8216608455824714748}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-290204780388611159
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2322508691081828844}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8147362560484e5b8380fe10baa61f28, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 3
-  obstacleLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  rangeFromPlayer: 0
-  range: 10
-  distance: 1
-  refreshRate: 0
-  dieRange: 0
 --- !u!114 &4140060284350365507
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183,8 +161,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 1
   rangeForAttack: 1.5
-  damage: 1
-  timeBetweenAttacks: 1
+  damage: 15
+  timeBetweenAttacks: 1.5
   rangedDetails:
     bulletSpeed: 1200
     bulletRange: 5
@@ -204,7 +182,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 0}
   health: 0
-  maxHealth: 10
+  maxHealth: 25
   immune: 0
   AC: {fileID: 8300000, guid: 09a4d5d8e649b704b8bfec8bdc3d5a45, type: 3}
 --- !u!50 &742583617388474882
@@ -281,7 +259,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8147362560484e5b8380fe10baa61f28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 200
+  speed: 100
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 8

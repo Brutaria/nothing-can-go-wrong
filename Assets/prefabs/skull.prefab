@@ -246,7 +246,7 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 8
-  rangeFromPlayer: 1
+  rangeFromPlayer: 4
   range: 5
   distance: 0.5
   refreshRate: 0.5
@@ -265,7 +265,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 0}
   health: 0
-  maxHealth: 10
+  maxHealth: 11
   immune: 0
   AC: {fileID: 0}
 --- !u!50 &5718620257146946495
@@ -342,13 +342,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11e7bec370c1948299d95452cc83019d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
-  rangeForAttack: 1.5
-  damage: 1
-  timeBetweenAttacks: 1
+  type: 0
+  rangeForAttack: 5
+  damage: 10
+  timeBetweenAttacks: 5
   rangedDetails:
-    bulletSpeed: 1200
-    bulletRange: 5
+    bulletSpeed: 250
+    bulletRange: 20
     distanceFromBody: 1
     bulletPrefab: {fileID: 3309229821964006408, guid: d995e3d8c38ddae4596a1eaedffc774e, type: 3}
 --- !u!114 &-778345153492447487

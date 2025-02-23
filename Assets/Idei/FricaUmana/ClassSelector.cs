@@ -7,6 +7,9 @@ public class ClassSelector : CardClass
     int Card1Index, Card2Index, Card3Index;
     public GameObject[] CardText;
     public ClassCard[] CardClass;
+    private PlayerShooter PS;
+    private PlayerMovement PM;
+    private Health H;
 
     int SelectCard()
     {
@@ -32,23 +35,39 @@ public class ClassSelector : CardClass
     {
         switch(CardClass[Index].classes){
             case ClassUpgrade.GLASS_CANON :{
-                //-50% viata, +5% damage
+                if(H.health >= H.maxHealth/2)
+                {
+                    H.health = H.maxHealth/2;
+                }
+                H.maxHealth = H.maxHealth/2;
+                PS.EffectDetails.None.Damage += PS.EffectDetails.None.Damage/5;
+                PS.Upgrade.RandomDamage.MaxDamage = 25f;
+                PS.EffectDetails.Poison.DamagePerTick = 4;
                 break;
             }
             case ClassUpgrade.TANK :{
-                //-30% damage, +10% viata
+                H.maxHealth += H.maxHealth/10;
+                H.health = H.maxHealth;
+                PS.EffectDetails.None.Damage -= PS.EffectDetails.None.Damage/3;
                 break;
             }
             case ClassUpgrade.HEALER :{
-                //Your default shots heal
+                PS.EffectDetails.None.Damage = -5;
                 break;
             }
             case ClassUpgrade.SPEEDY :{
-                //-50% viata, -10% damage, +100% viteza
+                if(H.health >= H.maxHealth/2)
+                {
+                    H.health = H.maxHealth/2;
+                }
+                H.maxHealth = H.maxHealth/2;
+                PS.EffectDetails.None.Damage -= PS.EffectDetails.None.Damage/10;
+                PM.maxSpeed = 800;
+                PM.acceleration.acceleration = 20;
                 break;
             }
             case ClassUpgrade.ALL_ROUNDED :{
-                //-30% viata, -10% damage, -30%speed
+                Debug.Log("What an all-rounded player!");
                 break;
             }
             default :{
@@ -61,6 +80,9 @@ public class ClassSelector : CardClass
     void Start()
     {
         UC = GameObject.Find("player").GetComponent<UpgradeChooser>();
+        PS = GameObject.FindWithTag("Player").GetComponent<PlayerShooter>();
+        PM = GameObject.FindWithTag("Player").GetComponent<PlayerMovement>();
+        H = GameObject.FindWithTag("Player").GetComponent<Health>();
 
         Card1Index = SelectCard();
         ShowText(Card1Index, 0);
